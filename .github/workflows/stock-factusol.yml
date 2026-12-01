@@ -2,7 +2,7 @@ name: Stock FactuSOL
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 14 * * *"   # 14:00 hora canaria en invierno (UTC)
   workflow_dispatch:
 
 permissions:
