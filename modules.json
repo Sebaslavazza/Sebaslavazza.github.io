@@ -1,0 +1,5342 @@
+{
+"0": {
+"name": "",
+"size": 58,
+"spanish": false
+},
+"1": {
+"name": "",
+"size": 118,
+"spanish": false
+},
+"2": {
+"name": "",
+"size": 68,
+"spanish": false
+},
+"3": {
+"name": "",
+"size": 37,
+"spanish": false
+},
+"4": {
+"name": "",
+"size": 371,
+"spanish": false
+},
+"5": {
+"name": "App",
+"size": 455,
+"spanish": false
+},
+"6": {
+"name": "",
+"size": 68,
+"spanish": false
+},
+"7": {
+"name": "",
+"size": 636,
+"spanish": false
+},
+"8": {
+"name": "ctx",
+"size": 187,
+"spanish": false
+},
+"9": {
+"name": "",
+"size": 2404,
+"spanish": true
+},
+"10": {
+"name": "app/(auth)/login.tsx",
+"size": 9887,
+"spanish": true
+},
+"11": {
+"name": "",
+"size": 70,
+"spanish": false
+},
+"12": {
+"name": "",
+"size": 8026,
+"spanish": false
+},
+"13": {
+"name": "default",
+"size": 242,
+"spanish": false
+},
+"14": {
+"name": "default",
+"size": 570,
+"spanish": false
+},
+"15": {
+"name": "default",
+"size": 816,
+"spanish": false
+},
+"16": {
+"name": "default",
+"size": 372,
+"spanish": false
+},
+"17": {
+"name": "default",
+"size": 352,
+"spanish": false
+},
+"18": {
+"name": "default",
+"size": 405,
+"spanish": false
+},
+"19": {
+"name": "default",
+"size": 542,
+"spanish": false
+},
+"20": {
+"name": "default",
+"size": 283,
+"spanish": false
+},
+"21": {
+"name": "default",
+"size": 675,
+"spanish": false
+},
+"22": {
+"name": "default",
+"size": 395,
+"spanish": false
+},
+"23": {
+"name": "default",
+"size": 242,
+"spanish": false
+},
+"24": {
+"name": "default",
+"size": 5568,
+"spanish": false
+},
+"25": {
+"name": "default",
+"size": 320,
+"spanish": false
+},
+"26": {
+"name": "default",
+"size": 3292,
+"spanish": false
+},
+"27": {
+"name": "default",
+"size": 551,
+"spanish": false
+},
+"28": {
+"name": "default",
+"size": 371,
+"spanish": false
+},
+"29": {
+"name": "default",
+"size": 279,
+"spanish": false
+},
+"30": {
+"name": "default",
+"size": 763,
+"spanish": false
+},
+"31": {
+"name": "default",
+"size": 455,
+"spanish": false
+},
+"32": {
+"name": "default",
+"size": 8495,
+"spanish": false
+},
+"33": {
+"name": "default",
+"size": 1811,
+"spanish": false
+},
+"34": {
+"name": "",
+"size": 5265,
+"spanish": false
+},
+"35": {
+"name": "default",
+"size": 3247,
+"spanish": false
+},
+"36": {
+"name": "default",
+"size": 567,
+"spanish": false
+},
+"37": {
+"name": "default",
+"size": 986,
+"spanish": false
+},
+"38": {
+"name": "default",
+"size": 492,
+"spanish": false
+},
+"39": {
+"name": "default",
+"size": 261,
+"spanish": false
+},
+"40": {
+"name": "default",
+"size": 324,
+"spanish": false
+},
+"41": {
+"name": "",
+"size": 7383,
+"spanish": false
+},
+"42": {
+"name": "default",
+"size": 261,
+"spanish": false
+},
+"43": {
+"name": "default",
+"size": 817,
+"spanish": false
+},
+"44": {
+"name": "default",
+"size": 336,
+"spanish": false
+},
+"45": {
+"name": "default",
+"size": 291,
+"spanish": false
+},
+"46": {
+"name": "",
+"size": 575,
+"spanish": false
+},
+"47": {
+"name": "",
+"size": 305,
+"spanish": false
+},
+"48": {
+"name": "",
+"size": 166,
+"spanish": false
+},
+"49": {
+"name": "",
+"size": 198,
+"spanish": false
+},
+"50": {
+"name": "",
+"size": 243,
+"spanish": false
+},
+"51": {
+"name": "",
+"size": 168,
+"spanish": false
+},
+"52": {
+"name": "default",
+"size": 1270,
+"spanish": false
+},
+"53": {
+"name": "",
+"size": 319,
+"spanish": false
+},
+"54": {
+"name": "assignStyle,camelCaseProperty,cssifyDeclaration,cssifyObject,hyphenateProperty,isPrefixedProperty",
+"size": 1473,
+"spanish": false
+},
+"55": {
+"name": "default",
+"size": 1570,
+"spanish": false
+},
+"56": {
+"name": "default",
+"size": 350,
+"spanish": false
+},
+"57": {
+"name": "default",
+"size": 278,
+"spanish": false
+},
+"58": {
+"name": "default",
+"size": 270,
+"spanish": false
+},
+"59": {
+"name": "default",
+"size": 349,
+"spanish": false
+},
+"60": {
+"name": "default",
+"size": 368,
+"spanish": false
+},
+"61": {
+"name": "default",
+"size": 234,
+"spanish": false
+},
+"62": {
+"name": "default",
+"size": 254,
+"spanish": false
+},
+"63": {
+"name": "default",
+"size": 1057,
+"spanish": false
+},
+"64": {
+"name": "default",
+"size": 317,
+"spanish": false
+},
+"65": {
+"name": "default",
+"size": 283,
+"spanish": false
+},
+"66": {
+"name": "default",
+"size": 289,
+"spanish": false
+},
+"67": {
+"name": "default",
+"size": 268,
+"spanish": false
+},
+"68": {
+"name": "",
+"size": 344,
+"spanish": false
+},
+"69": {
+"name": "",
+"size": 186,
+"spanish": false
+},
+"70": {
+"name": "",
+"size": 1498,
+"spanish": false
+},
+"71": {
+"name": "",
+"size": 190,
+"spanish": false
+},
+"72": {
+"name": "",
+"size": 419,
+"spanish": false
+},
+"73": {
+"name": "",
+"size": 1122,
+"spanish": false
+},
+"74": {
+"name": "",
+"size": 199,
+"spanish": false
+},
+"75": {
+"name": "",
+"size": 1179,
+"spanish": false
+},
+"76": {
+"name": "default",
+"size": 579,
+"spanish": false
+},
+"77": {
+"name": "default",
+"size": 1360,
+"spanish": false
+},
+"78": {
+"name": "",
+"size": 57,
+"spanish": false
+},
+"79": {
+"name": "",
+"size": 452,
+"spanish": false
+},
+"80": {
+"name": "default,createBoxShadowValue,createTextShadowValue,createBoxShadowArrayValue,createTransformValue,createTransformOriginValue",
+"size": 3750,
+"spanish": false
+},
+"81": {
+"name": "",
+"size": 1203,
+"spanish": false
+},
+"82": {
+"name": "",
+"size": 1262,
+"spanish": false
+},
+"83": {
+"name": "",
+"size": 348,
+"spanish": false
+},
+"84": {
+"name": "",
+"size": 3047,
+"spanish": false
+},
+"85": {
+"name": "",
+"size": 210,
+"spanish": false
+},
+"86": {
+"name": "",
+"size": 509,
+"spanish": false
+},
+"87": {
+"name": "",
+"size": 847,
+"spanish": false
+},
+"88": {
+"name": "",
+"size": 536,
+"spanish": false
+},
+"89": {
+"name": "",
+"size": 572,
+"spanish": false
+},
+"90": {
+"name": "defaultProps,accessibilityProps,clickProps,focusProps,keyboardProps,mouseProps",
+"size": 3521,
+"spanish": false
+},
+"91": {
+"name": "default",
+"size": 268,
+"spanish": false
+},
+"92": {
+"name": "default",
+"size": 941,
+"spanish": false
+},
+"93": {
+"name": "default",
+"size": 285,
+"spanish": false
+},
+"94": {
+"name": "default",
+"size": 1498,
+"spanish": false
+},
+"95": {
+"name": "default",
+"size": 292,
+"spanish": false
+},
+"96": {
+"name": "default",
+"size": 415,
+"spanish": false
+},
+"97": {
+"name": "default",
+"size": 395,
+"spanish": false
+},
+"98": {
+"name": "default",
+"size": 986,
+"spanish": false
+},
+"99": {
+"name": "default",
+"size": 639,
+"spanish": false
+},
+"100": {
+"name": "default",
+"size": 480,
+"spanish": false
+},
+"101": {
+"name": "default",
+"size": 492,
+"spanish": false
+},
+"102": {
+"name": "default",
+"size": 615,
+"spanish": false
+},
+"103": {
+"name": "default",
+"size": 1244,
+"spanish": false
+},
+"104": {
+"name": "",
+"size": 4557,
+"spanish": false
+},
+"105": {
+"name": "default",
+"size": 1745,
+"spanish": false
+},
+"106": {
+"name": "BLUR,CONTEXT_MENU,FOCUS_OUT,MOUSE_DOWN,MOUSE_MOVE,MOUSE_UP",
+"size": 1679,
+"spanish": false
+},
+"107": {
+"name": "",
+"size": 1407,
+"spanish": false
+},
+"108": {
+"name": "default",
+"size": 372,
+"spanish": false
+},
+"109": {
+"name": "ResponderTouchHistoryStore",
+"size": 2607,
+"spanish": false
+},
+"110": {
+"name": "default",
+"size": 214,
+"spanish": false
+},
+"111": {
+"name": "default",
+"size": 665,
+"spanish": false
+},
+"112": {
+"name": "",
+"size": 457,
+"spanish": false
+},
+"113": {
+"name": "default",
+"size": 27304,
+"spanish": false
+},
+"114": {
+"name": "default",
+"size": 682,
+"spanish": false
+},
+"115": {
+"name": "default",
+"size": 533,
+"spanish": false
+},
+"116": {
+"name": "default",
+"size": 283,
+"spanish": false
+},
+"117": {
+"name": "default",
+"size": 635,
+"spanish": false
+},
+"118": {
+"name": "default",
+"size": 9460,
+"spanish": false
+},
+"119": {
+"name": "default",
+"size": 1411,
+"spanish": false
+},
+"120": {
+"name": "default",
+"size": 301,
+"spanish": false
+},
+"121": {
+"name": "default",
+"size": 625,
+"spanish": false
+},
+"122": {
+"name": "default",
+"size": 2178,
+"spanish": false
+},
+"123": {
+"name": "",
+"size": 80,
+"spanish": false
+},
+"124": {
+"name": "",
+"size": 301,
+"spanish": false
+},
+"125": {
+"name": "default",
+"size": 638,
+"spanish": false
+},
+"126": {
+"name": "default",
+"size": 1295,
+"spanish": false
+},
+"127": {
+"name": "default",
+"size": 1534,
+"spanish": false
+},
+"128": {
+"name": "default",
+"size": 736,
+"spanish": false
+},
+"129": {
+"name": "default,cancelIdleCallback",
+"size": 588,
+"spanish": false
+},
+"130": {
+"name": "default",
+"size": 220,
+"spanish": false
+},
+"131": {
+"name": "default",
+"size": 227,
+"spanish": false
+},
+"132": {
+"name": "CellRenderMask",
+"size": 1600,
+"spanish": false
+},
+"133": {
+"name": "default",
+"size": 1397,
+"spanish": false
+},
+"134": {
+"name": "default",
+"size": 2711,
+"spanish": false
+},
+"135": {
+"name": "default",
+"size": 1191,
+"spanish": false
+},
+"136": {
+"name": "default",
+"size": 2456,
+"spanish": false
+},
+"137": {
+"name": "default",
+"size": 2786,
+"spanish": false
+},
+"138": {
+"name": "VirtualizedListContext",
+"size": 1381,
+"spanish": false
+},
+"139": {
+"name": "",
+"size": 1644,
+"spanish": false
+},
+"140": {
+"name": "",
+"size": 250,
+"spanish": false
+},
+"141": {
+"name": "default",
+"size": 685,
+"spanish": false
+},
+"142": {
+"name": "default",
+"size": 886,
+"spanish": false
+},
+"143": {
+"name": "default",
+"size": 1373,
+"spanish": false
+},
+"144": {
+"name": "default",
+"size": 2313,
+"spanish": false
+},
+"145": {
+"name": "AnimatedEvent",
+"size": 2073,
+"spanish": false
+},
+"146": {
+"name": "default",
+"size": 2666,
+"spanish": false
+},
+"147": {
+"name": "default",
+"size": 2863,
+"spanish": false
+},
+"148": {
+"name": "default",
+"size": 1346,
+"spanish": false
+},
+"149": {
+"name": "default",
+"size": 2748,
+"spanish": false
+},
+"150": {
+"name": "default,API,isSupportedColorStyleProp,isSupportedStyleProp,isSupportedTransformProp,isSupportedInterpolationParam",
+"size": 7850,
+"spanish": false
+},
+"151": {
+"name": "default",
+"size": 481,
+"spanish": false
+},
+"152": {
+"name": "",
+"size": 403,
+"spanish": false
+},
+"153": {
+"name": "default",
+"size": 486,
+"spanish": false
+},
+"154": {
+"name": "default",
+"size": 1016,
+"spanish": false
+},
+"155": {
+"name": "default",
+"size": 247,
+"spanish": false
+},
+"156": {
+"name": "default",
+"size": 243,
+"spanish": false
+},
+"157": {
+"name": "default",
+"size": 376,
+"spanish": false
+},
+"158": {
+"name": "default",
+"size": 1781,
+"spanish": false
+},
+"159": {
+"name": "default",
+"size": 1360,
+"spanish": false
+},
+"160": {
+"name": "default",
+"size": 336,
+"spanish": false
+},
+"161": {
+"name": "default",
+"size": 408,
+"spanish": false
+},
+"162": {
+"name": "default",
+"size": 301,
+"spanish": false
+},
+"163": {
+"name": "default",
+"size": 5377,
+"spanish": false
+},
+"164": {
+"name": "",
+"size": 360,
+"spanish": false
+},
+"165": {
+"name": "default,ImageUriCache",
+"size": 1537,
+"spanish": false
+},
+"166": {
+"name": "default",
+"size": 500,
+"spanish": false
+},
+"167": {
+"name": "default",
+"size": 677,
+"spanish": false
+},
+"168": {
+"name": "default",
+"size": 677,
+"spanish": false
+},
+"169": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"170": {
+"name": "default",
+"size": 1507,
+"spanish": false
+},
+"171": {
+"name": "default",
+"size": 6444,
+"spanish": false
+},
+"172": {
+"name": "default",
+"size": 301,
+"spanish": false
+},
+"173": {
+"name": "default",
+"size": 4153,
+"spanish": false
+},
+"174": {
+"name": "default",
+"size": 300,
+"spanish": false
+},
+"175": {
+"name": "default",
+"size": 1708,
+"spanish": false
+},
+"176": {
+"name": "default",
+"size": 5255,
+"spanish": false
+},
+"177": {
+"name": "default",
+"size": 876,
+"spanish": false
+},
+"178": {
+"name": "default",
+"size": 878,
+"spanish": false
+},
+"179": {
+"name": "default",
+"size": 1238,
+"spanish": false
+},
+"180": {
+"name": "default",
+"size": 732,
+"spanish": false
+},
+"181": {
+"name": "default",
+"size": 882,
+"spanish": false
+},
+"182": {
+"name": "default",
+"size": 879,
+"spanish": false
+},
+"183": {
+"name": "default",
+"size": 1321,
+"spanish": false
+},
+"184": {
+"name": "default",
+"size": 1621,
+"spanish": false
+},
+"185": {
+"name": "default",
+"size": 1441,
+"spanish": false
+},
+"186": {
+"name": "default",
+"size": 901,
+"spanish": false
+},
+"187": {
+"name": "default",
+"size": 4707,
+"spanish": false
+},
+"188": {
+"name": "default",
+"size": 843,
+"spanish": false
+},
+"189": {
+"name": "default",
+"size": 3637,
+"spanish": false
+},
+"190": {
+"name": "default",
+"size": 2127,
+"spanish": false
+},
+"191": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"192": {
+"name": "default",
+"size": 1216,
+"spanish": false
+},
+"193": {
+"name": "default",
+"size": 1265,
+"spanish": false
+},
+"194": {
+"name": "default",
+"size": 2511,
+"spanish": false
+},
+"195": {
+"name": "default",
+"size": 1549,
+"spanish": false
+},
+"196": {
+"name": "",
+"size": 2028,
+"spanish": false
+},
+"197": {
+"name": "",
+"size": 758,
+"spanish": false
+},
+"198": {
+"name": "default",
+"size": 545,
+"spanish": false
+},
+"199": {
+"name": "default",
+"size": 486,
+"spanish": false
+},
+"200": {
+"name": "default",
+"size": 5997,
+"spanish": false
+},
+"201": {
+"name": "DEMO,supabase",
+"size": 506,
+"spanish": false
+},
+"202": {
+"name": "",
+"size": 73,
+"spanish": false
+},
+"203": {
+"name": "",
+"size": 733,
+"spanish": false
+},
+"204": {
+"name": "",
+"size": 137,
+"spanish": false
+},
+"205": {
+"name": "",
+"size": 2490,
+"spanish": false
+},
+"206": {
+"name": "URL,URLSearchParams",
+"size": 20314,
+"spanish": false
+},
+"207": {
+"name": "default",
+"size": 255,
+"spanish": false
+},
+"208": {
+"name": "URLSearchParams",
+"size": 217,
+"spanish": false
+},
+"209": {
+"name": "createAsyncStorage,AsyncStorageError,default",
+"size": 444,
+"spanish": false
+},
+"210": {
+"name": "",
+"size": 1905,
+"spanish": false
+},
+"211": {
+"name": "AsyncStorageError",
+"size": 1280,
+"spanish": false
+},
+"212": {
+"name": "default",
+"size": 1521,
+"spanish": false
+},
+"213": {
+"name": "default",
+"size": 829,
+"spanish": false
+},
+"214": {
+"name": "deleteDB,openDB,unwrap,wrap",
+"size": 3803,
+"spanish": false
+},
+"215": {
+"name": "FunctionRegion,FunctionsError,FunctionsFetchError,FunctionsHttpError,FunctionsRelayError,PostgrestError",
+"size": 12793,
+"spanish": false
+},
+"216": {
+"name": "n,t",
+"size": 371,
+"spanish": false
+},
+"217": {
+"name": "FunctionsClient,FunctionsError,FunctionsFetchError,FunctionsHttpError,FunctionsRelayError,FunctionRegion",
+"size": 749,
+"spanish": false
+},
+"218": {
+"name": "FunctionsClient",
+"size": 2330,
+"spanish": false
+},
+"219": {
+"name": "default,__assign,__createBinding,default",
+"size": 11361,
+"spanish": false
+},
+"220": {
+"name": "resolveFetch",
+"size": 230,
+"spanish": false
+},
+"221": {
+"name": "FunctionsError,FunctionsFetchError,FunctionsRelayError,FunctionsHttpError,FunctionRegion",
+"size": 1435,
+"spanish": true
+},
+"222": {
+"name": "PostgrestBuilder,PostgrestClient,PostgrestError,PostgrestFilterBuilder,PostgrestQueryBuilder,PostgrestTransformBuilder",
+"size": 19067,
+"spanish": false
+},
+"223": {
+"name": "RealtimePresence,RealtimeChannel,RealtimeClient,RealtimePostgresFilterBuilder,postgresChangesFilter,REALTIME_LISTEN_TYPES",
+"size": 1478,
+"spanish": false
+},
+"224": {
+"name": "default",
+"size": 9726,
+"spanish": false
+},
+"225": {
+"name": "default,WebSocketFactory",
+"size": 2189,
+"spanish": false
+},
+"226": {
+"name": "DEFAULT_VERSION,VSN_1_0_0,VSN_2_0_0,DEFAULT_VSN,VERSION,DEFAULT_TIMEOUT",
+"size": 1845,
+"spanish": false
+},
+"227": {
+"name": "version",
+"size": 194,
+"spanish": false
+},
+"228": {
+"name": "default",
+"size": 3870,
+"spanish": false
+},
+"229": {
+"name": "PostgresTypes,convertChangeData,convertColumn,convertCell,toBoolean,toNumber",
+"size": 2940,
+"spanish": false
+},
+"230": {
+"name": "RealtimePostgresFilterBuilder,postgresChangesFilter,default,REALTIME_POSTGRES_CHANGES_LISTEN_EVENT,REALTIME_LISTEN_TYPES,REALTIME_SUBSCRIBE_STATES",
+"size": 12475,
+"spanish": false
+},
+"231": {
+"name": "default,REALTIME_PRESENCE_LISTEN_EVENTS",
+"size": 562,
+"spanish": false
+},
+"232": {
+"name": "default",
+"size": 1290,
+"spanish": false
+},
+"233": {
+"name": "Channel,LongPoll,Presence,Push,Serializer,Socket",
+"size": 25955,
+"spanish": true
+},
+"234": {
+"name": "",
+"size": 511,
+"spanish": false
+},
+"235": {
+"name": "default",
+"size": 1854,
+"spanish": false
+},
+"236": {
+"name": "RealtimePostgresFilterBuilder,postgresChangesFilter",
+"size": 1467,
+"spanish": false
+},
+"237": {
+"name": "default",
+"size": 1865,
+"spanish": false
+},
+"238": {
+"name": "StorageAnalyticsClient,StorageApiError,StorageClient,StorageError,StorageUnknownError,StorageVectorsApiError",
+"size": 25679,
+"spanish": false
+},
+"239": {
+"name": "IcebergError,IcebergRestCatalog,getCurrentSchema,isDecimalType,isFixedType,parseDecimalType",
+"size": 6684,
+"spanish": true
+},
+"240": {
+"name": "navigatorLock,NavigatorLockAcquireTimeoutError,lockInternals,processLock,GoTrueAdminApi,GoTrueClient",
+"size": 1388,
+"spanish": false
+},
+"241": {
+"name": "default",
+"size": 9172,
+"spanish": false
+},
+"242": {
+"name": "",
+"size": 4066,
+"spanish": false
+},
+"243": {
+"name": "AUTO_REFRESH_TICK_DURATION_MS,AUTO_REFRESH_TICK_THRESHOLD,EXPIRY_MARGIN_MS,REFRESH_FAILURE_COOLDOWN_MS,GOTRUE_URL,STORAGE_KEY",
+"size": 1768,
+"spanish": false
+},
+"244": {
+"name": "version",
+"size": 194,
+"spanish": false
+},
+"245": {
+"name": "isBrowser,supportsLocalStorage,resolveFetch,looksLikeFetchResponse,setItemAsync,getItemAsync",
+"size": 8969,
+"spanish": false
+},
+"246": {
+"name": "AuthError,AuthApiError,AuthUnknownError,CustomAuthError,AuthSessionMissingError,AuthInvalidTokenResponseError",
+"size": 4231,
+"spanish": false
+},
+"247": {
+"name": "",
+"size": 2685,
+"spanish": false
+},
+"248": {
+"name": "SIGN_OUT_SCOPES",
+"size": 220,
+"spanish": false
+},
+"249": {
+"name": "default",
+"size": 73867,
+"spanish": false
+},
+"250": {
+"name": "",
+"size": 226,
+"spanish": false
+},
+"251": {
+"name": "internals,LockAcquireTimeoutError,NavigatorLockAcquireTimeoutError,ProcessLockAcquireTimeoutError",
+"size": 4025,
+"spanish": false
+},
+"252": {
+"name": "",
+"size": 400,
+"spanish": false
+},
+"253": {
+"name": "",
+"size": 2064,
+"spanish": false
+},
+"254": {
+"name": "WebAuthnError,isWebAuthnError,identifyRegistrationError,identifyAuthenticationError,WebAuthnAbortService,webAuthnAbortService",
+"size": 10225,
+"spanish": false
+},
+"255": {
+"name": "WebAuthnError,WebAuthnUnknownError",
+"size": 4666,
+"spanish": false
+},
+"256": {
+"name": "default",
+"size": 248,
+"spanish": false
+},
+"257": {
+"name": "default",
+"size": 248,
+"spanish": false
+},
+"258": {
+"name": "demoClient",
+"size": 13242,
+"spanish": true
+},
+"259": {
+"name": "TARGET_MULTIPLIER,WEEKS_PER_MONTH,normalize",
+"size": 3352,
+"spanish": true
+},
+"260": {
+"name": "PRESETS,presetFor",
+"size": 3997,
+"spanish": true
+},
+"261": {
+"name": "",
+"size": 8180,
+"spanish": true
+},
+"262": {
+"name": "",
+"size": 4152,
+"spanish": false
+},
+"263": {
+"name": "default",
+"size": 414,
+"spanish": false
+},
+"264": {
+"name": "inlineStyles,loadLocalRawResource,LocalSvg,SvgCss,SvgCssUri,SvgWithCss",
+"size": 2080,
+"spanish": false
+},
+"265": {
+"name": "SvgFromXml,SvgFromUri,camelCase,tags",
+"size": 5503,
+"spanish": false
+},
+"266": {
+"name": "",
+"size": 537,
+"spanish": true
+},
+"267": {
+"name": "tags",
+"size": 1196,
+"spanish": false
+},
+"268": {
+"name": "default,Circle,ClipPath,Defs,Ellipse,FeBlend",
+"size": 7032,
+"spanish": false
+},
+"269": {
+"name": "camelCaseToDashed,getBoundingClientRect,getAttributeName",
+"size": 1611,
+"spanish": false
+},
+"270": {
+"name": "WebShape",
+"size": 1451,
+"spanish": false
+},
+"271": {
+"name": "prepare",
+"size": 1468,
+"spanish": false
+},
+"272": {
+"name": "",
+"size": 198,
+"spanish": false
+},
+"273": {
+"name": "",
+"size": 882,
+"spanish": false
+},
+"274": {
+"name": "default",
+"size": 2753,
+"spanish": false
+},
+"275": {
+"name": "identity",
+"size": 960,
+"spanish": false
+},
+"276": {
+"name": "",
+"size": 10180,
+"spanish": false
+},
+"277": {
+"name": "",
+"size": 8980,
+"spanish": false
+},
+"278": {
+"name": "",
+"size": 275,
+"spanish": false
+},
+"279": {
+"name": "",
+"size": 897,
+"spanish": false
+},
+"280": {
+"name": "",
+"size": 59,
+"spanish": false
+},
+"281": {
+"name": "",
+"size": 195,
+"spanish": false
+},
+"282": {
+"name": "",
+"size": 327,
+"spanish": false
+},
+"283": {
+"name": "",
+"size": 244,
+"spanish": false
+},
+"284": {
+"name": "default",
+"size": 7809,
+"spanish": false
+},
+"285": {
+"name": "",
+"size": 762,
+"spanish": false
+},
+"286": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"287": {
+"name": "PALETTES,PAL,C,F,R,shadow",
+"size": 3101,
+"spanish": true
+},
+"288": {
+"name": "default",
+"size": 1113,
+"spanish": false
+},
+"289": {
+"name": "default",
+"size": 6031,
+"spanish": false
+},
+"290": {
+"name": "",
+"size": 835,
+"spanish": false
+},
+"291": {
+"name": "SafeAreaInsetsContext,SafeAreaFrameContext,SafeAreaCornerAdaptedInsetsContext,SafeAreaConsumer,SafeAreaContext",
+"size": 3277,
+"spanish": false
+},
+"292": {
+"name": "",
+"size": 2693,
+"spanish": false
+},
+"293": {
+"name": "SafeAreaView",
+"size": 1915,
+"spanish": false
+},
+"294": {
+"name": "initialWindowMetrics,initialWindowSafeAreaInsets",
+"size": 305,
+"spanish": false
+},
+"295": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"296": {
+"name": "T,Card,Screen,SectionHead,Chip,Delta",
+"size": 11701,
+"spanish": false
+},
+"297": {
+"name": "stackLayout,tabLayout",
+"size": 1876,
+"spanish": false
+},
+"298": {
+"name": "",
+"size": 370,
+"spanish": false
+},
+"299": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"300": {
+"name": "",
+"size": 4545,
+"spanish": false
+},
+"301": {
+"name": "",
+"size": 2877,
+"spanish": false
+},
+"302": {
+"name": "",
+"size": 1130,
+"spanish": false
+},
+"303": {
+"name": "",
+"size": 1999,
+"spanish": false
+},
+"304": {
+"name": "",
+"size": 1072,
+"spanish": false
+},
+"305": {
+"name": "",
+"size": 1876,
+"spanish": false
+},
+"306": {
+"name": "",
+"size": 785,
+"spanish": false
+},
+"307": {
+"name": "",
+"size": 1959,
+"spanish": false
+},
+"308": {
+"name": "",
+"size": 1999,
+"spanish": false
+},
+"309": {
+"name": "createStandardNativeStackNavigator",
+"size": 2540,
+"spanish": false
+},
+"310": {
+"name": "GlassView,GlassContainer,isLiquidGlassAvailable,isGlassEffectAPIAvailable",
+"size": 633,
+"spanish": false
+},
+"311": {
+"name": "default",
+"size": 294,
+"spanish": false
+},
+"312": {
+"name": "default",
+"size": 294,
+"spanish": false
+},
+"313": {
+"name": "",
+"size": 146,
+"spanish": false
+},
+"314": {
+"name": "",
+"size": 149,
+"spanish": false
+},
+"315": {
+"name": "",
+"size": 202,
+"spanish": false
+},
+"316": {
+"name": "useClearGuardedRoutes",
+"size": 507,
+"spanish": false
+},
+"317": {
+"name": "",
+"size": 1597,
+"spanish": false
+},
+"318": {
+"name": "",
+"size": 454,
+"spanish": false
+},
+"319": {
+"name": "createNativeStackNavigator",
+"size": 1977,
+"spanish": false
+},
+"320": {
+"name": "",
+"size": 2766,
+"spanish": false
+},
+"321": {
+"name": "IsPreloadedContext",
+"size": 284,
+"spanish": false
+},
+"322": {
+"name": "useClientLayoutEffect",
+"size": 980,
+"spanish": false
+},
+"323": {
+"name": "",
+"size": 1031,
+"spanish": false
+},
+"324": {
+"name": "LinkingContext",
+"size": 970,
+"spanish": false
+},
+"325": {
+"name": "LocaleDirContext",
+"size": 904,
+"spanish": false
+},
+"326": {
+"name": "ServerContainer",
+"size": 1340,
+"spanish": false
+},
+"327": {
+"name": "",
+"size": 2307,
+"spanish": false
+},
+"328": {
+"name": "",
+"size": 1246,
+"spanish": false
+},
+"329": {
+"name": "",
+"size": 1637,
+"spanish": false
+},
+"330": {
+"name": "",
+"size": 1166,
+"spanish": false
+},
+"331": {
+"name": "BaseRouter",
+"size": 1837,
+"spanish": false
+},
+"332": {
+"name": "NoopRouter",
+"size": 352,
+"spanish": false
+},
+"333": {
+"name": "RouterActionHandling",
+"size": 269,
+"spanish": false
+},
+"334": {
+"name": "",
+"size": 2114,
+"spanish": false
+},
+"335": {
+"name": "ensureStateType",
+"size": 236,
+"spanish": false
+},
+"336": {
+"name": "",
+"size": 703,
+"spanish": false
+},
+"337": {
+"name": "isActionHandled",
+"size": 272,
+"spanish": false
+},
+"338": {
+"name": "attachRouteState",
+"size": 635,
+"spanish": false
+},
+"339": {
+"name": "",
+"size": 1970,
+"spanish": false
+},
+"340": {
+"name": "",
+"size": 2249,
+"spanish": false
+},
+"341": {
+"name": "",
+"size": 8234,
+"spanish": false
+},
+"342": {
+"name": "isArrayEqual",
+"size": 267,
+"spanish": false
+},
+"343": {
+"name": "createRouteFromAction",
+"size": 282,
+"spanish": false
+},
+"344": {
+"name": "getBrowserHistoryForHistoryChange",
+"size": 447,
+"spanish": false
+},
+"345": {
+"name": "",
+"size": 7109,
+"spanish": false
+},
+"346": {
+"name": "createNavigatorFactory",
+"size": 308,
+"spanish": false
+},
+"347": {
+"name": "Group",
+"size": 200,
+"spanish": false
+},
+"348": {
+"name": "Screen",
+"size": 201,
+"spanish": false
+},
+"349": {
+"name": "CurrentRenderContext",
+"size": 876,
+"spanish": false
+},
+"350": {
+"name": "findFocusedRoute",
+"size": 317,
+"spanish": false
+},
+"351": {
+"name": "getFocusedRouteNameFromRoute",
+"size": 369,
+"spanish": false
+},
+"352": {
+"name": "",
+"size": 1301,
+"spanish": false
+},
+"353": {
+"name": "isRecordEqual",
+"size": 318,
+"spanish": false
+},
+"354": {
+"name": "",
+"size": 3203,
+"spanish": false
+},
+"355": {
+"name": "stringifySearchParams",
+"size": 421,
+"spanish": false
+},
+"356": {
+"name": "",
+"size": 1866,
+"spanish": false
+},
+"357": {
+"name": "validatePathConfig",
+"size": 1506,
+"spanish": false
+},
+"358": {
+"name": "getStateFromPath",
+"size": 5375,
+"spanish": false
+},
+"359": {
+"name": "",
+"size": 377,
+"spanish": false
+},
+"360": {
+"name": "escapeStringRegexp",
+"size": 270,
+"spanish": false
+},
+"361": {
+"name": "",
+"size": 5217,
+"spanish": false
+},
+"362": {
+"name": "",
+"size": 738,
+"spanish": false
+},
+"363": {
+"name": "NavigationContainerRefContext",
+"size": 885,
+"spanish": false
+},
+"364": {
+"name": "NavigationContext",
+"size": 873,
+"spanish": false
+},
+"365": {
+"name": "NavigationHelpersContext",
+"size": 880,
+"spanish": false
+},
+"366": {
+"name": "NavigationMetaContext",
+"size": 877,
+"spanish": false
+},
+"367": {
+"name": "NavigatorTypeContext",
+"size": 290,
+"spanish": false
+},
+"368": {
+"name": "",
+"size": 1414,
+"spanish": false
+},
+"369": {
+"name": "",
+"size": 1450,
+"spanish": false
+},
+"370": {
+"name": "ThemeContext",
+"size": 897,
+"spanish": false
+},
+"371": {
+"name": "ThemeProvider",
+"size": 362,
+"spanish": false
+},
+"372": {
+"name": "useTheme",
+"size": 442,
+"spanish": false
+},
+"373": {
+"name": "PrivateValueStore",
+"size": 196,
+"spanish": false
+},
+"374": {
+"name": "useFocusEffect",
+"size": 1625,
+"spanish": false
+},
+"375": {
+"name": "useNavigation",
+"size": 562,
+"spanish": false
+},
+"376": {
+"name": "useNavigationBuilder",
+"size": 6823,
+"spanish": false
+},
+"377": {
+"name": "useComponent",
+"size": 657,
+"spanish": false
+},
+"378": {
+"name": "",
+"size": 561,
+"spanish": false
+},
+"379": {
+"name": "",
+"size": 1916,
+"spanish": false
+},
+"380": {
+"name": "",
+"size": 4396,
+"spanish": false
+},
+"381": {
+"name": "parse,createURL,unwrapDevLaunchURL",
+"size": 2119,
+"spanish": false
+},
+"382": {
+"name": "EventEmitter,NativeModule,SharedObject,SharedRef,Platform,uuid",
+"size": 3228,
+"spanish": false
+},
+"383": {
+"name": "",
+"size": 98,
+"spanish": false
+},
+"384": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"385": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"386": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"387": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"388": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"389": {
+"name": "",
+"size": 94,
+"spanish": false
+},
+"390": {
+"name": "",
+"size": 907,
+"spanish": false
+},
+"391": {
+"name": "default",
+"size": 634,
+"spanish": false
+},
+"392": {
+"name": "default",
+"size": 1533,
+"spanish": false
+},
+"393": {
+"name": "default",
+"size": 1004,
+"spanish": false
+},
+"394": {
+"name": "default",
+"size": 481,
+"spanish": false
+},
+"395": {
+"name": "Uuidv5Namespace",
+"size": 399,
+"spanish": false
+},
+"396": {
+"name": "EventEmitter,NativeModule,SharedObject,SharedRef",
+"size": 1216,
+"spanish": false
+},
+"397": {
+"name": "EventEmitter",
+"size": 267,
+"spanish": false
+},
+"398": {
+"name": "",
+"size": 158,
+"spanish": false
+},
+"399": {
+"name": "NativeModule",
+"size": 267,
+"spanish": false
+},
+"400": {
+"name": "SharedObject",
+"size": 267,
+"spanish": false
+},
+"401": {
+"name": "SharedRef",
+"size": 261,
+"spanish": false
+},
+"402": {
+"name": "default",
+"size": 600,
+"spanish": false
+},
+"403": {
+"name": "isDOMAvailable,canUseEventListeners,canUseViewport,isAsyncDebugging",
+"size": 589,
+"spanish": false
+},
+"404": {
+"name": "",
+"size": 239,
+"spanish": false
+},
+"405": {
+"name": "UnavailabilityError",
+"size": 415,
+"spanish": false
+},
+"406": {
+"name": "CodedError",
+"size": 241,
+"spanish": false
+},
+"407": {
+"name": "",
+"size": 428,
+"spanish": false
+},
+"408": {
+"name": "",
+"size": 581,
+"spanish": false
+},
+"409": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"410": {
+"name": "PermissionStatus",
+"size": 287,
+"spanish": false
+},
+"411": {
+"name": "",
+"size": 715,
+"spanish": false
+},
+"412": {
+"name": "",
+"size": 180,
+"spanish": false
+},
+"413": {
+"name": "",
+"size": 224,
+"spanish": false
+},
+"414": {
+"name": "",
+"size": 1648,
+"spanish": false
+},
+"415": {
+"name": "",
+"size": 202,
+"spanish": false
+},
+"416": {
+"name": "LegacyEventEmitter",
+"size": 1346,
+"spanish": false
+},
+"417": {
+"name": "",
+"size": 398,
+"spanish": false
+},
+"418": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"419": {
+"name": "default",
+"size": 185,
+"spanish": false
+},
+"420": {
+"name": "",
+"size": 307,
+"spanish": false
+},
+"421": {
+"name": "default",
+"size": 637,
+"spanish": false
+},
+"422": {
+"name": "default",
+"size": 1171,
+"spanish": false
+},
+"423": {
+"name": "",
+"size": 810,
+"spanish": false
+},
+"424": {
+"name": "",
+"size": 310,
+"spanish": false
+},
+"425": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"426": {
+"name": "",
+"size": 271,
+"spanish": false
+},
+"427": {
+"name": "",
+"size": 493,
+"spanish": false
+},
+"428": {
+"name": "",
+"size": 283,
+"spanish": false
+},
+"429": {
+"name": "IS_DOM",
+"size": 407,
+"spanish": false
+},
+"430": {
+"name": "",
+"size": 573,
+"spanish": false
+},
+"431": {
+"name": "NATIVE_ACTION,NATIVE_ACTION_RESULT,DOM_EVENT,MATCH_CONTENTS_EVENT,REGISTER_DOM_IMPERATIVE_HANDLE_PROPS,DOM_READY",
+"size": 2030,
+"spanish": false
+},
+"432": {
+"name": "",
+"size": 556,
+"spanish": false
+},
+"433": {
+"name": "unstable_createElement,findNodeHandle,processColor,render,unmountComponentAtNode,NativeModules",
+"size": 6949,
+"spanish": false
+},
+"434": {
+"name": "default",
+"size": 293,
+"spanish": false
+},
+"435": {
+"name": "default",
+"size": 366,
+"spanish": false
+},
+"436": {
+"name": "",
+"size": 279,
+"spanish": false
+},
+"437": {
+"name": "",
+"size": 204328,
+"spanish": false
+},
+"438": {
+"name": "",
+"size": 72,
+"spanish": false
+},
+"439": {
+"name": "",
+"size": 3770,
+"spanish": false
+},
+"440": {
+"name": "",
+"size": 279,
+"spanish": false
+},
+"441": {
+"name": "",
+"size": 3876,
+"spanish": false
+},
+"442": {
+"name": "default",
+"size": 212,
+"spanish": false
+},
+"443": {
+"name": "default",
+"size": 1038,
+"spanish": false
+},
+"444": {
+"name": "default",
+"size": 206,
+"spanish": false
+},
+"445": {
+"name": "default",
+"size": 603,
+"spanish": false
+},
+"446": {
+"name": "default",
+"size": 1514,
+"spanish": false
+},
+"447": {
+"name": "default",
+"size": 916,
+"spanish": false
+},
+"448": {
+"name": "default",
+"size": 215,
+"spanish": false
+},
+"449": {
+"name": "default",
+"size": 982,
+"spanish": false
+},
+"450": {
+"name": "default",
+"size": 255,
+"spanish": false
+},
+"451": {
+"name": "default",
+"size": 264,
+"spanish": false
+},
+"452": {
+"name": "default",
+"size": 811,
+"spanish": false
+},
+"453": {
+"name": "default",
+"size": 240,
+"spanish": false
+},
+"454": {
+"name": "default",
+"size": 358,
+"spanish": false
+},
+"455": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"456": {
+"name": "default",
+"size": 1180,
+"spanish": false
+},
+"457": {
+"name": "default",
+"size": 1564,
+"spanish": false
+},
+"458": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"459": {
+"name": "default",
+"size": 3349,
+"spanish": false
+},
+"460": {
+"name": "default",
+"size": 1187,
+"spanish": true
+},
+"461": {
+"name": "default",
+"size": 925,
+"spanish": false
+},
+"462": {
+"name": "default",
+"size": 301,
+"spanish": false
+},
+"463": {
+"name": "default",
+"size": 1833,
+"spanish": false
+},
+"464": {
+"name": "default",
+"size": 1190,
+"spanish": false
+},
+"465": {
+"name": "default",
+"size": 2095,
+"spanish": false
+},
+"466": {
+"name": "default",
+"size": 3075,
+"spanish": false
+},
+"467": {
+"name": "default",
+"size": 1020,
+"spanish": false
+},
+"468": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"469": {
+"name": "default",
+"size": 444,
+"spanish": false
+},
+"470": {
+"name": "default",
+"size": 1529,
+"spanish": false
+},
+"471": {
+"name": "default",
+"size": 887,
+"spanish": false
+},
+"472": {
+"name": "default",
+"size": 1992,
+"spanish": false
+},
+"473": {
+"name": "default",
+"size": 1366,
+"spanish": false
+},
+"474": {
+"name": "default",
+"size": 1990,
+"spanish": false
+},
+"475": {
+"name": "default",
+"size": 1265,
+"spanish": false
+},
+"476": {
+"name": "default",
+"size": 373,
+"spanish": false
+},
+"477": {
+"name": "default",
+"size": 1537,
+"spanish": false
+},
+"478": {
+"name": "default",
+"size": 1086,
+"spanish": false
+},
+"479": {
+"name": "default",
+"size": 333,
+"spanish": false
+},
+"480": {
+"name": "default",
+"size": 2967,
+"spanish": false
+},
+"481": {
+"name": "default",
+"size": 355,
+"spanish": false
+},
+"482": {
+"name": "default",
+"size": 9960,
+"spanish": false
+},
+"483": {
+"name": "default",
+"size": 496,
+"spanish": false
+},
+"484": {
+"name": "default",
+"size": 559,
+"spanish": false
+},
+"485": {
+"name": "default",
+"size": 403,
+"spanish": false
+},
+"486": {
+"name": "default",
+"size": 2307,
+"spanish": false
+},
+"487": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"488": {
+"name": "default",
+"size": 1496,
+"spanish": false
+},
+"489": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"490": {
+"name": "default",
+"size": 356,
+"spanish": false
+},
+"491": {
+"name": "default",
+"size": 243,
+"spanish": false
+},
+"492": {
+"name": "default",
+"size": 244,
+"spanish": false
+},
+"493": {
+"name": "default",
+"size": 673,
+"spanish": false
+},
+"494": {
+"name": "default",
+"size": 209,
+"spanish": false
+},
+"495": {
+"name": "default",
+"size": 523,
+"spanish": false
+},
+"496": {
+"name": "",
+"size": 901,
+"spanish": false
+},
+"497": {
+"name": "",
+"size": 518,
+"spanish": false
+},
+"498": {
+"name": "",
+"size": 1345,
+"spanish": false
+},
+"499": {
+"name": "",
+"size": 572,
+"spanish": false
+},
+"500": {
+"name": "getHistoryLength",
+"size": 295,
+"spanish": false
+},
+"501": {
+"name": "navigationRef",
+"size": 236,
+"spanish": false
+},
+"502": {
+"name": "markActionEnqueuedAndReturnId",
+"size": 314,
+"spanish": false
+},
+"503": {
+"name": "",
+"size": 621,
+"spanish": false
+},
+"504": {
+"name": "",
+"size": 355,
+"spanish": false
+},
+"505": {
+"name": "",
+"size": 574,
+"spanish": false
+},
+"506": {
+"name": "default",
+"size": 1109,
+"spanish": false
+},
+"507": {
+"name": "NavigationBuilderContext",
+"size": 917,
+"spanish": false
+},
+"508": {
+"name": "NavigationStateContext",
+"size": 886,
+"spanish": false
+},
+"509": {
+"name": "RootNavigationStateContext",
+"size": 296,
+"spanish": false
+},
+"510": {
+"name": "useChildListeners",
+"size": 1050,
+"spanish": false
+},
+"511": {
+"name": "useCurrentRender",
+"size": 456,
+"spanish": false
+},
+"512": {
+"name": "useDescriptors",
+"size": 3175,
+"spanish": false
+},
+"513": {
+"name": "",
+"size": 591,
+"spanish": false
+},
+"514": {
+"name": "SceneView",
+"size": 2163,
+"spanish": false
+},
+"515": {
+"name": "",
+"size": 1621,
+"spanish": false
+},
+"516": {
+"name": "NavigationFocusedRouteStateContext",
+"size": 890,
+"spanish": false
+},
+"517": {
+"name": "StaticContainer",
+"size": 1033,
+"spanish": false
+},
+"518": {
+"name": "useOptionsGetters",
+"size": 1447,
+"spanish": false
+},
+"519": {
+"name": "useNavigationCache",
+"size": 1774,
+"spanish": false
+},
+"520": {
+"name": "isRenderingComponent",
+"size": 964,
+"spanish": false
+},
+"521": {
+"name": "useEventEmitter",
+"size": 1971,
+"spanish": false
+},
+"522": {
+"name": "useFocusEvents",
+"size": 1565,
+"spanish": false
+},
+"523": {
+"name": "useFocusedListenersChildrenAdapter",
+"size": 1215,
+"spanish": false
+},
+"524": {
+"name": "useLazyValue",
+"size": 928,
+"spanish": false
+},
+"525": {
+"name": "useNavigationHelpers",
+"size": 1781,
+"spanish": false
+},
+"526": {
+"name": "",
+"size": 1145,
+"spanish": false
+},
+"527": {
+"name": "useRegisterNavigator",
+"size": 1322,
+"spanish": false
+},
+"528": {
+"name": "nanoid,customAlphabet",
+"size": 491,
+"spanish": false
+},
+"529": {
+"name": "useNavigationContainerRef",
+"size": 989,
+"spanish": false
+},
+"530": {
+"name": "usePreventRemove",
+"size": 1630,
+"spanish": false
+},
+"531": {
+"name": "usePreventBeforeUnload",
+"size": 597,
+"spanish": false
+},
+"532": {
+"name": "useRoute",
+"size": 442,
+"spanish": false
+},
+"533": {
+"name": "useStateForPath",
+"size": 337,
+"spanish": false
+},
+"534": {
+"name": "ServerContext",
+"size": 869,
+"spanish": false
+},
+"535": {
+"name": "DarkTheme",
+"size": 388,
+"spanish": false
+},
+"536": {
+"name": "fonts",
+"size": 960,
+"spanish": false
+},
+"537": {
+"name": "DefaultTheme",
+"size": 399,
+"spanish": false
+},
+"538": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"539": {
+"name": "",
+"size": 2908,
+"spanish": false
+},
+"540": {
+"name": "useLinkTo",
+"size": 1136,
+"spanish": false
+},
+"541": {
+"name": "useLocale",
+"size": 453,
+"spanish": false
+},
+"542": {
+"name": "useRoutePath",
+"size": 1199,
+"spanish": false
+},
+"543": {
+"name": "useScrollToTop",
+"size": 1907,
+"spanish": false
+},
+"544": {
+"name": "makePopAction",
+"size": 281,
+"spanish": false
+},
+"545": {
+"name": "NativeStackView",
+"size": 3084,
+"spanish": false
+},
+"546": {
+"name": "",
+"size": 2094,
+"spanish": false
+},
+"547": {
+"name": "",
+"size": 234,
+"spanish": false
+},
+"548": {
+"name": "",
+"size": 229,
+"spanish": false
+},
+"549": {
+"name": "",
+"size": 230,
+"spanish": false
+},
+"550": {
+"name": "",
+"size": 230,
+"spanish": false
+},
+"551": {
+"name": "",
+"size": 231,
+"spanish": false
+},
+"552": {
+"name": "Background",
+"size": 479,
+"spanish": false
+},
+"553": {
+"name": "Badge",
+"size": 1959,
+"spanish": false
+},
+"554": {
+"name": "",
+"size": 1475,
+"spanish": false
+},
+"555": {
+"name": "",
+"size": 7728,
+"spanish": false
+},
+"556": {
+"name": "Button",
+"size": 1624,
+"spanish": false
+},
+"557": {
+"name": "router",
+"size": 201,
+"spanish": false
+},
+"558": {
+"name": "",
+"size": 964,
+"spanish": false
+},
+"559": {
+"name": "useRouterActions",
+"size": 441,
+"spanish": false
+},
+"560": {
+"name": "PlatformPressable",
+"size": 3121,
+"spanish": false
+},
+"561": {
+"name": "Text",
+"size": 459,
+"spanish": false
+},
+"562": {
+"name": "getDefaultSidebarWidth",
+"size": 231,
+"spanish": false
+},
+"563": {
+"name": "getDefaultHeaderHeight",
+"size": 466,
+"spanish": false
+},
+"564": {
+"name": "getHeaderTitle",
+"size": 277,
+"spanish": false
+},
+"565": {
+"name": "Header",
+"size": 6740,
+"spanish": false
+},
+"566": {
+"name": "StatusBar,setStatusBarStyle,setStatusBarHidden,useVerticalBarEdgeIOS",
+"size": 527,
+"spanish": false
+},
+"567": {
+"name": "setStatusBarStyle,setStatusBarHidden",
+"size": 1867,
+"spanish": false
+},
+"568": {
+"name": "default",
+"size": 242,
+"spanish": false
+},
+"569": {
+"name": "disableErrorHandling,registerRootComponent,isRunningInExpoGo,getExpoGoProjectConfig,EventEmitter,SharedObject",
+"size": 2841,
+"spanish": false
+},
+"570": {
+"name": "",
+"size": 86,
+"spanish": false
+},
+"571": {
+"name": "",
+"size": 62,
+"spanish": false
+},
+"572": {
+"name": "",
+"size": 200,
+"spanish": false
+},
+"573": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"574": {
+"name": "",
+"size": 344,
+"spanish": false
+},
+"575": {
+"name": "ImportMetaRegistry",
+"size": 252,
+"spanish": false
+},
+"576": {
+"name": "",
+"size": 167,
+"spanish": false
+},
+"577": {
+"name": "",
+"size": 927,
+"spanish": false
+},
+"578": {
+"name": "",
+"size": 316,
+"spanish": false
+},
+"579": {
+"name": "default",
+"size": 401,
+"spanish": false
+},
+"580": {
+"name": "",
+"size": 311,
+"spanish": false
+},
+"581": {
+"name": "",
+"size": 237,
+"spanish": false
+},
+"582": {
+"name": "",
+"size": 988,
+"spanish": false
+},
+"583": {
+"name": "",
+"size": 586,
+"spanish": false
+},
+"584": {
+"name": "MetroServerError",
+"size": 339,
+"spanish": false
+},
+"585": {
+"name": "",
+"size": 264,
+"spanish": false
+},
+"586": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"587": {
+"name": "",
+"size": 190,
+"spanish": false
+},
+"588": {
+"name": "default",
+"size": 471,
+"spanish": false
+},
+"589": {
+"name": "default",
+"size": 1563,
+"spanish": false
+},
+"590": {
+"name": "",
+"size": 190,
+"spanish": false
+},
+"591": {
+"name": "",
+"size": 379,
+"spanish": false
+},
+"592": {
+"name": "",
+"size": 2912,
+"spanish": false
+},
+"593": {
+"name": "useSyncExternalStoreWithSelector",
+"size": 838,
+"spanish": false
+},
+"594": {
+"name": "HeaderBackButton",
+"size": 3628,
+"spanish": false
+},
+"595": {
+"name": "MaskedView",
+"size": 213,
+"spanish": false
+},
+"596": {
+"name": "HeaderButton",
+"size": 992,
+"spanish": false
+},
+"597": {
+"name": "",
+"size": 845,
+"spanish": false
+},
+"598": {
+"name": "HeaderBackground",
+"size": 862,
+"spanish": false
+},
+"599": {
+"name": "HeaderSearchBar",
+"size": 4923,
+"spanish": false
+},
+"600": {
+"name": "HeaderShownContext",
+"size": 251,
+"spanish": false
+},
+"601": {
+"name": "getNamedContext",
+"size": 1041,
+"spanish": false
+},
+"602": {
+"name": "HeaderTitle",
+"size": 720,
+"spanish": false
+},
+"603": {
+"name": "getHeaderStatusBarHeight",
+"size": 255,
+"spanish": false
+},
+"604": {
+"name": "HeaderBackContext",
+"size": 253,
+"spanish": false
+},
+"605": {
+"name": "HeaderHeightContext",
+"size": 257,
+"spanish": false
+},
+"606": {
+"name": "useHeaderHeight",
+"size": 453,
+"spanish": false
+},
+"607": {
+"name": "getLabel",
+"size": 252,
+"spanish": false
+},
+"608": {
+"name": "Label",
+"size": 536,
+"spanish": false
+},
+"609": {
+"name": "Lazy",
+"size": 1067,
+"spanish": false
+},
+"610": {
+"name": "MissingIcon",
+"size": 518,
+"spanish": false
+},
+"611": {
+"name": "ResourceSavingView",
+"size": 912,
+"spanish": false
+},
+"612": {
+"name": "SafeAreaProviderCompat",
+"size": 1801,
+"spanish": false
+},
+"613": {
+"name": "SafeAreaProvider",
+"size": 809,
+"spanish": false
+},
+"614": {
+"name": "Screen",
+"size": 2399,
+"spanish": false
+},
+"615": {
+"name": "getUnfocusedScreenProps",
+"size": 223,
+"spanish": false
+},
+"616": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"617": {
+"name": "",
+"size": 1164,
+"spanish": false
+},
+"618": {
+"name": "",
+"size": 541,
+"spanish": false
+},
+"619": {
+"name": "",
+"size": 474,
+"spanish": false
+},
+"620": {
+"name": "mergeOptions",
+"size": 485,
+"spanish": false
+},
+"621": {
+"name": "",
+"size": 1370,
+"spanish": false
+},
+"622": {
+"name": "useSafeLayoutEffect",
+"size": 319,
+"spanish": false
+},
+"623": {
+"name": "DescriptorsContext",
+"size": 284,
+"spanish": false
+},
+"624": {
+"name": "usePreviewTransition",
+"size": 1650,
+"spanish": false
+},
+"625": {
+"name": "",
+"size": 1507,
+"spanish": false
+},
+"626": {
+"name": "internalNavigationEvents",
+"size": 345,
+"spanish": false
+},
+"627": {
+"name": "",
+"size": 3406,
+"spanish": false
+},
+"628": {
+"name": "",
+"size": 2044,
+"spanish": false
+},
+"629": {
+"name": "",
+"size": 3260,
+"spanish": false
+},
+"630": {
+"name": "",
+"size": 531,
+"spanish": false
+},
+"631": {
+"name": "useFocusEffect",
+"size": 1675,
+"spanish": false
+},
+"632": {
+"name": "",
+"size": 882,
+"spanish": false
+},
+"633": {
+"name": "useNavigation",
+"size": 1048,
+"spanish": false
+},
+"634": {
+"name": "",
+"size": 1053,
+"spanish": false
+},
+"635": {
+"name": "AppOwnership,ExecutionEnvironment,UserInterfaceIdiom,default",
+"size": 2452,
+"spanish": false
+},
+"636": {
+"name": "AppOwnership,ExecutionEnvironment,UserInterfaceIdiom",
+"size": 629,
+"spanish": false
+},
+"637": {
+"name": "default",
+"size": 1958,
+"spanish": false
+},
+"638": {
+"name": "",
+"size": 835,
+"spanish": false
+},
+"639": {
+"name": "",
+"size": 573,
+"spanish": false
+},
+"640": {
+"name": "",
+"size": 527,
+"spanish": false
+},
+"641": {
+"name": "",
+"size": 343,
+"spanish": false
+},
+"642": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"643": {
+"name": "",
+"size": 421,
+"spanish": false
+},
+"644": {
+"name": "",
+"size": 516,
+"spanish": false
+},
+"645": {
+"name": "",
+"size": 932,
+"spanish": false
+},
+"646": {
+"name": "",
+"size": 1343,
+"spanish": false
+},
+"647": {
+"name": "",
+"size": 6892,
+"spanish": false
+},
+"648": {
+"name": "useCurrentRouteInfo",
+"size": 402,
+"spanish": false
+},
+"649": {
+"name": "",
+"size": 3852,
+"spanish": false
+},
+"650": {
+"name": "Redirect",
+"size": 456,
+"spanish": false
+},
+"651": {
+"name": "useRouter",
+"size": 523,
+"spanish": false
+},
+"652": {
+"name": "",
+"size": 403,
+"spanish": false
+},
+"653": {
+"name": "",
+"size": 397,
+"spanish": false
+},
+"654": {
+"name": "LoaderRouteLifecycle",
+"size": 608,
+"spanish": false
+},
+"655": {
+"name": "",
+"size": 567,
+"spanish": false
+},
+"656": {
+"name": "LoaderClient",
+"size": 2051,
+"spanish": false
+},
+"657": {
+"name": "LoaderSuspenseStore",
+"size": 634,
+"spanish": false
+},
+"658": {
+"name": "",
+"size": 818,
+"spanish": false
+},
+"659": {
+"name": "",
+"size": 485,
+"spanish": false
+},
+"660": {
+"name": "resolveLoaderPath",
+"size": 372,
+"spanish": false
+},
+"661": {
+"name": "getSingularId",
+"size": 365,
+"spanish": false
+},
+"662": {
+"name": "useIsFocused",
+"size": 213,
+"spanish": false
+},
+"663": {
+"name": "EmptyRoute",
+"size": 454,
+"spanish": false
+},
+"664": {
+"name": "",
+"size": 2130,
+"spanish": false
+},
+"665": {
+"name": "",
+"size": 1439,
+"spanish": false
+},
+"666": {
+"name": "",
+"size": 606,
+"spanish": false
+},
+"667": {
+"name": "",
+"size": 449,
+"spanish": false
+},
+"668": {
+"name": "",
+"size": 545,
+"spanish": false
+},
+"669": {
+"name": "",
+"size": 6739,
+"spanish": false
+},
+"670": {
+"name": "BottomTabBarHeightCallbackContext",
+"size": 889,
+"spanish": false
+},
+"671": {
+"name": "useIsKeyboardShown",
+"size": 1269,
+"spanish": false
+},
+"672": {
+"name": "BottomTabItem",
+"size": 3705,
+"spanish": false
+},
+"673": {
+"name": "TabBarIcon",
+"size": 1285,
+"spanish": false
+},
+"674": {
+"name": "BottomTabView",
+"size": 4517,
+"spanish": false
+},
+"675": {
+"name": "BottomTabBarHeightContext",
+"size": 881,
+"spanish": false
+},
+"676": {
+"name": "useAnimatedHashMap",
+"size": 1198,
+"spanish": false
+},
+"677": {
+"name": "",
+"size": 772,
+"spanish": false
+},
+"678": {
+"name": "enableScreens,enableFreeze,screensEnabled,freezeEnabled,Screen,InnerScreen",
+"size": 3309,
+"spanish": false
+},
+"679": {
+"name": "default",
+"size": 185,
+"spanish": false
+},
+"680": {
+"name": "isNativePlatformSupported",
+"size": 440,
+"spanish": false
+},
+"681": {
+"name": "default,InnerScreen,NativeScreen,ScreenContext",
+"size": 1176,
+"spanish": false
+},
+"682": {
+"name": "ScreenStackHeaderBackButtonImage,ScreenStackHeaderRightView,ScreenStackHeaderLeftView,ScreenStackHeaderCenterView,ScreenStackHeaderSearchBarView,ScreenStackHeaderConfig",
+"size": 1452,
+"spanish": false
+},
+"683": {
+"name": "default",
+"size": 247,
+"spanish": false
+},
+"684": {
+"name": "default",
+"size": 247,
+"spanish": false
+},
+"685": {
+"name": "default",
+"size": 247,
+"spanish": false
+},
+"686": {
+"name": "default",
+"size": 3555,
+"spanish": false
+},
+"687": {
+"name": "",
+"size": 75,
+"spanish": false
+},
+"688": {
+"name": "default",
+"size": 556,
+"spanish": false
+},
+"689": {
+"name": "default",
+"size": 247,
+"spanish": false
+},
+"690": {
+"name": "GHContext,RNSScreensRefContext",
+"size": 453,
+"spanish": false
+},
+"691": {
+"name": "default,FooterComponent",
+"size": 356,
+"spanish": false
+},
+"692": {
+"name": "SafeAreaView",
+"size": 254,
+"spanish": false
+},
+"693": {
+"name": "default,compatibilityFlags,featureFlags",
+"size": 2648,
+"spanish": false
+},
+"694": {
+"name": "isIOS26OrHigher",
+"size": 205,
+"spanish": false
+},
+"695": {
+"name": "EdgeInsetApplicationContext",
+"size": 1064,
+"spanish": false
+},
+"696": {
+"name": "default",
+"size": 243,
+"spanish": false
+},
+"697": {
+"name": "isSearchBarAvailableForCurrentPlatform,isHeaderBarButtonsAvailableForCurrentPlatform",
+"size": 644,
+"spanish": false
+},
+"698": {
+"name": "default",
+"size": 680,
+"spanish": false
+},
+"699": {
+"name": "default",
+"size": 474,
+"spanish": false
+},
+"700": {
+"name": "Tabs",
+"size": 250,
+"spanish": false
+},
+"701": {
+"name": "TabsHost",
+"size": 243,
+"spanish": false
+},
+"702": {
+"name": "default",
+"size": 247,
+"spanish": false
+},
+"703": {
+"name": "TabsScreen",
+"size": 245,
+"spanish": false
+},
+"704": {
+"name": "default",
+"size": 247,
+"spanish": false
+},
+"705": {
+"name": "useBottomTabBarHeight",
+"size": 468,
+"spanish": false
+},
+"706": {
+"name": "createStandardBottomTabNavigator",
+"size": 1189,
+"spanish": false
+},
+"707": {
+"name": "useNonStackAnchorWarning",
+"size": 242,
+"spanish": false
+},
+"708": {
+"name": "",
+"size": 633,
+"spanish": false
+},
+"709": {
+"name": "usePreloadPlaceholderRoutes",
+"size": 454,
+"spanish": false
+},
+"710": {
+"name": "useReconcileTabHistory",
+"size": 1057,
+"spanish": false
+},
+"711": {
+"name": "",
+"size": 584,
+"spanish": false
+},
+"712": {
+"name": "useVisibleTabsWithRedirect",
+"size": 1281,
+"spanish": false
+},
+"713": {
+"name": "orderRoutesByRouteNames",
+"size": 335,
+"spanish": false
+},
+"714": {
+"name": "useBuildHref",
+"size": 627,
+"spanish": false
+},
+"715": {
+"name": "",
+"size": 199,
+"spanish": false
+},
+"716": {
+"name": "",
+"size": 1041,
+"spanish": false
+},
+"717": {
+"name": "ActivityContents",
+"size": 794,
+"spanish": false
+},
+"718": {
+"name": "SuspenseFallback",
+"size": 231,
+"spanish": false
+},
+"719": {
+"name": "Try",
+"size": 1227,
+"spanish": false
+},
+"720": {
+"name": "",
+"size": 732,
+"spanish": false
+},
+"721": {
+"name": "",
+"size": 291,
+"spanish": false
+},
+"722": {
+"name": "",
+"size": 1176,
+"spanish": false
+},
+"723": {
+"name": "",
+"size": 487,
+"spanish": false
+},
+"724": {
+"name": "",
+"size": 936,
+"spanish": false
+},
+"725": {
+"name": "useStandardActions",
+"size": 435,
+"spanish": false
+},
+"726": {
+"name": "useStandardEmitter",
+"size": 544,
+"spanish": false
+},
+"727": {
+"name": "useStandardState",
+"size": 465,
+"spanish": false
+},
+"728": {
+"name": "IsWithinNativeNavigator",
+"size": 289,
+"spanish": false
+},
+"729": {
+"name": "createNativeStackProps",
+"size": 340,
+"spanish": false
+},
+"730": {
+"name": "createBaseStackProps",
+"size": 467,
+"spanish": false
+},
+"731": {
+"name": "subscribePopToTopOnParentTabPress",
+"size": 459,
+"spanish": false
+},
+"732": {
+"name": "",
+"size": 4119,
+"spanish": false
+},
+"733": {
+"name": "",
+"size": 994,
+"spanish": false
+},
+"734": {
+"name": "",
+"size": 1665,
+"spanish": false
+},
+"735": {
+"name": "",
+"size": 1415,
+"spanish": false
+},
+"736": {
+"name": "",
+"size": 958,
+"spanish": false
+},
+"737": {
+"name": "",
+"size": 374,
+"spanish": false
+},
+"738": {
+"name": "StackToolbar",
+"size": 694,
+"spanish": false
+},
+"739": {
+"name": "",
+"size": 1332,
+"spanish": false
+},
+"740": {
+"name": "",
+"size": 586,
+"spanish": false
+},
+"741": {
+"name": "",
+"size": 1955,
+"spanish": false
+},
+"742": {
+"name": "",
+"size": 713,
+"spanish": false
+},
+"743": {
+"name": "NativeToolbarButton",
+"size": 205,
+"spanish": false
+},
+"744": {
+"name": "",
+"size": 2422,
+"spanish": false
+},
+"745": {
+"name": "NativeMenuContext",
+"size": 283,
+"spanish": false
+},
+"746": {
+"name": "",
+"size": 345,
+"spanish": false
+},
+"747": {
+"name": "",
+"size": 3214,
+"spanish": false
+},
+"748": {
+"name": "",
+"size": 327,
+"spanish": false
+},
+"749": {
+"name": "StackToolbarSearchBarSlot",
+"size": 477,
+"spanish": false
+},
+"750": {
+"name": "NativeToolbarSearchBarSlot",
+"size": 212,
+"spanish": false
+},
+"751": {
+"name": "",
+"size": 722,
+"spanish": false
+},
+"752": {
+"name": "NativeToolbarSpacer",
+"size": 205,
+"spanish": false
+},
+"753": {
+"name": "",
+"size": 865,
+"spanish": false
+},
+"754": {
+"name": "NativeToolbarView",
+"size": 203,
+"spanish": false
+},
+"755": {
+"name": "processHeaderItemsForPlatform",
+"size": 228,
+"spanish": false
+},
+"756": {
+"name": "",
+"size": 558,
+"spanish": false
+},
+"757": {
+"name": "",
+"size": 380,
+"spanish": false
+},
+"758": {
+"name": "",
+"size": 1438,
+"spanish": false
+},
+"759": {
+"name": "convertFontWeightToStringFontWeight",
+"size": 255,
+"spanish": false
+},
+"760": {
+"name": "",
+"size": 851,
+"spanish": false
+},
+"761": {
+"name": "",
+"size": 2061,
+"spanish": false
+},
+"762": {
+"name": "mapProtectedScreen",
+"size": 1673,
+"spanish": false
+},
+"763": {
+"name": "",
+"size": 1197,
+"spanish": false
+},
+"764": {
+"name": "useRouteInfo",
+"size": 548,
+"spanish": false
+},
+"765": {
+"name": "RouteInfoContext",
+"size": 312,
+"spanish": false
+},
+"766": {
+"name": "useRootNavigationState",
+"size": 475,
+"spanish": false
+},
+"767": {
+"name": "useCanGoBack",
+"size": 482,
+"spanish": false
+},
+"768": {
+"name": "useCanDismiss",
+"size": 485,
+"spanish": false
+},
+"769": {
+"name": "useRootNavigation",
+"size": 340,
+"spanish": false
+},
+"770": {
+"name": "useNavigationContainerRef",
+"size": 250,
+"spanish": false
+},
+"771": {
+"name": "useUnstableGlobalHref",
+"size": 270,
+"spanish": false
+},
+"772": {
+"name": "useSegments",
+"size": 249,
+"spanish": false
+},
+"773": {
+"name": "usePathname",
+"size": 249,
+"spanish": false
+},
+"774": {
+"name": "useGlobalSearchParams",
+"size": 257,
+"spanish": false
+},
+"775": {
+"name": "useLocalSearchParams",
+"size": 881,
+"spanish": false
+},
+"776": {
+"name": "useSearchParams",
+"size": 888,
+"spanish": false
+},
+"777": {
+"name": "useLoaderData",
+"size": 1107,
+"spanish": false
+},
+"778": {
+"name": "ServerDataLoaderContext",
+"size": 291,
+"spanish": false
+},
+"779": {
+"name": "readLoaderData",
+"size": 532,
+"spanish": false
+},
+"780": {
+"name": "useIsNavigating",
+"size": 327,
+"spanish": false
+},
+"781": {
+"name": "ExpoRoot",
+"size": 2997,
+"spanish": false
+},
+"782": {
+"name": "useDomComponentNavigation",
+"size": 432,
+"spanish": false
+},
+"783": {
+"name": "addGlobalDomEventListener",
+"size": 301,
+"spanish": false
+},
+"784": {
+"name": "NavigationContainer",
+"size": 2223,
+"spanish": false
+},
+"785": {
+"name": "RouterConfigContext",
+"size": 287,
+"spanish": false
+},
+"786": {
+"name": "BaseNavigationContainer",
+"size": 5112,
+"spanish": false
+},
+"787": {
+"name": "BrowserHistorySync",
+"size": 436,
+"spanish": false
+},
+"788": {
+"name": "",
+"size": 1689,
+"spanish": false
+},
+"789": {
+"name": "createBrowserHistoryAdapter",
+"size": 1114,
+"spanish": false
+},
+"790": {
+"name": "",
+"size": 8787,
+"spanish": false
+},
+"791": {
+"name": "",
+"size": 374,
+"spanish": false
+},
+"792": {
+"name": "",
+"size": 3272,
+"spanish": false
+},
+"793": {
+"name": "",
+"size": 3454,
+"spanish": false
+},
+"794": {
+"name": "createInitialState",
+"size": 532,
+"spanish": false
+},
+"795": {
+"name": "",
+"size": 939,
+"spanish": false
+},
+"796": {
+"name": "getNavigateAction",
+"size": 1045,
+"spanish": false
+},
+"797": {
+"name": "",
+"size": 2158,
+"spanish": false
+},
+"798": {
+"name": "",
+"size": 679,
+"spanish": false
+},
+"799": {
+"name": "ExpoLink",
+"size": 1466,
+"spanish": false
+},
+"800": {
+"name": "BaseExpoRouterLink",
+"size": 2050,
+"spanish": false
+},
+"801": {
+"name": "Prefetch",
+"size": 422,
+"spanish": false
+},
+"802": {
+"name": "Slot",
+"size": 1195,
+"spanish": false
+},
+"803": {
+"name": "",
+"size": 3380,
+"spanish": false
+},
+"804": {
+"name": "",
+"size": 1101,
+"spanish": false
+},
+"805": {
+"name": "",
+"size": 874,
+"spanish": false
+},
+"806": {
+"name": "LinkWithPreview",
+"size": 3210,
+"spanish": false
+},
+"807": {
+"name": "InternalLinkPreviewContext",
+"size": 296,
+"spanish": false
+},
+"808": {
+"name": "",
+"size": 1815,
+"spanish": false
+},
+"809": {
+"name": "HrefPreview",
+"size": 2919,
+"spanish": false
+},
+"810": {
+"name": "getStateForHref",
+"size": 342,
+"spanish": false
+},
+"811": {
+"name": "",
+"size": 2222,
+"spanish": false
+},
+"812": {
+"name": "",
+"size": 1331,
+"spanish": false
+},
+"813": {
+"name": "getInitialURLWithTimeout",
+"size": 1093,
+"spanish": false
+},
+"814": {
+"name": "",
+"size": 899,
+"spanish": false
+},
+"815": {
+"name": "LinkAppleZoom",
+"size": 964,
+"spanish": false
+},
+"816": {
+"name": "",
+"size": 565,
+"spanish": false
+},
+"817": {
+"name": "usePreviewActivationPath",
+"size": 906,
+"spanish": false
+},
+"818": {
+"name": "findPreviewActivationPath",
+"size": 870,
+"spanish": false
+},
+"819": {
+"name": "useZoomHref",
+"size": 210,
+"spanish": false
+},
+"820": {
+"name": "LinkAppleZoomTarget",
+"size": 730,
+"spanish": false
+},
+"821": {
+"name": "resolveNavigationDestination",
+"size": 4693,
+"spanish": false
+},
+"822": {
+"name": "",
+"size": 2114,
+"spanish": false
+},
+"823": {
+"name": "useNavigationTreeReportEvents",
+"size": 2128,
+"spanish": false
+},
+"824": {
+"name": "checkDuplicateRouteNames",
+"size": 405,
+"spanish": false
+},
+"825": {
+"name": "checkSerializable",
+"size": 807,
+"spanish": false
+},
+"826": {
+"name": "useBackButton",
+"size": 197,
+"spanish": false
+},
+"827": {
+"name": "",
+"size": 1023,
+"spanish": false
+},
+"828": {
+"name": "useRouterConfig",
+"size": 1333,
+"spanish": false
+},
+"829": {
+"name": "",
+"size": 1694,
+"spanish": false
+},
+"830": {
+"name": "",
+"size": 909,
+"spanish": false
+},
+"831": {
+"name": "",
+"size": 1592,
+"spanish": false
+},
+"832": {
+"name": "",
+"size": 7392,
+"spanish": false
+},
+"833": {
+"name": "",
+"size": 7005,
+"spanish": false
+},
+"834": {
+"name": "NoSSR",
+"size": 506,
+"spanish": false
+},
+"835": {
+"name": "Pressable",
+"size": 264,
+"spanish": false
+},
+"836": {
+"name": "useSitemap",
+"size": 927,
+"spanish": false
+},
+"837": {
+"name": "",
+"size": 198,
+"spanish": false
+},
+"838": {
+"name": "",
+"size": 197,
+"spanish": false
+},
+"839": {
+"name": "",
+"size": 201,
+"spanish": false
+},
+"840": {
+"name": "",
+"size": 201,
+"spanish": false
+},
+"841": {
+"name": "",
+"size": 204,
+"spanish": false
+},
+"842": {
+"name": "Unmatched",
+"size": 3225,
+"spanish": false
+},
+"843": {
+"name": "",
+"size": 205,
+"spanish": false
+},
+"844": {
+"name": "initScreensFeatureFlags",
+"size": 763,
+"spanish": false
+},
+"845": {
+"name": "RootUnmatched",
+"size": 1022,
+"spanish": false
+},
+"846": {
+"name": "ErrorBoundary",
+"size": 3814,
+"spanish": false
+},
+"847": {
+"name": "LocaleProvider",
+"size": 371,
+"spanish": false
+},
+"848": {
+"name": "createBaseTabProps",
+"size": 370,
+"spanish": false
+},
+"849": {
+"name": "",
+"size": 1580,
+"spanish": false
+},
+"850": {
+"name": "",
+"size": 1637,
+"spanish": false
+},
+"851": {
+"name": "",
+"size": 1005,
+"spanish": false
+},
+"852": {
+"name": "",
+"size": 535,
+"spanish": false
+},
+"853": {
+"name": "",
+"size": 522,
+"spanish": false
+},
+"854": {
+"name": "default",
+"size": 442,
+"spanish": false
+},
+"855": {
+"name": "",
+"size": 576,
+"spanish": false
+},
+"856": {
+"name": "usePreventZoomTransitionDismissal",
+"size": 217,
+"spanish": false
+},
+"857": {
+"name": "Color",
+"size": 766,
+"spanish": false
+},
+"858": {
+"name": "",
+"size": 346,
+"spanish": false
+},
+"859": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"860": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"861": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"862": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"863": {
+"name": "",
+"size": 100,
+"spanish": false
+},
+"864": {
+"name": "app/(tabs)/_layout.tsx",
+"size": 2910,
+"spanish": true
+},
+"865": {
+"name": "",
+"size": 2910,
+"spanish": true
+},
+"866": {
+"name": "useCenter",
+"size": 11987,
+"spanish": true
+},
+"867": {
+"name": "commOf,commissionOn,pvprMedio,sellers,WEEKS",
+"size": 2612,
+"spanish": false
+},
+"868": {
+"name": "isoDate,monthlyCostOf,fixedMonthly,sold",
+"size": 5919,
+"spanish": true
+},
+"869": {
+"name": "centerMoney,withEquipment,costShare,normalize,laborCost,yearBack",
+"size": 4777,
+"spanish": true
+},
+"870": {
+"name": "PERIODS,OBJ_LABEL,change,inRange,isEquipment,MONTHS",
+"size": 7090,
+"spanish": true
+},
+"871": {
+"name": "",
+"size": 2683,
+"spanish": true
+},
+"872": {
+"name": "monthKey",
+"size": 3467,
+"spanish": true
+},
+"873": {
+"name": "",
+"size": 2466,
+"spanish": true
+},
+"874": {
+"name": "",
+"size": 59,
+"spanish": false
+},
+"875": {
+"name": "",
+"size": 1899,
+"spanish": false
+},
+"876": {
+"name": "DEFAULT_PERMS,lastPreview",
+"size": 1664,
+"spanish": true
+},
+"877": {
+"name": "setupProgress,moneyEstimated",
+"size": 3392,
+"spanish": true
+},
+"878": {
+"name": "PROVIDERS,PAYMENTS,BANKS,MESSAGING,ALL_PROVIDERS,SUMMARY_OPTIONS",
+"size": 6944,
+"spanish": true
+},
+"879": {
+"name": "NotificationFeedbackType,ImpactFeedbackStyle,AndroidHaptics",
+"size": 1111,
+"spanish": false
+},
+"880": {
+"name": "default",
+"size": 1324,
+"spanish": false
+},
+"881": {
+"name": "NotificationFeedbackType,ImpactFeedbackStyle,AndroidHaptics",
+"size": 1168,
+"spanish": false
+},
+"882": {
+"name": "",
+"size": 1912,
+"spanish": false
+},
+"883": {
+"name": "",
+"size": 483,
+"spanish": false
+},
+"884": {
+"name": "app/(tabs)/agenda.tsx",
+"size": 21221,
+"spanish": true
+},
+"885": {
+"name": "",
+"size": 826,
+"spanish": false
+},
+"886": {
+"name": "eqKeys,GROUPS,minimumPrice",
+"size": 4695,
+"spanish": true
+},
+"887": {
+"name": "",
+"size": 907,
+"spanish": false
+},
+"888": {
+"name": "",
+"size": 1121,
+"spanish": false
+},
+"889": {
+"name": "saved",
+"size": 1771,
+"spanish": false
+},
+"890": {
+"name": "",
+"size": 1393,
+"spanish": false
+},
+"891": {
+"name": "",
+"size": 2597,
+"spanish": true
+},
+"892": {
+"name": "DEMO_LIBRARY",
+"size": 10375,
+"spanish": true
+},
+"893": {
+"name": "",
+"size": 597,
+"spanish": false
+},
+"894": {
+"name": "OCC_DEFAULT,REF_HOUR,proposedPrice,hourRate",
+"size": 1293,
+"spanish": false
+},
+"895": {
+"name": "",
+"size": 3947,
+"spanish": true
+},
+"896": {
+"name": "num,eur,eur2,pct,monthName,monthShort",
+"size": 1270,
+"spanish": false
+},
+"897": {
+"name": "",
+"size": 3795,
+"spanish": true
+},
+"898": {
+"name": "ClipboardPasteButton,isPasteButtonAvailable",
+"size": 2328,
+"spanish": false
+},
+"899": {
+"name": "default,clipboardEventName",
+"size": 359,
+"spanish": false
+},
+"900": {
+"name": "default",
+"size": 3094,
+"spanish": false
+},
+"901": {
+"name": "ContentType,StringFormat",
+"size": 432,
+"spanish": false
+},
+"902": {
+"name": "ClipboardUnavailableException,CopyFailureException,PasteFailureException,NoPermissionException",
+"size": 957,
+"spanish": false
+},
+"903": {
+"name": "",
+"size": 1355,
+"spanish": false
+},
+"904": {
+"name": "",
+"size": 217,
+"spanish": false
+},
+"905": {
+"name": "",
+"size": 322,
+"spanish": false
+},
+"906": {
+"name": "default",
+"size": 211,
+"spanish": false
+},
+"907": {
+"name": "",
+"size": 5516,
+"spanish": true
+},
+"908": {
+"name": "fill,waLink,mailLink",
+"size": 1623,
+"spanish": true
+},
+"909": {
+"name": "chargeFromAppt",
+"size": 20090,
+"spanish": true
+},
+"910": {
+"name": "CONSENT_TEXT,accessLabel,accessMessages",
+"size": 3778,
+"spanish": true
+},
+"911": {
+"name": "FIELD_LABEL,uid,ALIYA_URL,TEMPLATE_CSV,searchProducts",
+"size": 3959,
+"spanish": true
+},
+"912": {
+"name": "set_cptable,set_fs,version,parse_xlscfb,parse_zip,read",
+"size": 423578,
+"spanish": true
+},
+"913": {
+"name": "Legend,Tag,KV,Tile,Tiles,DarkBox",
+"size": 20974,
+"spanish": true
+},
+"914": {
+"name": "SectionTitle,List,Row,Big,DARK",
+"size": 5825,
+"spanish": false
+},
+"915": {
+"name": "left",
+"size": 606,
+"spanish": false
+},
+"916": {
+"name": "app/(tabs)/index.tsx",
+"size": 28484,
+"spanish": true
+},
+"917": {
+"name": "top3,forArea",
+"size": 2291,
+"spanish": true
+},
+"918": {
+"name": "PRICE_MONTH,TRIAL_DAYS,SUPPORT,isManual",
+"size": 1904,
+"spanish": true
+},
+"919": {
+"name": "",
+"size": 11205,
+"spanish": true
+},
+"920": {
+"name": "app/(tabs)/informes.tsx",
+"size": 3946,
+"spanish": true
+},
+"921": {
+"name": "app/(tabs)/mas.tsx",
+"size": 9798,
+"spanish": true
+},
+"922": {
+"name": "",
+"size": 346,
+"spanish": false
+},
+"923": {
+"name": "",
+"size": 946,
+"spanish": false
+},
+"924": {
+"name": "AuthenticationType,SecurityLevel",
+"size": 1964,
+"spanish": false
+},
+"925": {
+"name": "default",
+"size": 352,
+"spanish": false
+},
+"926": {
+"name": "AuthenticationType,SecurityLevel",
+"size": 806,
+"spanish": false
+},
+"927": {
+"name": "AFTER_FIRST_UNLOCK,AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,ALWAYS,WHEN_PASSCODE_SET_THIS_DEVICE_ONLY,ALWAYS_THIS_DEVICE_ONLY,WHEN_UNLOCKED",
+"size": 2240,
+"spanish": false
+},
+"928": {
+"name": "default",
+"size": 185,
+"spanish": false
+},
+"929": {
+"name": "GUIDE",
+"size": 1969,
+"spanish": true
+},
+"930": {
+"name": "app/_layout.tsx",
+"size": 3792,
+"spanish": true
+},
+"931": {
+"name": "__metadata__,Geist_100Thin,Geist_200ExtraLight,Geist_300Light,Geist_400Regular,Geist_500Medium",
+"size": 2302,
+"spanish": false
+},
+"932": {
+"name": "",
+"size": 293,
+"spanish": false
+},
+"933": {
+"name": "useFonts",
+"size": 571,
+"spanish": false
+},
+"934": {
+"name": "FontDisplay",
+"size": 3654,
+"spanish": false
+},
+"935": {
+"name": "default",
+"size": 4475,
+"spanish": false
+},
+"936": {
+"name": "",
+"size": 1263,
+"spanish": false
+},
+"937": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"938": {
+"name": "",
+"size": 1242,
+"spanish": false
+},
+"939": {
+"name": "",
+"size": 479,
+"spanish": false
+},
+"940": {
+"name": "",
+"size": 535,
+"spanish": false
+},
+"941": {
+"name": "ANDROID_EMBEDDED_URL_BASE_RESOURCE,Asset",
+"size": 3148,
+"spanish": false
+},
+"942": {
+"name": "",
+"size": 1384,
+"spanish": false
+},
+"943": {
+"name": "getBundleUrl",
+"size": 381,
+"spanish": false
+},
+"944": {
+"name": "default",
+"size": 1073,
+"spanish": false
+},
+"945": {
+"name": "IS_ENV_WITH_LOCAL_ASSETS,manifestBaseUrl",
+"size": 375,
+"spanish": false
+},
+"946": {
+"name": "",
+"size": 633,
+"spanish": false
+},
+"947": {
+"name": "",
+"size": 148,
+"spanish": false
+},
+"948": {
+"name": "",
+"size": 485,
+"spanish": false
+},
+"949": {
+"name": "",
+"size": 146,
+"spanish": false
+},
+"950": {
+"name": "default,pickScale",
+"size": 682,
+"spanish": false
+},
+"951": {
+"name": "",
+"size": 282,
+"spanish": false
+},
+"952": {
+"name": "",
+"size": 2359,
+"spanish": false
+},
+"953": {
+"name": "",
+"size": 488,
+"spanish": false
+},
+"954": {
+"name": "loadPromises",
+"size": 565,
+"spanish": false
+},
+"955": {
+"name": "withServerContext",
+"size": 969,
+"spanish": false
+},
+"956": {
+"name": "FontDisplay",
+"size": 302,
+"spanish": false
+},
+"957": {
+"name": "",
+"size": 437,
+"spanish": false
+},
+"958": {
+"name": "default",
+"size": 370,
+"spanish": false
+},
+"959": {
+"name": "useFonts",
+"size": 683,
+"spanish": false
+},
+"960": {
+"name": "",
+"size": 2195,
+"spanish": false
+},
+"961": {
+"name": "",
+"size": 168,
+"spanish": false
+},
+"962": {
+"name": "",
+"size": 180,
+"spanish": false
+},
+"963": {
+"name": "",
+"size": 170,
+"spanish": false
+},
+"964": {
+"name": "",
+"size": 121109,
+"spanish": false
+},
+"965": {
+"name": "",
+"size": 121197,
+"spanish": false
+},
+"966": {
+"name": "",
+"size": 121281,
+"spanish": false
+},
+"967": {
+"name": "",
+"size": 121221,
+"spanish": false
+},
+"968": {
+"name": "",
+"size": 178,
+"spanish": false
+},
+"969": {
+"name": "",
+"size": 170,
+"spanish": false
+},
+"970": {
+"name": "",
+"size": 182,
+"spanish": false
+},
+"971": {
+"name": "",
+"size": 194,
+"spanish": false
+},
+"972": {
+"name": "",
+"size": 184,
+"spanish": false
+},
+"973": {
+"name": "",
+"size": 188,
+"spanish": false
+},
+"974": {
+"name": "",
+"size": 186,
+"spanish": false
+},
+"975": {
+"name": "",
+"size": 190,
+"spanish": false
+},
+"976": {
+"name": "",
+"size": 182,
+"spanish": false
+},
+"977": {
+"name": "",
+"size": 192,
+"spanish": false
+},
+"978": {
+"name": "",
+"size": 184,
+"spanish": false
+},
+"979": {
+"name": "Fraunces_700Bold",
+"size": 204,
+"spanish": false
+},
+"980": {
+"name": "",
+"size": 96741,
+"spanish": false
+},
+"981": {
+"name": "",
+"size": 2350,
+"spanish": false
+},
+"982": {
+"name": "",
+"size": 2363,
+"spanish": true
+},
+"983": {
+"name": "app/acceso.tsx",
+"size": 4193,
+"spanish": true
+},
+"984": {
+"name": "app/ajustes.tsx",
+"size": 6724,
+"spanish": true
+},
+"985": {
+"name": "Group",
+"size": 6396,
+"spanish": true
+},
+"986": {
+"name": "",
+"size": 2734,
+"spanish": true
+},
+"987": {
+"name": "app/alta.tsx",
+"size": 5479,
+"spanish": true
+},
+"988": {
+"name": "app/aparatos.tsx",
+"size": 7994,
+"spanish": true
+},
+"989": {
+"name": "app/asistente.tsx",
+"size": 5758,
+"spanish": true
+},
+"990": {
+"name": "app/ausencias.tsx",
+"size": 4083,
+"spanish": true
+},
+"991": {
+"name": "app/clientas.tsx",
+"size": 3591,
+"spanish": true
+},
+"992": {
+"name": "app/cobros.tsx",
+"size": 8662,
+"spanish": true
+},
+"993": {
+"name": "app/compras.tsx",
+"size": 8944,
+"spanish": true
+},
+"994": {
+"name": "OVER",
+"size": 963,
+"spanish": false
+},
+"995": {
+"name": "FAMILIES,FAMILY_HINT",
+"size": 1431,
+"spanish": true
+},
+"996": {
+"name": "isoOf,keyOf,findProduct,newProduct",
+"size": 2524,
+"spanish": false
+},
+"997": {
+"name": "",
+"size": 567,
+"spanish": false
+},
+"998": {
+"name": "default",
+"size": 1462,
+"spanish": false
+},
+"999": {
+"name": "",
+"size": 39,
+"spanish": false
+},
+"1000": {
+"name": "useMediaLibraryPermissions,useCameraPermissions,PermissionStatus",
+"size": 2626,
+"spanish": false
+},
+"1001": {
+"name": "default",
+"size": 3509,
+"spanish": false
+},
+"1002": {
+"name": "MediaTypeOptions,VideoExportPreset,UIImagePickerControllerQualityType,UIImagePickerPresentationStyle,UIImagePickerPreferredAssetRepresentationMode,CameraType",
+"size": 1805,
+"spanish": false
+},
+"1003": {
+"name": "",
+"size": 623,
+"spanish": false
+},
+"1004": {
+"name": "Paths,File,Directory,UploadTask,DownloadTask,DEFAULT_DEBOUNCE_MS",
+"size": 1168,
+"spanish": false
+},
+"1005": {
+"name": "Paths",
+"size": 836,
+"spanish": false
+},
+"1006": {
+"name": "Directory",
+"size": 913,
+"spanish": false
+},
+"1007": {
+"name": "default",
+"size": 2272,
+"spanish": false
+},
+"1008": {
+"name": "File",
+"size": 3695,
+"spanish": false
+},
+"1009": {
+"name": "EncodingType,FileMode",
+"size": 433,
+"spanish": false
+},
+"1010": {
+"name": "UploadTask,DownloadTask",
+"size": 5295,
+"spanish": false
+},
+"1011": {
+"name": "FileSystemWatcher",
+"size": 289,
+"spanish": false
+},
+"1012": {
+"name": "FileSystemReadableStreamSource,FileSystemWritableSink",
+"size": 868,
+"spanish": false
+},
+"1013": {
+"name": "PathUtilities",
+"size": 1623,
+"spanish": false
+},
+"1014": {
+"name": "sep,delimiter",
+"size": 3677,
+"spanish": false
+},
+"1015": {
+"name": "",
+"size": 842,
+"spanish": false
+},
+"1016": {
+"name": "",
+"size": 1025,
+"spanish": false
+},
+"1017": {
+"name": "",
+"size": 40,
+"spanish": false
+},
+"1018": {
+"name": "DEFAULT_DEBOUNCE_MS",
+"size": 201,
+"spanish": false
+},
+"1019": {
+"name": "UploadType",
+"size": 282,
+"spanish": false
+},
+"1020": {
+"name": "",
+"size": 40,
+"spanish": false
+},
+"1021": {
+"name": "",
+"size": 1617,
+"spanish": false
+},
+"1022": {
+"name": "app/conectar.tsx",
+"size": 7125,
+"spanish": true
+},
+"1023": {
+"name": "",
+"size": 956,
+"spanish": true
+},
+"1024": {
+"name": "app/conexiones.tsx",
+"size": 5529,
+"spanish": true
+},
+"1025": {
+"name": "app/costes.tsx",
+"size": 11518,
+"spanish": true
+},
+"1026": {
+"name": "MES",
+"size": 772,
+"spanish": false
+},
+"1027": {
+"name": "app/datos.tsx",
+"size": 11994,
+"spanish": true
+},
+"1028": {
+"name": "",
+"size": 986,
+"spanish": true
+},
+"1029": {
+"name": "app/detalle/[tipo].tsx",
+"size": 707,
+"spanish": true
+},
+"1030": {
+"name": "",
+"size": 17324,
+"spanish": true
+},
+"1031": {
+"name": "",
+"size": 10177,
+"spanish": true
+},
+"1032": {
+"name": "",
+"size": 13400,
+"spanish": true
+},
+"1033": {
+"name": "",
+"size": 13873,
+"spanish": true
+},
+"1034": {
+"name": "",
+"size": 11838,
+"spanish": true
+},
+"1035": {
+"name": "app/empleada.tsx",
+"size": 13872,
+"spanish": true
+},
+"1036": {
+"name": "app/equipo.tsx",
+"size": 2486,
+"spanish": true
+},
+"1037": {
+"name": "app/facturas.tsx",
+"size": 6937,
+"spanish": true
+},
+"1038": {
+"name": "app/informe.tsx",
+"size": 7739,
+"spanish": true
+},
+"1039": {
+"name": "",
+"size": 3360,
+"spanish": false
+},
+"1040": {
+"name": "Orientation",
+"size": 617,
+"spanish": false
+},
+"1041": {
+"name": "default",
+"size": 325,
+"spanish": false
+},
+"1042": {
+"name": "useIncomingShare",
+"size": 402,
+"spanish": false
+},
+"1043": {
+"name": "",
+"size": 1341,
+"spanish": false
+},
+"1044": {
+"name": "",
+"size": 718,
+"spanish": false
+},
+"1045": {
+"name": "default",
+"size": 699,
+"spanish": false
+},
+"1046": {
+"name": "app/objetivos.tsx",
+"size": 8637,
+"spanish": true
+},
+"1047": {
+"name": "app/parametros.tsx",
+"size": 6522,
+"spanish": true
+},
+"1048": {
+"name": "app/pasos.tsx",
+"size": 2768,
+"spanish": true
+},
+"1049": {
+"name": "app/persona/[id].tsx",
+"size": 4884,
+"spanish": true
+},
+"1050": {
+"name": "",
+"size": 5838,
+"spanish": false
+},
+"1051": {
+"name": "app/plan.tsx",
+"size": 6562,
+"spanish": true
+},
+"1052": {
+"name": "cancelPlan,resumePlan,billingPortal",
+"size": 1284,
+"spanish": false
+},
+"1053": {
+"name": "app/precios.tsx",
+"size": 3477,
+"spanish": true
+},
+"1054": {
+"name": "app/productos.tsx",
+"size": 15613,
+"spanish": true
+},
+"1055": {
+"name": "app/resumen-dia.tsx",
+"size": 7254,
+"spanish": true
+},
+"1056": {
+"name": "app/revisar-servicios.tsx",
+"size": 6578,
+"spanish": true
+},
+"1057": {
+"name": "app/revisar.tsx",
+"size": 2699,
+"spanish": true
+},
+"1058": {
+"name": "app/servicio-editar.tsx",
+"size": 8119,
+"spanish": true
+},
+"1059": {
+"name": "escCost",
+"size": 5694,
+"spanish": true
+},
+"1060": {
+"name": "app/servicio/[key].tsx",
+"size": 5764,
+"spanish": true
+},
+"1061": {
+"name": "app/servicios.tsx",
+"size": 9865,
+"spanish": true
+},
+"1062": {
+"name": "app/simular.tsx",
+"size": 5373,
+"spanish": true
+},
+"1063": {
+"name": "default",
+"size": 386,
+"spanish": false
+},
+"1064": {
+"name": "",
+"size": 550,
+"spanish": false
+},
+"1065": {
+"name": "",
+"size": 12322,
+"spanish": false
+},
+"1066": {
+"name": "",
+"size": 101,
+"spanish": false
+},
+"1067": {
+"name": "renderRootComponent",
+"size": 1747,
+"spanish": false
+}
+}

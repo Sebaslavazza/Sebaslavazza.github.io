@@ -1,0 +1,1418 @@
+__d(
+  function (_g, _r, _i, _a, _m, _e, _d) {
+    "use strict";
+    function e(e) {
+      return e && e.__esModule ? e : { default: e };
+    }
+    (Object.defineProperty(_e, "__esModule", { value: !0 }),
+      Object.defineProperty(_e, "default", {
+        enumerable: !0,
+        get: function () {
+          return L;
+        },
+      }));
+    var r = _r(_d[0]),
+      t = _r(_d[1]),
+      o = _r(_d[2]),
+      a = e(_r(_d[3])),
+      n = e(_r(_d[4])),
+      i = e(_r(_d[5])),
+      s = e(_r(_d[6])),
+      l = e(_r(_d[7])),
+      d = e(_r(_d[8])),
+      c = _r(_d[9]),
+      u = _r(_d[10]),
+      p = _r(_d[11]),
+      h = e(p),
+      m = _r(_d[12]),
+      g = _r(_d[13]),
+      f = _r(_d[14]),
+      b = _r(_d[15]),
+      x = _r(_d[16]),
+      C = _r(_d[17]),
+      j = _r(_d[18]),
+      y = _r(_d[19]),
+      v = _r(_d[20]),
+      w = _r(_d[21]),
+      T = _r(_d[22]),
+      z = _r(_d[23]),
+      k = _r(_d[24]),
+      M = _r(_d[25]),
+      S = _r(_d[26]),
+      H = _r(_d[27]),
+      R = _r(_d[28]),
+      P = _r(_d[29]),
+      D = _r(_d[30]),
+      I = _r(_d[31]),
+      $ = _r(_d[32]),
+      TI = _r(_d[33]);
+    const _ = {
+        koibox: "https://app.koibox.cloud",
+        booksy: "https://booksy.com/biz",
+        treatwell: "https://connect.treatwell.es",
+        fresha: "https://partners.fresha.com",
+        flowww: "https://app.flowww.net",
+        agendapro: "https://app.agendapro.com",
+      },
+      B = [
+        [/l[a\xe1]ser|diodo/i, "L\xe1ser de diodo"],
+        [/radiofrec|indiba/i, "Radiofrecuencia"],
+        [/presoter/i, "Presoterapia"],
+        [/cavitac/i, "Cavitaci\xf3n"],
+        [/hifu/i, "HIFU"],
+      ],
+      F = (e) => (e.equipment ? (B.find(([r]) => r.test(e.equipment))?.[1] ?? e.equipment) : null);
+    function L() {
+      const e = (0, c.useRouter)(),
+        { center: B, employees: L, formerEmployees: W, costs: U, fixed: N, connections: G, equipment: Y } = (0, m.useCenter)(),
+        J = (0, o.useMemo)(() => (0, r.withEquipment)(N, Y), [N, Y]),
+        Q = (0, z.setupSteps)({ center: B, employees: L, costs: U, fixed: N, connections: G }),
+        K = (0, z.setupProgress)(Q),
+        X = (0, z.moneyEstimated)(Q),
+        { laborPerMin: Z, capacity: ee } = (0, g.useServices)(),
+        [re, te] = (0, o.useState)("mes"),
+        [oe, ae] = (0, o.useState)(new Date()),
+        [ne, ie] = (0, o.useState)([]),
+        { me: se, perms: le } = (0, k.useMe)(L),
+        de = se ? [se.id] : ne,
+        ce = (0, b.range)(re, oe),
+        ue = (0, b.title)(re, oe),
+        pe = (0, v.params)(B),
+        he = (0, f.useAppointments)(ce.from, ce.to).rows,
+        me = (0, f.useAppointments)(ce.prevFrom, ce.prevTo).rows,
+        [ge, fe] = (0, o.useState)("prev"),
+        be = v.yearBack,
+        xe = (() => {
+          const e = (0, b.iso)(new Date());
+          return ce.from <= e && e < ce.to ? e : ce.to;
+        })(),
+        Ce = (0, f.useAppointments)(be(ce.from), be(xe)).rows,
+        je = new Date(),
+        ye = new Date(je.getFullYear(), je.getMonth(), je.getDate() + 1),
+        ve = new Date(je.getFullYear(), je.getMonth() + 1, 0),
+        we = new Date(je.getFullYear(), je.getMonth(), je.getDate() + 7),
+        Te = (0, b.iso)(ve > we ? ve : we),
+        ze = (0, f.useAppointments)((0, b.iso)(ye), Te, !0).rows,
+        ke = (0, o.useMemo)(() => {
+          const e = J.reduce((e, t) => e + (0, r.fixedMonthly)(t), 0),
+            t = ee ? (0, x.cabinMinutes)(ee, L) : 0;
+          return {
+            laborPerMin: Z,
+            fixedPerMin: t ? e / t : 0,
+            resalePct: B?.resale_cost_pct ?? 50,
+            svc: Object.fromEntries(
+              U.map((e) => [e.service_key, { material: e.material_cost ?? 0, disposables: e.disposables_cost ?? 0 }]),
+            ),
+          };
+        }, [J, ee, L, Z, B, U]),
+        Me = L.filter((e) => !de.length || de.includes(e.id)),
+        Se = (e) => e.filter((e) => Me.some((r) => r.id === e.employee_id)),
+        He = (0, b.metrics)(Se(he), ke),
+        Re = (0, b.metrics)(Se(me), ke),
+        Pe = (0, b.periodFactor)(re, B?.days_open ?? 6),
+        De = B?.target_revenue && !de.length ? B.target_revenue : 0,
+        Ie = (De || Me.reduce((e, r) => e + (0, v.monthlyTarget)(r) * (1 - (0, v.absentShare)(r, ce.from, ce.to)), 0)) * Pe,
+        $e = (new Date(ce.to).getTime() - new Date(ce.from).getTime()) / 864e5 + 1,
+        Be = (0, b.iso)(je),
+        Fe = ce.to < Be ? $e : ce.from > Be ? 0 : (new Date(Be).getTime() - new Date(ce.from).getTime()) / 864e5 + 1,
+        Le = Math.max(1e-4, Fe / $e),
+        qe = (De ? Ie : Math.max(Ie, (1.08 * Re.revenue) / Le)) || 1,
+        Ae = de.length ? Me : [...L, ...W],
+        Ve = (0, v.centerMoney)(Se(he), ke, Ae, de.length ? [] : J, B, ce.from, ce.to),
+        Ee = (0, v.centerMoney)(Se(me), ke, Ae, de.length ? [] : J, B, ce.prevFrom, ce.prevTo),
+        Oe = Ve.share,
+        We = Ve.gastos,
+        Ue = (Ee.gastos, Ve.profit),
+        Ne = "dia" !== re,
+        Ge =
+          new Set(
+            Se(he)
+              .filter((e) => "servicio" === e.kind)
+              .map((e) => e.date),
+          ).size || 1,
+        Ye =
+          new Set(
+            Se(me)
+              .filter((e) => "servicio" === e.kind)
+              .map((e) => e.date),
+          ).size || 1,
+        Je = Ne ? Ge : 1,
+        Qe = Ne ? Ye : 1,
+        Ke = (e, r) => e / r,
+        Xe = ee?.hoursOpenPerDay ?? 10,
+        Ze = (e) => {
+          const r = new Map();
+          for (const t of Se(e)) {
+            const e = "servicio" === t.kind ? F(t) : null;
+            if (!e) continue;
+            const o = r.get(e) ?? { min: 0, rev: 0 };
+            ((o.min += t.minutes), (o.rev += t.price ?? 0), r.set(e, o));
+          }
+          return r;
+        },
+        er = Ze(he),
+        rr = Ze(me),
+        tr = (e, r) => {
+          const t = [...e.values()];
+          return t.length ? (t.reduce((e, r) => e + r.min, 0) / 60 / (r * Xe * t.length)) * 100 : 0;
+        },
+        or = (e) => {
+          const r = [...e.values()],
+            t = r.reduce((e, r) => e + r.min, 0);
+          return t ? r.reduce((e, r) => e + r.rev, 0) / (t / 60) : 0;
+        },
+        ar = He.cabin.minutes ? He.cabin.revenue / (He.cabin.minutes / 60) : 50,
+        nr = (e) => {
+          const r =
+            Se(ze)
+              .filter((r) => "hueco" === r.kind && r.date <= (0, b.iso)(e))
+              .reduce((e, r) => e + r.minutes, 0) / 60;
+          return { h: r, eur: r * ar };
+        },
+        ir = [
+          ["Ma\xf1ana", nr(ye)],
+          ["Pr\xf3ximos 7 d\xedas", nr(we)],
+          ["Hasta fin de mes", nr(ve)],
+        ],
+        sr = Me.map((e) => ({
+          e: e,
+          h:
+            ze.filter((r) => r.employee_id === e.id && "hueco" === r.kind && r.date <= (0, b.iso)(we)).reduce((e, r) => e + r.minutes, 0) /
+            60,
+        })),
+        lr =
+          (Math.max(1, ...sr.map((e) => e.h)),
+          () => {
+            const r = pe.agendaUrl ?? _[G[0]?.provider ?? ""];
+            r ? n.default.openURL(r) : e.navigate({ pathname: "/agenda", params: { desde: "inicio" } });
+          }),
+        dr = (() => {
+          const e = je.getHours();
+          return e < 14 ? "Buenos d\xedas" : e < 21 ? "Buenas tardes" : "Buenas noches";
+        })(),
+        [cr, ur] = (0, o.useState)(!1),
+        [pr, hr] = (0, o.useState)(!1),
+        [mr, gr] = (0, o.useState)(null),
+        [fr, br] = (0, o.useState)(!1),
+        [xr, Cr] = (0, o.useState)(null),
+        [jr, yr] = (0, o.useState)(!1),
+        vr = (0, u.useSafeAreaInsets)(),
+        wr = We > 0 && He.revenue < 1.05 * We,
+        Tr = (He.revenue / qe) * 100,
+        zr = (Math.round(He.revenue ? (Ue / He.revenue) * 100 : 0), "dia" !== re && "semana" !== re),
+        kr =
+          "ly" === ge && zr
+            ? "mes" === re
+              ? `${ue.text.split(" ")[0].toLowerCase()} ${+ce.from.slice(0, 4) - 1}`
+              : "trimestre" === re
+                ? "el mismo trimestre de " + (+ce.from.slice(0, 4) - 1)
+                : String(+ce.from.slice(0, 4) - 1)
+            : ue.vs,
+        Mr = (0, b.change)(He.revenue, ("ly" === ge && zr ? (0, b.metrics)(Se(Ce), ke) : Re).revenue),
+        Sr = "ly" === ge && zr && !Ce.length,
+        Hr =
+          (B?.target_profit && B.target_profit,
+          Tr >= 100 * Le * 1.02 ? R.C.up : Tr >= 100 * Le * 0.92 ? R.C.up : R.C.mid,
+          (0, v.perService)(Se(he), ke).sort((e, r) => r.n - e.n)),
+        Rr = (ir[0][1], ir[1][1]),
+        Pr = Se(ze)
+          .filter((e) => "hueco" === e.kind && e.date <= (0, b.iso)(we))
+          .slice(0, 6)
+          .map((e, r) => {
+            const t = new Date(e.date),
+              o = Hr[r % Math.max(1, Hr.length)];
+            return {
+              who: (0, H.sampleClients)(8)[r].name,
+              bono: `Bono ${o?.label ?? "tratamiento"}`,
+              left: 2 + ((3 * r) % 5),
+              slot: `${b.DAYS[t.getDay()]} ${t.getDate()} a las ${e.start} con ${(0, D.firstName)(L.find((r) => r.id === e.employee_id)?.name ?? "")}`,
+            };
+          }),
+        Dr = (0, v.perService)(Se(he), ke)
+          .filter((e) => e.n >= 3)
+          .sort((e, r) => r.perHour - e.perHour),
+        Ir = Me.map((e) => ({
+          name: (0, D.firstName)(e.name),
+          value: Ke(
+            (0, b.metrics)(
+              he.filter((r) => r.employee_id === e.id),
+              ke,
+            ).revenue,
+            Je,
+          ),
+        })).sort((e, r) => r.value - e.value),
+        $r =
+          (Math.max(1, Math.round(He.cabin.clients / 24)),
+          (e) => {
+            const r = new Map();
+            for (const t of Se(he)) "servicio" === t.kind && r.set(t.date, (r.get(t.date) ?? 0) + e(t));
+            return [...r.entries()]
+              .sort((e, r) => e[0].localeCompare(r[0]))
+              .slice(-12)
+              .map((e) => e[1]);
+          }),
+        Br = Me.map((e) => {
+          const r = (0, b.metrics)(
+              he.filter((r) => r.employee_id === e.id),
+              ke,
+            ),
+            t = (0, v.monthlyTarget)(e) * Pe * (Ie ? qe / Ie : 1) * Le;
+          return { name: (0, D.firstName)(e.name), pct: t ? (r.revenue / t) * 100 : 100 };
+        }).sort((e, r) => e.pct - r.pct)[0],
+        Fr = (0, w.tips)({
+          productRate: He.product.of ? (He.product.buyers / He.product.of) * 100 : 0,
+          productBasket: He.product.basket,
+          cabinClients: He.cabin.clients,
+          worstService: Dr.length ? { label: Dr[Dr.length - 1].label, perHour: Dr[Dr.length - 1].perHour } : void 0,
+          bestService: Dr[0] ? { label: Dr[0].label, perHour: Dr[0].perHour } : void 0,
+          machineUse: er.size ? tr(er, Ge) : void 0,
+          lowPerson: Br,
+          holes7: Rr,
+          profitPct: He.revenue ? (Ue / He.revenue) * 100 : 0,
+        }),
+        Lr =
+          ((0, w.forArea)(Fr, "cabina"),
+          (0, D.num)(Ke(He.cabin.clients, Je)),
+          (0, D.eur)(Ke(He.cabin.revenue, Je)),
+          (0, b.change)(Ke(He.cabin.revenue, Je), Ke(Re.cabin.revenue, Qe)),
+          R.C.brandTint,
+          R.C.cabin,
+          $r((e) => e.price ?? 0),
+          null != He.cabin.perHour && (0, D.eur)(He.cabin.perHour),
+          Dr[0] && (Dr[0].label.split(" ").slice(0, 2).join(" "), (0, D.eur)(Dr[0].perHour)),
+          Dr.length && (Dr[Dr.length - 1].label.split(" ").slice(0, 2).join(" "), (0, D.eur)(Dr[Dr.length - 1].perHour)),
+          (0, w.forArea)(Fr, "venta"),
+          Math.round(He.product.of ? (He.product.buyers / He.product.of) * 100 : 0),
+          (0, D.eur)(Ke(He.product.revenue, Je)),
+          (0, b.change)(Ke(He.product.revenue, Je), Ke(Re.product.revenue, Qe)),
+          R.C.saleBg,
+          R.C.sale,
+          $r((e) => e.product ?? 0),
+          null != He.product.basket && (0, D.eur)(He.product.basket),
+          (0, D.eur)(Ke(Ve.ventaProfit, Je)),
+          He.product.buyers,
+          He.product.of,
+          (0, w.forArea)(Fr, "equipo"),
+          Ir[0] && Ir[0].name,
+          Me.length,
+          Me.length,
+          R.C.teamBg,
+          R.C.team,
+          Ir.map((e) => e.value),
+          Ir.slice(0, 3).map((e) => [e.name, `${(0, D.eur)(e.value)}${Ne ? " al d\xeda" : ""}`]),
+          er.size &&
+            ((0, w.forArea)(Fr, "aparatologia"),
+            (0, D.pct)(tr(er, Ge)),
+            (0, D.eur)(
+              Ke(
+                [...er.values()].reduce((e, r) => e + r.rev, 0),
+                Je,
+              ),
+            ),
+            (0, b.change)(or(er), or(rr)),
+            R.C.equipBg,
+            R.C.equip,
+            $r((e) => (e.equipment ? e.minutes : 0)),
+            (0, D.eur)(or(er)),
+            [...er.entries()]
+              .sort((e, r) => r[1].min - e[1].min)
+              .slice(0, 2)
+              .map(([e, r]) => [e, `${(0, D.pct)((r.min / 60 / (Ge * Xe)) * 100)} de uso`])),
+          {
+            centro: B?.name ?? "",
+            tipo: B?.business_type ?? "Centro de est\xe9tica",
+            ciudad: B?.city,
+            periodo: ue.text,
+            avancePeriodoPct: 100 * Le,
+            facturado: He.revenue,
+            objetivo: qe > 1 ? qe : 0,
+            gastos: We,
+            beneficio: Ue,
+            margenPct: He.revenue ? (Ue / He.revenue) * 100 : 0,
+            cambioVsAnteriorPct: (0, b.change)(He.revenue, Re.revenue),
+            clientas: He.cabin.clients,
+            cabina: { facturado: He.cabin.revenue, porHora: He.cabin.perHour ?? null },
+            venta: {
+              facturado: He.product.revenue,
+              compranDe10: He.product.of ? (He.product.buyers / He.product.of) * 10 : 0,
+              cesta: He.product.basket ?? null,
+              compradoras: He.product.buyers,
+              de: He.product.of,
+            },
+            servicios: Hr.slice(0, 15).map((e) => ({
+              key: e.key,
+              nombre: e.label,
+              veces: e.n,
+              precio: Math.round(e.price),
+              beneficioHora: Math.round(e.perHour),
+              margenPct: Math.round(e.margin),
+            })),
+            equipo: Me.map((e) => {
+              const r = (0, b.metrics)(
+                  he.filter((r) => r.employee_id === e.id),
+                  ke,
+                ),
+                t = (0, v.monthlyTarget)(e) * Pe * Le;
+              return {
+                nombre: (0, D.firstName)(e.name),
+                facturado: Math.round(r.revenue),
+                objetivoPct: t ? Math.round((r.revenue / t) * 100) : 0,
+              };
+            }),
+            huecos7: { horas: Rr.h, sinFacturar: Math.round(Rr.eur) },
+            aparatos: er.size
+              ? { usoPct: tr(er, Ge), porHora: Math.round(or(er)), horasMes: 4.3 * (B?.days_open ?? 6) * Xe * er.size }
+              : null,
+            gastosFijos: J.map((e) => ({ nombre: String(e.label ?? e.name ?? ""), mes: Math.round((0, r.fixedMonthly)(e)) })).filter(
+              (e) => e.mes > 0,
+            ),
+          }),
+        qr = ((0, I.useAdvice)(B?.id, Lr, !se && "mes" === re), (0, I.areaAdvice)(Lr)),
+        Ar = qr.filter((e) => !e.ok),
+        Vr = (0, I.teamAdvice)(Lr, qr),
+        Wk = (0, I.weeklyTeamTip)({ services: Hr, products: B?.products, equipment: Y }),
+        [Wm, Wsend] = (0, I.useTeamMessage)(B?.id, Wk?.week),
+        [Wo, setWo] = (0, o.useState)(null),
+        Er = `hechas:${B?.id}:${(0, b.iso)(je)}`,
+        [Or, Wr] = (0, o.useState)([]);
+      (0, o.useEffect)(() => {
+        a.default
+          .getItem(Er)
+          .then((e) => Wr(e ? JSON.parse(e) : []))
+          .catch(() => {});
+      }, [Er]);
+      const Ur = (e) => {
+          const r = [...new Set([...Or, e])];
+          (Wr(r), a.default.setItem(Er, JSON.stringify(r)).catch(() => {}));
+        },
+        Nr = Ar.filter((e) => Or.includes(e.area)).length,
+        Gr = [...Ar].filter((e) => !Or.includes(e.area)).sort((e, r) => r.valor - e.valor)[0]?.area,
+        Yr = (r) => {
+          (Cr(null),
+            "llenar" === r.accion
+              ? ur(!0)
+              : "servicio" === r.accion && r.servicioKey
+                ? e.push({ pathname: "/servicio-editar", params: { key: r.servicioKey } })
+                : e.push({ pathname: "/asistente", params: { q: r.q ?? "" } }));
+        },
+        Jr = qr.find((e) => e.area === xr) ?? null;
+      if (se) {
+        const e = He.revenue ? Ve.product / (Ve.cabin + Ve.product || 1) : 0,
+          r = (0, t.commissionOn)({ ...se, target_min: (se.target_min ?? 0) * Pe }, He.revenue * (1 - e), He.revenue * e);
+        return (0, $.jsx)(S.EmpleadaInicio, {
+          me: se,
+          perms: le,
+          tip: Wm ? { area: Wm.area, titulo: Wm.title, pasos: Wm.body, semanal: !0 } : Vr,
+          kpi: { label: ue.text, revenue: He.revenue, commission: r, objective: qe, objPct: Tr, elapsed: Le, dRev: Mr, vsLabel: kr },
+        });
+      }
+      return (0, $.jsxs)(u.SafeAreaView, {
+        edges: ["top"],
+        style: { flex: 1, backgroundColor: R.C.bg },
+        children: [
+          (0, $.jsxs)(l.default, {
+            onScroll: (e) => yr(e.nativeEvent.contentOffset.y > 120),
+            scrollEventThrottle: 16,
+            contentContainerStyle: { paddingHorizontal: 16, paddingTop: se ? 140 : 192, paddingBottom: 120 },
+            children: [
+              !se && (0, M.planInfo)(B).urgent
+                ? (0, $.jsxs)(s.default, {
+                    onPress: () => {
+                      ((0, C.tap)(), e.push("/plan"));
+                    },
+                    style: {
+                      marginTop: 14,
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 10,
+                      borderRadius: 16,
+                      paddingHorizontal: 16,
+                      paddingVertical: 12,
+                      backgroundColor: R.C.surface,
+                      borderWidth: 1.5,
+                      borderColor: R.C.low,
+                    },
+                    children: [
+                      (0, $.jsxs)(d.default, {
+                        style: { flex: 1 },
+                        children: [
+                          (0, $.jsx)(C.T, { w: "bold", size: 15, color: R.C.low, children: (0, M.planInfo)(B).title }),
+                          (0, $.jsx)(C.T, {
+                            size: 13,
+                            color: R.C.muted,
+                            children:
+                              "past_due" === (0, M.planInfo)(B).state
+                                ? "Revisa tu forma de pago"
+                                : (0, M.isManual)(B)
+                                  ? "Escr\xedbenos para activar tu plan"
+                                  : "Activa tu plan para seguir usando Rentia",
+                          }),
+                        ],
+                      }),
+                      (0, $.jsx)(C.T, { w: "bold", size: 13, color: R.C.low, children: "Activar \u203a" }),
+                    ],
+                  })
+                : null,
+              !K.next || se || ("undefined" != typeof window && window.location?.search?.includes("completo"))
+                ? null
+                : (0, $.jsxs)(s.default, {
+                    onPress: () => {
+                      (0, C.tap)();
+                      const r = Q.find((e) => !e.done);
+                      e.push(`${r?.href ?? "/ajustes"}${r?.href.includes("?") ? "&" : "?"}guia=1`);
+                    },
+                    style: {
+                      marginTop: 6,
+                      marginBottom: 10,
+                      borderRadius: 22,
+                      padding: 16,
+                      backgroundColor: "#FBE9EC",
+                      borderWidth: 1.5,
+                      borderColor: R.C.low,
+                    },
+                    children: [
+                      (0, $.jsxs)(C.T, {
+                        w: "bold",
+                        size: 17,
+                        color: R.C.low,
+                        children: ["Completa tu centro \xb7 ", K.done, " de ", K.total],
+                      }),
+                      (0, $.jsx)(C.T, {
+                        w: "bold",
+                        size: 13,
+                        color: R.C.low,
+                        style: { marginTop: 4 },
+                        children: "Hasta que no est\xe9n todos los datos, no podr\xe1s empezar a trabajar con la app.",
+                      }),
+                      (0, $.jsxs)(C.T, { size: 13, style: { marginTop: 4 }, children: ["Siguiente: ", K.next?.title.toLowerCase(), "."] }),
+                      (0, $.jsx)(d.default, {
+                        style: { height: 6, borderRadius: 3, backgroundColor: "#F4CBD3", marginTop: 10, overflow: "hidden" },
+                        children: (0, $.jsx)(d.default, { style: { width: `${K.pct}%`, height: 6, backgroundColor: R.C.low } }),
+                      }),
+                      (0, $.jsx)(d.default, {
+                        style: {
+                          alignSelf: "flex-start",
+                          marginTop: 10,
+                          backgroundColor: R.C.low,
+                          borderRadius: 999,
+                          paddingHorizontal: 16,
+                          paddingVertical: 8,
+                        },
+                        children: (0, $.jsx)(C.T, { w: "bold", size: 13, color: "#fff", children: "Seguir configurando" }),
+                      }),
+                    ],
+                  }),
+              (0, $.jsxs)(s.default, {
+                onPress: () => !se && e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } }),
+                style: { marginTop: 6, borderRadius: 26, overflow: "hidden", padding: 16, backgroundColor: "#fff", ...R.shadow },
+                children: [
+                  (0, $.jsxs)(d.default, {
+                    style: { flexDirection: "row", alignItems: "center" },
+                    children: [
+                      (0, $.jsx)(C.T, {
+                        w: "semibold",
+                        size: 11,
+                        color: R.C.muted,
+                        style: { flex: 1, letterSpacing: 1.4 },
+                        numberOfLines: 1,
+                        children: `${ue.text} \xb7 ${se ? "has facturado t\xfa" : "has facturado"}`.toUpperCase(),
+                      }),
+                      (0, $.jsx)(s.default, {
+                        onPress: () => {
+                          ((0, C.tap)(), ae((e) => (0, b.shift)(re, e, -1)));
+                        },
+                        hitSlop: 10,
+                        children: (0, $.jsx)(C.T, { w: "bold", size: 17, color: R.C.muted, children: "\u2039" }),
+                      }),
+                      (0, $.jsx)(d.default, { style: { width: 14 } }),
+                      (0, $.jsx)(s.default, {
+                        onPress: () => {
+                          ((0, C.tap)(), ae((e) => (0, b.shift)(re, e, 1)));
+                        },
+                        hitSlop: 10,
+                        children: (0, $.jsx)(C.T, { w: "bold", size: 17, color: R.C.muted, children: "\u203a" }),
+                      }),
+                    ],
+                  }),
+                  se
+                    ? (0, $.jsx)(C.CountUp, {
+                        value: He.revenue,
+                        format: D.eur,
+                        size: 46,
+                        color: R.C.text,
+                        style: { fontFamily: R.F.serif, letterSpacing: -0.8, marginTop: 8 },
+                        numberOfLines: 1,
+                      })
+                    : (0, $.jsxs)(d.default, {
+                        style: { flexDirection: "row", alignItems: "flex-end", marginTop: 8, gap: 12 },
+                        children: [
+                          (0, $.jsxs)(d.default, {
+                            style: { flex: 1 },
+                            children: [
+                              (0, $.jsx)(C.CountUp, {
+                                value: He.revenue,
+                                format: D.eur,
+                                size: 36,
+                                color: R.C.text,
+                                style: { fontFamily: R.F.serif, letterSpacing: -0.8 },
+                                numberOfLines: 1,
+                              }),
+                              (0, $.jsxs)(C.T, {
+                                size: 11,
+                                color: R.C.muted,
+                                style: { marginTop: 2 },
+                                numberOfLines: 1,
+                                children: ["Gastos ", (0, D.eur)(We)],
+                              }),
+                            ],
+                          }),
+                          (0, $.jsxs)(d.default, {
+                            style: { alignItems: "flex-end", paddingLeft: 12, borderLeftWidth: 1, borderColor: R.C.line },
+                            children: [
+                              (0, $.jsx)(C.T, {
+                                w: "semibold",
+                                size: 10,
+                                color: R.C.muted,
+                                style: { letterSpacing: 1.2 },
+                                children: "MARGEN",
+                              }),
+                              (0, $.jsx)(C.CountUp, {
+                                value: Ue,
+                                format: D.eur,
+                                size: 24,
+                                color: wr ? R.C.low : R.C.brand,
+                                style: { fontFamily: R.F.serif, marginTop: 2 },
+                                numberOfLines: 1,
+                              }),
+                            ],
+                          }),
+                        ],
+                      }),
+                  (0, $.jsxs)(d.default, {
+                    style: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 6 },
+                    children: [
+                      null != Mr
+                        ? (0, $.jsx)(d.default, {
+                            style: { backgroundColor: R.C.surface2, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+                            children: (0, $.jsx)(C.T, {
+                              w: "bold",
+                              size: 12,
+                              color: R.C.text,
+                              children:
+                                Math.abs(Mr) < 0.5
+                                  ? `Igual que ${kr}`
+                                  : `${Mr >= 0 ? "\u25b2" : "\u25bc"} ${(0, D.pct)(Math.abs(Mr))} vs. ${kr}`,
+                            }),
+                          })
+                        : null,
+                      zr && he.length
+                        ? (0, $.jsx)(s.default, {
+                            onPress: () => {
+                              ((0, C.tap)(), fe((e) => ("prev" === e ? "ly" : "prev")));
+                            },
+                            hitSlop: 6,
+                            children: (0, $.jsxs)(C.T, {
+                              w: "bold",
+                              size: 12,
+                              color: R.C.brand,
+                              children: ["prev" === ge ? "Comparar con el a\xf1o pasado" : `Comparar con ${ue.vs}`, " \u203a"],
+                            }),
+                          })
+                        : null,
+                    ],
+                  }),
+                  Sr
+                    ? (0, $.jsx)(C.T, {
+                        size: 12,
+                        color: R.C.muted,
+                        style: { marginTop: 6 },
+                        children: "A\xfan no hay datos del a\xf1o pasado",
+                      })
+                    : null,
+                  (0, $.jsx)(d.default, {
+                    style: { height: 8, borderRadius: 5, backgroundColor: R.C.line, marginTop: 14, overflow: "hidden" },
+                    children: (0, $.jsx)(d.default, {
+                      style: { width: `${Math.min(100, Math.max(0, Tr))}%`, height: 8, borderRadius: 5, backgroundColor: R.C.brand },
+                    }),
+                  }),
+                  (0, $.jsxs)(C.T, {
+                    size: 12,
+                    color: R.C.muted,
+                    style: { marginTop: 6 },
+                    children: [
+                      Math.round(Math.max(0, Tr)),
+                      " % del objetivo ",
+                      "dia" === re
+                        ? "del d\xeda"
+                        : "semana" === re
+                          ? "de la semana"
+                          : "mes" === re
+                            ? "del mes"
+                            : "trimestre" === re
+                              ? "del trimestre"
+                              : "del a\xf1o",
+                      qe > 1 && qe > He.revenue ? ` \xb7 faltan ${(0, D.eur)(qe - He.revenue)}` : "",
+                    ],
+                  }),
+                  se || (!wr && !X)
+                    ? null
+                    : (0, $.jsxs)(d.default, {
+                        style: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 10 },
+                        children: [
+                          wr
+                            ? (0, $.jsx)(d.default, {
+                                style: { backgroundColor: "#FBE9EC", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+                                children: (0, $.jsx)(C.T, {
+                                  w: "bold",
+                                  size: 12,
+                                  color: R.C.low,
+                                  children:
+                                    He.revenue < We
+                                      ? `Faltan ${(0, D.eur)(We - He.revenue)} para cubrir gastos`
+                                      : `A ${(0, D.eur)(He.revenue - We)} de no cubrir gastos`,
+                                }),
+                              })
+                            : null,
+                          X
+                            ? (0, $.jsx)(C.T, {
+                                size: 11,
+                                color: R.C.muted,
+                                style: { alignSelf: "center" },
+                                children: "Estimado hasta completar tu centro",
+                              })
+                            : null,
+                        ],
+                      }),
+                ],
+              }),
+              se
+                ? (0, $.jsx)($.Fragment, {
+                    children: (0, $.jsx)(d.default, {
+                      style: { flexDirection: "row", gap: 8, marginTop: 8 },
+                      children: (se
+                        ? [
+                            [
+                              "Tu comisi\xf3n",
+                              (Ve.cabin * (se.commission_services_pct ?? 0)) / 100 + (Ve.product * (se.commission_products_pct ?? 0)) / 100,
+                              R.C.up,
+                              R.C.upBg,
+                              D.eur,
+                            ],
+                            [
+                              "Clientas",
+                              Se(he).filter((e) => "servicio" === e.kind).length,
+                              R.C.team,
+                              R.C.teamBg,
+                              (e) => String(Math.round(e)),
+                            ],
+                            [
+                              "Pendiente objetivo",
+                              Math.max(0, qe - He.revenue),
+                              R.C.brand,
+                              R.C.brandTint,
+                              qe <= 1 ? () => "\u2014" : D.eur,
+                            ],
+                          ]
+                        : [
+                            ["Beneficio", Ue, R.C.up, R.C.upBg, D.eur],
+                            ["Gastos", We, R.C.cost, R.C.costBg, D.eur],
+                            [
+                              "Pendiente objetivo",
+                              Math.max(0, qe - He.revenue),
+                              R.C.brand,
+                              R.C.brandTint,
+                              qe <= 1 ? () => "\u2014" : D.eur,
+                            ],
+                          ]
+                      ).map(([e, r, t, o, a]) =>
+                        (0, $.jsxs)(
+                          d.default,
+                          {
+                            style: { flex: 1, backgroundColor: o, borderRadius: 20, paddingHorizontal: 11, paddingVertical: 12 },
+                            children: [
+                              (0, $.jsx)(C.T, {
+                                w: "semibold",
+                                size: 10,
+                                color: R.C.muted,
+                                numberOfLines: 2,
+                                style: { letterSpacing: 1.2 },
+                                children: String(e).toUpperCase(),
+                              }),
+                              (0, $.jsx)(C.CountUp, {
+                                value: r,
+                                format: a,
+                                size: 18,
+                                color: t,
+                                style: { marginTop: 3, fontFamily: R.F.serif },
+                                numberOfLines: 1,
+                              }),
+                            ],
+                          },
+                          e,
+                        ),
+                      ),
+                    }),
+                  })
+                : (0, $.jsxs)($.Fragment, {
+                    children: [
+                      je.getHours() >= 18 && he.some((e) => e.date === (0, b.iso)(je))
+                        ? (0, $.jsxs)(s.default, {
+                            onPress: () => {
+                              ((0, C.tap)(), e.push("/resumen-dia"));
+                            },
+                            style: {
+                              flexDirection: "row",
+                              alignItems: "center",
+                              gap: 10,
+                              marginTop: 10,
+                              backgroundColor: R.C.brandTint,
+                              borderRadius: 20,
+                              paddingHorizontal: 16,
+                              paddingVertical: 12,
+                            },
+                            children: [
+                              (0, $.jsx)(C.T, { w: "bold", size: 17, color: R.C.brand, children: "\u2726" }),
+                              (0, $.jsxs)(d.default, {
+                                style: { flex: 1 },
+                                children: [
+                                  (0, $.jsx)(C.T, { w: "bold", size: 15, children: "Tu resumen de hoy est\xe1 listo" }),
+                                  (0, $.jsx)(C.T, { size: 13, color: R.C.muted, children: "Lo facturado y los huecos de ma\xf1ana" }),
+                                ],
+                              }),
+                              (0, $.jsx)(C.T, { w: "semibold", size: 17, color: R.C.faint, children: "\u203a" }),
+                            ],
+                          })
+                        : null,
+                      (0, $.jsxs)(d.default, {
+                        style: { marginTop: 16, borderRadius: 26, padding: 14, paddingTop: 16, backgroundColor: q },
+                        children: [
+                          (0, $.jsx)(C.T, {
+                            w: "bold",
+                            size: 21,
+                            style: { letterSpacing: -0.3 },
+                            children: "Tus 15 minutos de gesti\xf3n",
+                          }),
+                          (0, $.jsx)(C.T, {
+                            size: 13,
+                            color: R.C.muted,
+                            style: { marginTop: 2 },
+                            children: "Acciones clave de hoy para aumentar tu rentabilidad",
+                          }),
+                          Ar.length
+                            ? (0, $.jsxs)(d.default, {
+                                style: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10 },
+                                children: [
+                                  (0, $.jsx)(d.default, {
+                                    style: { flex: 1, height: 6, borderRadius: 3, backgroundColor: "#fff", overflow: "hidden" },
+                                    children: (0, $.jsx)(d.default, {
+                                      style: { width: (Nr / Ar.length) * 100 + "%", height: 6, backgroundColor: R.C.brand },
+                                    }),
+                                  }),
+                                  (0, $.jsx)(C.T, {
+                                    size: 12,
+                                    color: R.C.muted,
+                                    children: Nr === Ar.length ? "\xa1Todo hecho hoy!" : `${Nr} de ${Ar.length} hechas hoy`,
+                                  }),
+                                ],
+                              })
+                            : null,
+                          (0, $.jsx)(d.default, {
+                            style: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
+                            children: qr.map((e) => {
+                              const r = A[e.area],
+                                t = Or.includes(e.area),
+                                o = "agenda" === e.area,
+                                a = Gr === e.area && !t;
+                              return (0, $.jsxs)(
+                                s.default,
+                                {
+                                  onPress: () => {
+                                    ((0, C.tap)(), Cr(e.area));
+                                  },
+                                  style: {
+                                    width: o ? "100%" : "48.5%",
+                                    flexGrow: o ? 0 : 1,
+                                    flexBasis: o ? "100%" : "45%",
+                                    backgroundColor: "#fff",
+                                    borderRadius: 20,
+                                    padding: 12,
+                                    borderTopWidth: 4,
+                                    borderColor: r,
+                                    opacity: t ? 0.6 : 1,
+                                    ...R.shadow,
+                                  },
+                                  children: [
+                                    a
+                                      ? (0, $.jsx)(d.default, {
+                                          style: {
+                                            position: "absolute",
+                                            top: -10,
+                                            right: 12,
+                                            backgroundColor: R.C.brand,
+                                            borderRadius: 999,
+                                            paddingHorizontal: 9,
+                                            paddingVertical: 3,
+                                          },
+                                          children: (0, $.jsx)(C.T, {
+                                            w: "bold",
+                                            size: 10,
+                                            color: "#fff",
+                                            children: "Empieza por aqu\xed",
+                                          }),
+                                        })
+                                      : null,
+                                    (0, $.jsxs)(d.default, {
+                                      style: { flexDirection: "row", alignItems: "center", gap: 7 },
+                                      children: [
+                                        (0, $.jsx)(d.default, {
+                                          style: {
+                                            width: 28,
+                                            height: 28,
+                                            borderRadius: 9,
+                                            backgroundColor: r + "1F",
+                                            alignItems: "center",
+                                            justifyContent: "center",
+                                          },
+                                          children: (0, $.jsx)(h.default, {
+                                            width: 16,
+                                            height: 16,
+                                            viewBox: "0 0 24 24",
+                                            fill: "none",
+                                            children: (0, $.jsx)(p.Path, {
+                                              d: E[e.area] ?? O[e.area] ?? O.cabina,
+                                              stroke: r,
+                                              strokeWidth: 2,
+                                              strokeLinecap: "round",
+                                              strokeLinejoin: "round",
+                                            }),
+                                          }),
+                                        }),
+                                        (0, $.jsx)(C.T, { w: "bold", size: 12, color: r, style: { flex: 1 }, children: V[e.area] }),
+                                        t ? (0, $.jsx)(C.T, { w: "bold", size: 12, color: R.C.up, children: "Hecho \u2713" }) : null,
+                                      ],
+                                    }),
+                                    e.ok || Vr.area !== e.area || "agenda" === e.area
+                                      ? null
+                                      : (0, $.jsx)(d.default, {
+                                          style: {
+                                            alignSelf: "flex-start",
+                                            marginTop: 8,
+                                            backgroundColor: R.C.surface2,
+                                            borderRadius: 999,
+                                            paddingHorizontal: 9,
+                                            paddingVertical: 3,
+                                          },
+                                          children: (0, $.jsx)(C.T, {
+                                            w: "bold",
+                                            size: 10,
+                                            color: R.C.text,
+                                            children: "Lo hace tu equipo",
+                                          }),
+                                        }),
+                                    (0, $.jsx)(C.T, {
+                                      w: "bold",
+                                      size: 15,
+                                      style: { marginTop: 9, lineHeight: 19, flexGrow: 1 },
+                                      children: e.ok ? "Va bien \u2713" : e.titulo,
+                                    }),
+                                    e.ok
+                                      ? (0, $.jsx)(C.T, {
+                                          size: 12,
+                                          color: R.C.muted,
+                                          style: { marginTop: 4, lineHeight: 16 },
+                                          children: e.pasos,
+                                        })
+                                      : null,
+                                    e.ok
+                                      ? (0, $.jsx)(d.default, {
+                                          style: {
+                                            alignSelf: "flex-start",
+                                            marginTop: 10,
+                                            backgroundColor: r + "1F",
+                                            borderRadius: 999,
+                                            paddingHorizontal: 10,
+                                            paddingVertical: 5,
+                                          },
+                                          children: (0, $.jsx)(C.T, { w: "bold", size: 11, color: r, children: "Sin tareas hoy" }),
+                                        })
+                                      : (0, $.jsxs)(d.default, {
+                                          style: {
+                                            flexDirection: o ? "row" : "column",
+                                            alignItems: o ? "center" : "stretch",
+                                            justifyContent: "space-between",
+                                            gap: 6,
+                                            marginTop: 10,
+                                          },
+                                          children: [
+                                            (0, $.jsxs)(C.T, {
+                                              w: "bold",
+                                              size: 14,
+                                              color: r,
+                                              children: [
+                                                e.impacto,
+                                                " ",
+                                                (0, $.jsx)(C.T, { size: 11, color: R.C.muted, children: "al mes" }),
+                                              ],
+                                            }),
+                                            (0, $.jsx)(s.default, {
+                                              onPress: () => {
+                                                ((0, C.tap)(), Yr(e));
+                                              },
+                                              style: {
+                                                backgroundColor: r,
+                                                borderRadius: 999,
+                                                paddingHorizontal: 16,
+                                                paddingVertical: 8,
+                                                alignItems: "center",
+                                              },
+                                              children: (0, $.jsx)(C.T, { w: "bold", size: 13, color: "#fff", children: e.boton }),
+                                            }),
+                                          ],
+                                        }),
+                                  ],
+                                },
+                                e.area,
+                              );
+                            }),
+                          }),
+                          Wk
+                            ? (0, $.jsxs)(s.default, {
+                                onPress: () => {
+                                  ((0, C.tap)(), setWo(Wm && Wm.area === Wk.area ? Wm.body : Wk.mensaje));
+                                },
+                                style: {
+                                  marginTop: 10,
+                                  backgroundColor: "#fff",
+                                  borderRadius: 20,
+                                  padding: 14,
+                                  borderLeftWidth: 4,
+                                  borderColor: R.C.team,
+                                  ...R.shadow,
+                                },
+                                children: [
+                                  (0, $.jsx)(C.T, {
+                                    w: "bold",
+                                    size: 12,
+                                    color: R.C.team,
+                                    children: `Consejo de la semana para tu equipo \xb7 ${V[Wk.area]}`,
+                                  }),
+                                  (0, $.jsx)(C.T, { w: "bold", size: 15, style: { marginTop: 6, lineHeight: 20 }, children: Wk.titulo }),
+                                  (0, $.jsx)(C.T, { size: 12, color: R.C.muted, style: { marginTop: 4, lineHeight: 17 }, children: Wk.paraDuena }),
+                                  (0, $.jsx)(d.default, {
+                                    style: {
+                                      alignSelf: "flex-start",
+                                      marginTop: 10,
+                                      backgroundColor: Wm ? R.C.upBg : R.C.team,
+                                      borderRadius: 999,
+                                      paddingHorizontal: 14,
+                                      paddingVertical: 7,
+                                    },
+                                    children: (0, $.jsx)(C.T, {
+                                      w: "bold",
+                                      size: 13,
+                                      color: Wm ? R.C.up : "#fff",
+                                      children: Wm ? "Enviado \u2713 \xb7 lo ven al entrar" : "Enviar al equipo \u203a",
+                                    }),
+                                  }),
+                                ],
+                              })
+                            : null,
+                        ],
+                      }),
+                      (0, $.jsxs)(s.default, {
+                        onPress: () => {
+                          ((0, C.tap)(), e.push("/cobros"));
+                        },
+                        style: ({ pressed: e }) => ({
+                          marginTop: 14,
+                          flexDirection: "row",
+                          alignItems: "center",
+                          gap: 10,
+                          backgroundColor: R.C.text,
+                          borderRadius: 18,
+                          paddingHorizontal: 14,
+                          paddingVertical: 12,
+                          opacity: e ? 0.9 : 1,
+                          ...R.shadow,
+                        }),
+                        children: [
+                          (0, $.jsx)(d.default, {
+                            style: {
+                              width: 30,
+                              height: 30,
+                              borderRadius: 10,
+                              backgroundColor: "rgba(255,255,255,0.14)",
+                              alignItems: "center",
+                              justifyContent: "center",
+                            },
+                            children: (0, $.jsx)(C.T, { w: "bold", size: 15, color: "#fff", children: "\u20ac" }),
+                          }),
+                          (0, $.jsx)(C.T, { w: "bold", size: 15, color: "#fff", style: { flex: 1 }, children: "Cierre de caja" }),
+                          (0, $.jsx)(C.T, { w: "bold", size: 13, color: "rgba(255,255,255,0.8)", children: "Cerrar \u203a" }),
+                        ],
+                      }),
+                    ],
+                  }),
+            ],
+          }),
+          (0, $.jsxs)(P.Glass, {
+            radius: jr ? 24 : 30,
+            style: { position: "absolute", left: 12, right: 12, top: vr.top + 8, paddingHorizontal: 14, paddingVertical: 12 },
+            children: [
+              (0, $.jsxs)(d.default, {
+                style: { flexDirection: "row", alignItems: "center", gap: 10 },
+                children: [
+                  (0, $.jsx)(d.default, {
+                    style: {
+                      width: 38,
+                      height: 38,
+                      borderRadius: 13,
+                      backgroundColor: R.C.brand,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    },
+                    children: (0, $.jsx)(y.Logo, { size: 28 }),
+                  }),
+                  (0, $.jsxs)(d.default, {
+                    style: { flex: 1 },
+                    children: [
+                      (0, $.jsx)(C.T, { size: 12, color: R.C.muted, children: se ? B?.name : dr }),
+                      (0, $.jsx)(C.T, {
+                        w: "bold",
+                        size: 16,
+                        numberOfLines: 1,
+                        children: se ? `${dr}, ${(0, D.firstName)(se.name)}` : B?.name,
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+              (0, $.jsx)(d.default, {
+                style: { flexDirection: "row", marginTop: 10, gap: 2 },
+                children: b.PERIODS.map(([e, r]) =>
+                  (0, $.jsx)(
+                    s.default,
+                    {
+                      onPress: () => {
+                        ((0, C.tap)(), te(e), ae(new Date()));
+                      },
+                      style: {
+                        flex: 1,
+                        paddingVertical: 7,
+                        borderRadius: 14,
+                        alignItems: "center",
+                        backgroundColor: re === e ? "rgba(255,255,255,0.88)" : "transparent",
+                        ...(re === e ? R.shadow : {}),
+                      },
+                      children: (0, $.jsx)(C.T, {
+                        w: "semibold",
+                        size: 13,
+                        color: re === e ? R.C.text : R.C.muted,
+                        children: "dia" === e ? "Hoy" : "trimestre" === e ? "Trim." : r,
+                      }),
+                    },
+                    e,
+                  ),
+                ),
+              }),
+              se
+                ? null
+                : (0, $.jsxs)(d.default, {
+                    style: {
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 10,
+                      marginTop: 10,
+                      paddingTop: 10,
+                      borderTopWidth: 1,
+                      borderColor: "rgba(138,63,85,0.14)",
+                    },
+                    children: [
+                      (0, $.jsx)(C.T, {
+                        w: "semibold",
+                        size: 13,
+                        color: R.C.brand,
+                        style: { flex: 1 },
+                        numberOfLines: 1,
+                        children: "Est\xe1s viendo:",
+                      }),
+                      (0, $.jsx)(j.TeamFilter, { team: L, sel: de, onChange: ie, accent: !0 }),
+                    ],
+                  }),
+            ],
+          }),
+          (0, $.jsx)(i.default, {
+            visible: null != Wo,
+            transparent: !0,
+            animationType: "slide",
+            onRequestClose: () => setWo(null),
+            children: (0, $.jsx)(s.default, {
+              style: { flex: 1, backgroundColor: "rgba(30,20,20,0.35)", justifyContent: "flex-end" },
+              onPress: () => setWo(null),
+              children: (0, $.jsxs)(s.default, {
+                onPress: () => {},
+                style: { backgroundColor: R.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34 },
+                children: [
+                  (0, $.jsx)(C.T, { w: "bold", size: 18, children: "Mensaje para tu equipo" }),
+                  (0, $.jsx)(C.T, {
+                    size: 13,
+                    color: R.C.muted,
+                    style: { marginTop: 4 },
+                    children: "Cambia lo que necesites. Tu equipo lo ver\xe1 en su inicio cada vez que entre, durante toda la semana.",
+                  }),
+                  (0, $.jsx)(TI.default, {
+                    value: Wo ?? "",
+                    onChangeText: setWo,
+                    multiline: !0,
+                    style: {
+                      marginTop: 12,
+                      minHeight: 130,
+                      backgroundColor: "#fff",
+                      borderRadius: 14,
+                      padding: 12,
+                      fontSize: 15,
+                      color: R.C.text,
+                      textAlignVertical: "top",
+                    },
+                  }),
+                  (0, $.jsx)(s.default, {
+                    onPress: () => {
+                      ((0, C.tap)(), Wk && Wsend({ area: Wk.area, title: Wk.titulo, body: (Wo ?? "").trim() || Wk.mensaje }), setWo(null));
+                    },
+                    style: { marginTop: 14, backgroundColor: R.C.team, borderRadius: 999, paddingVertical: 13, alignItems: "center" },
+                    children: (0, $.jsx)(C.T, { w: "bold", size: 15, color: "#fff", children: Wm ? "Actualizar el mensaje" : "Enviar al equipo" }),
+                  }),
+                ],
+              }),
+            }),
+          }),
+          (0, $.jsxs)(i.default, {
+            visible: !!Jr,
+            transparent: !0,
+            animationType: "slide",
+            onRequestClose: () => Cr(null),
+            children: [
+              (0, $.jsx)(s.default, { style: { flex: 1, backgroundColor: "rgba(30,20,20,0.35)" }, onPress: () => Cr(null) }),
+              Jr
+                ? (() => {
+                    const r = Jr,
+                      t = A[r.area],
+                      o = Or.includes(r.area);
+                    return (0, $.jsxs)(d.default, {
+                      style: {
+                        backgroundColor: R.C.bg,
+                        borderTopLeftRadius: 28,
+                        borderTopRightRadius: 28,
+                        paddingHorizontal: 20,
+                        paddingTop: 12,
+                        paddingBottom: 20 + vr.bottom,
+                        maxHeight: "88%",
+                      },
+                      children: [
+                        (0, $.jsx)(d.default, {
+                          style: {
+                            alignSelf: "center",
+                            width: 40,
+                            height: 5,
+                            borderRadius: 3,
+                            backgroundColor: R.C.line,
+                            marginBottom: 14,
+                          },
+                        }),
+                        (0, $.jsxs)(l.default, {
+                          children: [
+                            (0, $.jsxs)(d.default, {
+                              style: { flexDirection: "row", alignItems: "center", gap: 8 },
+                              children: [
+                                (0, $.jsx)(d.default, {
+                                  style: {
+                                    width: 30,
+                                    height: 30,
+                                    borderRadius: 10,
+                                    backgroundColor: t + "1F",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                  },
+                                  children: (0, $.jsx)(h.default, {
+                                    width: 17,
+                                    height: 17,
+                                    viewBox: "0 0 24 24",
+                                    fill: "none",
+                                    children: (0, $.jsx)(p.Path, {
+                                      d: E[r.area] ?? O[r.area] ?? O.cabina,
+                                      stroke: t,
+                                      strokeWidth: 2,
+                                      strokeLinecap: "round",
+                                      strokeLinejoin: "round",
+                                    }),
+                                  }),
+                                }),
+                                (0, $.jsx)(C.T, { w: "bold", size: 14, color: t, children: V[r.area] }),
+                              ],
+                            }),
+                            (0, $.jsx)(C.T, {
+                              w: "bold",
+                              size: 22,
+                              style: { marginTop: 10, lineHeight: 27 },
+                              children: r.ok ? "Va bien \u2713" : r.titulo,
+                            }),
+                            r.ok
+                              ? (0, $.jsx)(C.T, { size: 15, color: R.C.muted, style: { marginTop: 8, lineHeight: 21 }, children: r.pasos })
+                              : (0, $.jsxs)($.Fragment, {
+                                  children: [
+                                    (0, $.jsx)(C.T, {
+                                      w: "semibold",
+                                      size: 11,
+                                      color: R.C.muted,
+                                      style: { letterSpacing: 1.2, marginTop: 16 },
+                                      children: "QU\xc9 HACER",
+                                    }),
+                                    (0, $.jsx)(C.T, { size: 15, style: { marginTop: 6, lineHeight: 22 }, children: r.pasos }),
+                                    (0, $.jsx)(d.default, {
+                                      style: {
+                                        alignSelf: "flex-start",
+                                        marginTop: 12,
+                                        backgroundColor: t + "1F",
+                                        borderRadius: 999,
+                                        paddingHorizontal: 12,
+                                        paddingVertical: 5,
+                                      },
+                                      children: (0, $.jsxs)(C.T, { w: "bold", size: 13, color: t, children: [r.impacto, " al mes"] }),
+                                    }),
+                                    (0, $.jsx)(s.default, {
+                                      onPress: () => {
+                                        ((0, C.tap)(), Yr(r));
+                                      },
+                                      style: {
+                                        marginTop: 16,
+                                        backgroundColor: t,
+                                        borderRadius: 999,
+                                        paddingVertical: 14,
+                                        alignItems: "center",
+                                      },
+                                      children: (0, $.jsx)(C.T, { w: "bold", size: 16, color: "#fff", children: r.boton }),
+                                    }),
+                                    (0, $.jsxs)(d.default, {
+                                      style: { flexDirection: "row", gap: 8, marginTop: 8 },
+                                      children: [
+                                        (0, $.jsx)(s.default, {
+                                          onPress: () => {
+                                            ((0, C.tap)(), Ur(r.area), Cr(null));
+                                          },
+                                          style: {
+                                            flex: 1,
+                                            borderRadius: 999,
+                                            paddingVertical: 12,
+                                            alignItems: "center",
+                                            backgroundColor: o ? R.C.upBg : "#fff",
+                                            borderWidth: 1,
+                                            borderColor: R.C.line,
+                                          },
+                                          children: (0, $.jsx)(C.T, {
+                                            w: "bold",
+                                            size: 14,
+                                            color: o ? R.C.up : R.C.text,
+                                            children: o ? "Hecho \u2713" : "Ya lo he hecho",
+                                          }),
+                                        }),
+                                        (0, $.jsx)(s.default, {
+                                          onPress: () => Cr(null),
+                                          style: {
+                                            flex: 1,
+                                            borderRadius: 999,
+                                            paddingVertical: 12,
+                                            alignItems: "center",
+                                            backgroundColor: "#fff",
+                                            borderWidth: 1,
+                                            borderColor: R.C.line,
+                                          },
+                                          children: (0, $.jsx)(C.T, { w: "bold", size: 14, color: R.C.muted, children: "M\xe1s tarde" }),
+                                        }),
+                                      ],
+                                    }),
+                                    (0, $.jsx)(C.T, {
+                                      w: "semibold",
+                                      size: 11,
+                                      color: R.C.muted,
+                                      style: { letterSpacing: 1.2, marginTop: 22 },
+                                      children: "POR QU\xc9 ESTE CONSEJO",
+                                    }),
+                                    (0, $.jsx)(d.default, {
+                                      style: { marginTop: 8, backgroundColor: "#fff", borderRadius: 16, padding: 14, gap: 8 },
+                                      children: r.porque.map((e, r) =>
+                                        (0, $.jsxs)(
+                                          d.default,
+                                          {
+                                            style: { flexDirection: "row", gap: 8 },
+                                            children: [
+                                              (0, $.jsx)(d.default, {
+                                                style: { width: 6, height: 6, borderRadius: 3, backgroundColor: t, marginTop: 7 },
+                                              }),
+                                              (0, $.jsx)(C.T, { size: 14, style: { flex: 1, lineHeight: 20 }, children: e }),
+                                            ],
+                                          },
+                                          r,
+                                        ),
+                                      ),
+                                    }),
+                                  ],
+                                }),
+                            null,
+                          ],
+                        }),
+                      ],
+                    });
+                  })()
+                : null,
+            ],
+          }),
+          (0, $.jsx)(T.SendSheet, {
+            req: cr
+              ? {
+                  title: "Avisar para llenar huecos",
+                  sub: "Clientas con sesiones de bono pendientes y el hueco que se les ofrece.",
+                  recipients: Pr.map((e) => ({
+                    name: e.who,
+                    note: `${e.bono} \xb7 ${e.slot}`,
+                    vars: { hueco: e.slot, bono: e.bono.toLowerCase() },
+                  })),
+                  template:
+                    "Hola {nombre}, tenemos un hueco el {hueco}. \xbfQuieres aprovecharlo para una sesi\xf3n de tu {bono}? \ud83d\ude0a",
+                }
+              : null,
+            onClose: () => ur(!1),
+            onSent: () => hr(!0),
+          }),
+        ],
+      });
+    }
+    (R.C.agenda,
+      R.C.agendaBg,
+      R.C.equip,
+      R.C.equipBg,
+      R.C.sale,
+      R.C.saleBg,
+      R.C.cabin,
+      R.C.brandTint,
+      R.C.team,
+      R.C.teamBg,
+      R.C.cost,
+      R.C.costBg);
+    const q = "#F1E2DA",
+      A = { agenda: R.C.agenda, cabina: R.C.brand, venta: R.C.sale, equipo: R.C.team, aparatologia: R.C.equip },
+      V = { agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" },
+      E = { agenda: "M7 3v3M17 3v3M4 8h16M5 5h14v15H5z", gastos: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8" },
+      O = {
+        cabina: "M3 13h13a4 4 0 0 1 4 4H3zM5 17v3M18 17v3M7 9.5a2 2 0 1 0 0-.01",
+        venta: "M9 3h6M10 3v3.5L8 9v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-2.5V3M8 13h8",
+        aparatologia: "M4 5h11v9H4zM15 8l5-2.5v11L15 14M8 14v6M11 14v6",
+        equipo:
+          "M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M16 11a2.5 2.5 0 1 0 0-5M3 20c0-3 2.5-5.5 5.5-5.5S14 17 14 20M16 14.5c2.8 0 5 2.2 5 5.5",
+      };
+  },
+  916,
+  [
+    868, 867, 11, 209, 457, 470, 194, 118, 26, 298, 290, 263, 866, 885, 887, 870, 886, 296, 914, 261, 869, 917, 907, 877, 876, 918, 909,
+    908, 287, 883, 896, 919, 6, 289,
+  ],
+);
