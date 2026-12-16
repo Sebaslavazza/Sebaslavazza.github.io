@@ -400,6 +400,11 @@ __d(
                 valor: falta,
                 titulo: `Vas ${(0, D.eur)(falta)} por debajo de tu objetivo`,
                 pasos: `Para llegar a ${(0, D.eur)(qe)} necesitas ${(0, D.eur)(porDia)} al d\xeda los ${quedan} d\xedas que quedan.${donde}`,
+                porque: [
+                  `Llevas ${(0, D.eur)(He.revenue)} facturados`,
+                  `A estas alturas deber\xedas llevar ${(0, D.eur)(ritmo)}`,
+                  `Objetivo del mes: ${(0, D.eur)(qe)}`,
+                ],
                 impacto: `${(0, D.eur)(Math.max(0, qe - He.revenue))}`,
                 sufijo: "por facturar",
                 boton: "Ver d\xf3nde",
@@ -423,6 +428,10 @@ __d(
                 ok: !1,
                 valor: tc - tp,
                 titulo: `${top.name}: +${pc} % este mes`,
+                porque: [
+                  `${top.name}: de ${(0, D.eur)(top.prev)} a ${(0, D.eur)(top.cur)} al mes`,
+                  `Gastos fijos: de ${(0, D.eur)(tp)} a ${(0, D.eur)(tc)} al mes`,
+                ],
                 pasos: `Tus gastos fijos van un ${Math.round(((tc - tp) / tp) * 100)} % por encima de ${ue.vs}. Lo que m\xe1s ha subido es ${top.name.toLowerCase()}: de ${(0, D.eur)(top.prev)} a ${(0, D.eur)(top.cur)} al mes. Revisa la factura y pide otra oferta si no tiene explicaci\xf3n.`,
                 impacto: `+${(0, D.eur)(top.cur - top.prev)}`,
                 sufijo: "de gasto al mes",
@@ -447,7 +456,8 @@ __d(
               ok: !1,
               valor: 0,
               titulo: Wk.titulo,
-              pasos: Wk.paraDuena,
+              pasos: "Env\xeda a tu equipo el mensaje de la semana. Lo ver\xe1n en su inicio cada vez que entren, toda la semana.",
+              porque: [Wk.paraDuena],
               impacto: Wk.valor ? `+${(0, D.eur)(Math.max(10, 10 * Math.round(Wk.valor / 10)))}` : null,
               boton: "Aplicar",
               accion: "equipo",
@@ -919,9 +929,7 @@ __d(
                               return (0, $.jsxs)(
                                 s.default,
                                 {
-                                  onPress: () => {
-                                    ((0, C.tap)(), "equipo" !== e.area || e.ok ? Cr(e.area) : Yr(e));
-                                  },
+                                  disabled: !0,
                                   style: {
                                     width: o ? "100%" : "48.5%",
                                     flexGrow: o ? 0 : 1,
@@ -1044,16 +1052,16 @@ __d(
                                               : (0, $.jsx)(C.T, { size: 12, color: R.C.muted, style: { lineHeight: 16 }, children: e.pasos }),
                                             (0, $.jsx)(s.default, {
                                               onPress: () => {
-                                                ((0, C.tap)(), Yr(e));
+                                                ((0, C.tap)(), Cr(e.area));
                                               },
                                               style: {
-                                                backgroundColor: t && "equipo" === e.area ? R.C.up : r,
+                                                backgroundColor: r,
                                                 borderRadius: 999,
                                                 paddingHorizontal: 16,
                                                 paddingVertical: 8,
                                                 alignItems: "center",
                                               },
-                                              children: (0, $.jsx)(C.T, { w: "bold", size: 13, color: "#fff", children: "Aplicar" }),
+                                              children: (0, $.jsx)(C.T, { w: "bold", size: 13, color: "#fff", children: "Ver detalles" }),
                                             }),
                                           ],
                                         }),
@@ -1356,6 +1364,33 @@ __d(
                                       children: "QU\xc9 HACER",
                                     }),
                                     (0, $.jsx)(C.T, { size: 15, style: { marginTop: 6, lineHeight: 22 }, children: r.pasos }),
+                                    ...(r.porque && r.porque.length ? [
+                                    (0, $.jsx)(C.T, {
+                                      w: "semibold",
+                                      size: 11,
+                                      color: R.C.muted,
+                                      style: { letterSpacing: 1.2, marginTop: 16 },
+                                      children: "POR QU\xc9",
+                                    }),
+                                    (0, $.jsx)(d.default, {
+                                      style: { marginTop: 8, backgroundColor: "#fff", borderRadius: 16, padding: 14, gap: 8 },
+                                      children: r.porque.map((e, r) =>
+                                        (0, $.jsxs)(
+                                          d.default,
+                                          {
+                                            style: { flexDirection: "row", gap: 8 },
+                                            children: [
+                                              (0, $.jsx)(d.default, {
+                                                style: { width: 6, height: 6, borderRadius: 3, backgroundColor: t, marginTop: 7 },
+                                              }),
+                                              (0, $.jsx)(C.T, { size: 14, style: { flex: 1, lineHeight: 20 }, children: e }),
+                                            ],
+                                          },
+                                          r,
+                                        ),
+                                      ),
+                                    })
+                                    ] : []),
                                     (0, $.jsx)(d.default, {
                                       style: {
                                         alignSelf: "flex-start",
@@ -1417,31 +1452,6 @@ __d(
                                           children: (0, $.jsx)(C.T, { w: "bold", size: 14, color: R.C.muted, children: "M\xe1s tarde" }),
                                         }),
                                       ],
-                                    }),
-                                    (0, $.jsx)(C.T, {
-                                      w: "semibold",
-                                      size: 11,
-                                      color: R.C.muted,
-                                      style: { letterSpacing: 1.2, marginTop: 22 },
-                                      children: "POR QU\xc9 ESTE CONSEJO",
-                                    }),
-                                    (0, $.jsx)(d.default, {
-                                      style: { marginTop: 8, backgroundColor: "#fff", borderRadius: 16, padding: 14, gap: 8 },
-                                      children: r.porque.map((e, r) =>
-                                        (0, $.jsxs)(
-                                          d.default,
-                                          {
-                                            style: { flexDirection: "row", gap: 8 },
-                                            children: [
-                                              (0, $.jsx)(d.default, {
-                                                style: { width: 6, height: 6, borderRadius: 3, backgroundColor: t, marginTop: 7 },
-                                              }),
-                                              (0, $.jsx)(C.T, { size: 14, style: { flex: 1, lineHeight: 20 }, children: e }),
-                                            ],
-                                          },
-                                          r,
-                                        ),
-                                      ),
                                     }),
                                   ],
                                 }),
