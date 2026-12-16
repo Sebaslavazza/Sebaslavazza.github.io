@@ -889,7 +889,7 @@ __d(
                             style: { marginTop: 2 },
                             children: "Acciones clave de hoy para aumentar tu rentabilidad",
                           }),
-                          Ar.length
+                          !1
                             ? (0, $.jsxs)(d.default, {
                                 style: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10 },
                                 children: [
@@ -909,7 +909,9 @@ __d(
                             : null,
                           (0, $.jsx)(d.default, {
                             style: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
-                            children: qr.map((e) => {
+                            children: [...qr]
+                              .sort((x, y) => (x.ok ? 2 : isDone(x.area) ? 1 : 0) - (y.ok ? 2 : isDone(y.area) ? 1 : 0))
+                              .map((e) => {
                               const r = A[e.area],
                                 t = isDone(e.area),
                                 o = !1,
