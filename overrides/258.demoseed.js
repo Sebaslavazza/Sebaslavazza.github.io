@@ -599,8 +599,8 @@ __d(
     try {
       const e = String(globalThis.location?.search ?? "");
       /[?&]ejemplo\b/.test(e) &&
-        !globalThis.sessionStorage?.getItem("rentia-ejemplo") &&
-        (p(), globalThis.localStorage?.setItem(h, "ejemplo@rentia.app"), globalThis.sessionStorage?.setItem("rentia-ejemplo", "1"));
+        !globalThis.sessionStorage?.getItem("rentia-ejemplo-v2") &&
+        (p(), globalThis.localStorage?.setItem(h, "ejemplo@rentia.app"), globalThis.sessionStorage?.setItem("rentia-ejemplo-v2", "1"));
     } catch {}
   },
   258,
