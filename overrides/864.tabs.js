@@ -51,7 +51,8 @@ __d(
       x = _r(_d[12]),
       y = _r(_d[13]),
       PV = e(_r(_d[14])),
-      PA = _r(_d[15]);
+      PA = _r(_d[15]),
+      PS = _r(_d[16]);
     const j = {
         index: { label: "Inicio", icon: "home" },
         agenda: { label: "Agenda", icon: "clock" },
@@ -66,8 +67,13 @@ __d(
         k = e.routes[e.index]?.name,
         w = (0, h.useRole)(),
         S = "empleada" === w.kind,
-        { fixed: FX } = (0, x.useCenter)(),
-        PN = S ? { agenda: [], informes: [], mas: [] } : (0, PA.pendientes)({ fixed: FX }),
+        { fixed: FX, center: CX, employees: EX, costs: CO, connections: CN } = (0, x.useCenter)(),
+        PN = (() => {
+          if (S) return { agenda: [], informes: [], mas: [] };
+          const r = (0, PA.pendientes)({ fixed: FX }),
+            pasos = (0, PS.setupSteps)({ center: CX, employees: EX, costs: CO, fixed: FX, connections: CN }).filter((x) => !x.done);
+          return { ...r, mas: [...r.mas, ...pasos.slice(0, 1)] };
+        })(),
         I =
           ((0, h.usePerms)("empleada" === w.kind ? w.id : null),
           (n) => {
@@ -179,5 +185,5 @@ __d(
     }
   },
   864,
-  [297, 865, 11, 194, 298, 290, 879, 882, 296, 287, 883, 876, 866, 6, 26, 919],
+  [297, 865, 11, 194, 298, 290, 879, 882, 296, 287, 883, 876, 866, 6, 26, 919, 877],
 );

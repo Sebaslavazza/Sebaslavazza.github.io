@@ -475,10 +475,11 @@ __d(
         // ---------- Agenda: oferta «Para ti» ----------
         ptOps = (() => {
           const out = [],
-            cab = Hr.filter((x) => !eqKeys.has(x.key) && (x.margin ?? 0) / 100 > margenMedio && dtoApto(x) >= 0.05).sort(
+            okDto = (x) => dtoApto(x) >= 0.05 && x.price * dtoApto(x) >= 10,
+            cab = Hr.filter((x) => !eqKeys.has(x.key) && (x.margin ?? 0) / 100 > margenMedio && okDto(x)).sort(
               (a, r) => (r.margin ?? 0) - (a.margin ?? 0),
             )[0],
-            apa = Hr.filter((x) => eqKeys.has(x.key) && dtoApto(x) >= 0.05).sort((a, r) => (a.n ?? 0) - (r.n ?? 0))[0];
+            apa = Hr.filter((x) => eqKeys.has(x.key) && okDto(x)).sort((a, r) => (a.n ?? 0) - (r.n ?? 0))[0];
           for (const [x, tipo] of [
             [cab, "Tratamiento de alto margen"],
             [apa, "Aparatolog\xeda parada"],
@@ -541,6 +542,7 @@ __d(
                 "Lo aplican a discreci\xf3n, seg\xfan la clienta que tengan delante",
               ],
               impacto: r10(Math.max(...eqOps.venta.map((x) => x.valor))),
+              calculo: "El c\xe1lculo es que 1 de cada 10 clientas del mes compre el producto elegido.",
               accion: "equipo",
             }
           : {
@@ -624,6 +626,7 @@ __d(
                   "Cada clienta recibe como mucho un mensaje a la semana",
                 ].filter(Boolean),
                 impacto: r10(v),
+                calculo: "El c\xe1lculo es que vuelvan 3 de cada 10 que llevan meses sin venir y recompren 5 de cada 10 a las que se les acaba el producto.",
                 accion: "clientas",
               }
             : { area: "clientas", ok: !0, valor: 0, titulo: "Va bien", pasos: "Hoy no hay clientas a las que avisar.", porque: [] };
@@ -633,6 +636,8 @@ __d(
           return a && !a.ok && ptOps.length
             ? {
                 ...a,
+                porque: [],
+                calculo: "El c\xe1lculo es llenando 1 de cada 3 huecos cada semana.",
                 pasos: "Elige la oferta \xabPara ti\xbb de esta semana y env\xedasela a tus clientas. El descuento solo vale para los huecos de los pr\xf3ximos 7 d\xedas.",
                 accion: "parati",
               }
@@ -1542,12 +1547,24 @@ __d(
                                 (0, $.jsx)(C.T, { w: "bold", size: 14, color: t, children: V[r.area] }),
                               ],
                             }),
-                            (0, $.jsx)(C.T, {
-                              w: "bold",
-                              size: 22,
-                              style: { marginTop: 10, lineHeight: 27 },
-                              children: r.ok ? "Va bien \u2713" : r.titulo,
+                            (0, $.jsxs)(d.default, {
+                              style: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginTop: 10 },
+                              children: [
+                                (0, $.jsx)(C.T, { w: "bold", size: 22, style: { flex: 1, lineHeight: 27 }, children: r.ok ? "Va bien \u2713" : r.titulo }),
+                                !r.ok && r.impacto
+                                  ? (0, $.jsxs)(d.default, {
+                                      style: { alignItems: "flex-end", backgroundColor: t + "1F", borderRadius: 14, paddingHorizontal: 10, paddingVertical: 6 },
+                                      children: [
+                                        (0, $.jsx)(C.T, { w: "bold", size: 17, color: t, children: r.impacto }),
+                                        (0, $.jsx)(C.T, { size: 11, color: t, children: r.sufijo ?? "al mes" }),
+                                      ],
+                                    })
+                                  : null,
+                              ],
                             }),
+                            !r.ok && r.calculo
+                              ? (0, $.jsx)(C.T, { size: 13, color: R.C.muted, style: { marginTop: 6, lineHeight: 18 }, children: r.calculo })
+                              : null,
                             r.ok
                               ? (0, $.jsx)(C.T, { size: 15, color: R.C.muted, style: { marginTop: 8, lineHeight: 21 }, children: r.pasos })
                               : (0, $.jsxs)($.Fragment, {
@@ -1587,17 +1604,6 @@ __d(
                                       ),
                                     })
                                     ] : []),
-                                    (0, $.jsx)(d.default, {
-                                      style: {
-                                        alignSelf: "flex-start",
-                                        marginTop: 12,
-                                        backgroundColor: t + "1F",
-                                        borderRadius: 999,
-                                        paddingHorizontal: 12,
-                                        paddingVertical: 5,
-                                      },
-                                      children: (0, $.jsxs)(C.T, { w: "bold", size: 13, color: t, children: [r.impacto, " ", r.sufijo ?? "al mes"] }),
-                                    }),
                                     (0, $.jsx)(s.default, {
                                       onPress: () => {
                                         ((0, C.tap)(), Yr(r));
@@ -1740,7 +1746,7 @@ __d(
                             setSq({
                               area: "agenda",
                               title: "Oferta \xabPara ti\xbb",
-                              sub: "Clientas que aceptan recibir ofertas. Quita las que no quieras avisar.",
+                              sub: "Clientas que aceptan ofertas, han venido en los \xfaltimos 12 meses y no tienen cita esta semana. Quita las que no quieras avisar.",
                               recipients: (0, H.sampleClients)(10).map((c) => ({ ...c, note: "Acepta ofertas" })),
                               template: `Hola {nombre}, esta semana tenemos una oferta Para ti: ${sel.map((x) => x.oferta).join(" o ")}.${hoyHuecos.length ? ` Tenemos huecos el ${hoyHuecos.join(", ")}.` : ""} \xbfTe reservo uno?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                             });
