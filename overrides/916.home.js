@@ -512,7 +512,7 @@ __d(
           (0, $.jsxs)(l.default, {
             onScroll: (e) => yr(e.nativeEvent.contentOffset.y > 120),
             scrollEventThrottle: 16,
-            contentContainerStyle: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 120 },
+            contentContainerStyle: { paddingHorizontal: 16, paddingTop: 84, paddingBottom: 120 },
             children: [
               !se && (0, M.planInfo)(B).urgent
                 ? (0, $.jsxs)(s.default, {
@@ -1147,7 +1147,6 @@ __d(
                   }),
             ],
           }),
-          !1 &&
           (0, $.jsxs)(P.Glass, {
             radius: jr ? 24 : 30,
             style: { position: "absolute", left: 12, right: 12, top: vr.top + 8, paddingHorizontal: 14, paddingVertical: 12 },
@@ -1180,7 +1179,7 @@ __d(
                   }),
                 ],
               }),
-              (0, $.jsx)(d.default, {
+              !1 && (0, $.jsx)(d.default, {
                 style: { flexDirection: "row", marginTop: 10, gap: 2 },
                 children: b.PERIODS.map(([e, r]) =>
                   (0, $.jsx)(
@@ -1208,7 +1207,7 @@ __d(
                   ),
                 ),
               }),
-              se
+              !0
                 ? null
                 : (0, $.jsxs)(d.default, {
                     style: {
