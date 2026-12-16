@@ -603,7 +603,7 @@ __d(
                     ],
                   }),
               (0, $.jsxs)(s.default, {
-                onPress: () => !se && e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } }),
+                disabled: !0,
                 style: { marginTop: 6, borderRadius: 26, overflow: "hidden", padding: 16, backgroundColor: "#fff", ...R.shadow },
                 children: [
                   (0, $.jsxs)(d.default, {
