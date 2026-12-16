@@ -369,7 +369,7 @@ __d(
           }),
         qr0 = ((0, I.useAdvice)(B?.id, Lr, !se && "mes" === re), (0, I.areaAdvice)(Lr)),
         Vr = (0, I.teamAdvice)(Lr, qr0),
-        Wk = (0, I.weeklyTeamTip)({ services: Hr, products: B?.products, equipment: Y }),
+        Wk = (0, I.weeklyTeamTip)({ services: Hr, products: B?.products, equipment: Y, team: L.length, clients: He.cabin.clients }),
         [Wm, Wsend] = (0, I.useTeamMessage)(B?.id, Wk?.week),
         Wdone = !!(Wm && Wk && Wm.area === Wk.area),
         // Consejo de facturación y gastos (va el primero)
@@ -448,7 +448,8 @@ __d(
               valor: 0,
               titulo: Wk.titulo,
               pasos: Wk.paraDuena,
-              boton: Wdone ? "Enviado \u2713" : "Enviar al equipo",
+              impacto: Wk.valor ? `+${(0, D.eur)(Math.max(10, 10 * Math.round(Wk.valor / 10)))}` : null,
+              boton: "Aplicar",
               accion: "equipo",
             }
           : {
@@ -981,7 +982,7 @@ __d(
                                         t ? (0, $.jsx)(C.T, { w: "bold", size: 12, color: R.C.up, children: "Hecho \u2713" }) : null,
                                       ],
                                     }),
-                                    e.ok || ("equipo" !== e.area && (Vr.area !== e.area || "agenda" === e.area))
+                                    !0
                                       ? null
                                       : (0, $.jsx)(d.default, {
                                           style: {
@@ -1005,16 +1006,9 @@ __d(
                                       style: { marginTop: 9, lineHeight: 19, flexGrow: 1 },
                                       children: e.ok ? "Va bien \u2713" : e.titulo,
                                     }),
+                                    null,
                                     e.ok
-                                      ? (0, $.jsx)(C.T, {
-                                          size: 12,
-                                          color: R.C.muted,
-                                          style: { marginTop: 4, lineHeight: 16 },
-                                          children: e.pasos,
-                                        })
-                                      : null,
-                                    e.ok
-                                      ? (0, $.jsx)(d.default, {
+                                      ? null && (0, $.jsx)(d.default, {
                                           style: {
                                             alignSelf: "flex-start",
                                             marginTop: 10,
@@ -1057,7 +1051,7 @@ __d(
                                                 paddingVertical: 8,
                                                 alignItems: "center",
                                               },
-                                              children: (0, $.jsx)(C.T, { w: "bold", size: 13, color: "#fff", children: e.boton }),
+                                              children: (0, $.jsx)(C.T, { w: "bold", size: 13, color: "#fff", children: "Aplicar" }),
                                             }),
                                           ],
                                         }),
@@ -1382,7 +1376,7 @@ __d(
                                         paddingVertical: 14,
                                         alignItems: "center",
                                       },
-                                      children: (0, $.jsx)(C.T, { w: "bold", size: 16, color: "#fff", children: r.boton }),
+                                      children: (0, $.jsx)(C.T, { w: "bold", size: 16, color: "#fff", children: "Aplicar" }),
                                     }),
                                     (0, $.jsxs)(d.default, {
                                       style: { flexDirection: "row", gap: 8, marginTop: 8 },

@@ -248,7 +248,9 @@ __d(
       return { key: `${x.getUTCFullYear()}-W${String(w).padStart(2, "0")}`, n: w };
     }
     /** services: perService (n, perHour, margin, label, key); products: catálogo; equipment: aparatos (service_key, name) */
-    function weeklyTeamTip({ services: sv, products: pr, equipment: eq, date: dt }) {
+    function weeklyTeamTip({ services: sv, products: pr, equipment: eq, date: dt, team: tm, clients: cl }) {
+      const per = Math.max(1, tm || 1),
+        svcVal = (it) => (it && it.price ? per * 4 * it.price * Math.max(0, it.margin ?? 0) / 100 : 0);
       const wk = weekKey(dt || new Date()),
         eqKeys = new Set((eq || []).map((x) => x.service_key).filter(Boolean)),
         cab = (sv || []).filter((x) => !eqKeys.has(x.key) && x.n >= 0),
@@ -274,6 +276,7 @@ __d(
             (out = {
               area: ar,
               titulo: `Promueve ${p.item.label}`,
+              valor: svcVal(p.item),
               paraDuena:
                 p.why === "lanzamiento"
                   ? "Es tu novedad: que todo el equipo lo recomiende esta semana."
@@ -287,6 +290,7 @@ __d(
             (out = {
               area: ar,
               titulo: `Recomienda ${it.name}`,
+              valor: Math.max(1, Math.round(0.1 * (cl || per * 40))) * Math.max(0, (it.price ?? 0) - (it.cost ?? 0)),
               paraDuena: nov ? "Es tu lanzamiento de producto: que lo recomienden esta semana." : `Tienes ${it.stock} unidades en stock: que lo recomienden esta semana.`,
               mensaje: `Equipo: esta semana el producto estrella es ${it.name}. Al terminar cada tratamiento, si le va bien a la clienta, recomi\xe9ndaselo para continuar el cuidado en casa. Una sola recomendaci\xf3n, la que mejor le vaya.`,
             });
@@ -297,6 +301,7 @@ __d(
             (out = {
               area: ar,
               titulo: `Promueve ${nm}`,
+              valor: p ? svcVal(p.item) : 0,
               paraDuena: p && p.why === "lanzamiento" ? "Es tu novedad de aparatolog\xeda: que el equipo la recomiende esta semana." : "Se usa poco y deja buen margen: que el equipo lo recomiende esta semana.",
               mensaje: `Equipo: esta semana recomendamos ${nm}. Si una clienta tiene una zona que le preocupa, cu\xe9ntale qu\xe9 har\xeda el tratamiento y ofr\xe9celo para su pr\xf3xima cita. \xa1Vamos!`,
             });
