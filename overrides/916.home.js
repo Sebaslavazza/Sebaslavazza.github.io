@@ -476,12 +476,12 @@ __d(
         ptOps = (() => {
           const out = [],
             okDto = (x) => dtoApto(x) >= 0.05 && x.price * dtoApto(x) >= 10,
-            cab = Hr.filter((x) => !eqKeys.has(x.key) && (x.margin ?? 0) / 100 > margenMedio && okDto(x)).sort(
-              (a, r) => (r.margin ?? 0) - (a.margin ?? 0),
-            )[0],
+            cabs = Hr.filter((x) => !eqKeys.has(x.key) && okDto(x))
+              .sort((a, r) => (r.margin ?? 0) - (a.margin ?? 0))
+              .slice(0, 2),
             apa = Hr.filter((x) => eqKeys.has(x.key) && okDto(x)).sort((a, r) => (a.n ?? 0) - (r.n ?? 0))[0];
           for (const [x, tipo] of [
-            [cab, "Tratamiento de alto margen"],
+            ...cabs.map((c) => [c, "Tratamiento de cabina de alto margen"]),
             [apa, "Aparatolog\xeda parada"],
           ])
             if (x) {
@@ -518,12 +518,19 @@ __d(
           (mg && out.push(mk(mg, "p-margen", "Alto margen", `deja ${(0, D.eur)(mg.price - mg.cost)} por unidad`)),
             st && out.push(mk(st, "p-stock", "Mucho stock", `tienes ${st.stock} unidades paradas`)),
             ln && ln !== mg && ln !== st && out.push(mk(ln, "p-lanz", "Lanzamiento", "novedad de producto")));
-          const lanz = Hr.filter((x) => x.launch || x.novedad).map((x) => ({
+          out.forEach((x) => (x.grupo = "Producto de venta"));
+          let ls = Hr.filter((x) => x.launch || x.novedad);
+          if (!ls.length && B?.demo) {
+            // demo: tratamientos poco conocidos como ejemplo de lanzamiento
+            const poco = [...Hr].sort((a, r) => (a.n ?? 0) - (r.n ?? 0));
+            ls = [...poco.filter((x) => !eqKeys.has(x.key)).slice(0, 2), ...poco.filter((x) => eqKeys.has(x.key)).slice(0, 2)];
+          }
+          const lanz = ls.map((x) => ({
             id: "s-" + x.key,
-            tipo: eqKeys.has(x.key) ? "Lanzamiento de aparatolog\xeda" : "Lanzamiento de cabina",
+            grupo: eqKeys.has(x.key) ? "Lanzamiento de aparatolog\xeda" : "Lanzamiento de cabina",
             nombre: x.label,
             titulo: x.label,
-            detalle: eqKeys.has(x.key) ? "Lanzamiento de aparatolog\xeda" : "Lanzamiento de cabina",
+            detalle: `${(0, D.eur)(x.price ?? 0)} \xb7 opcional: d\xe9jalo sin marcar si esta semana no hay lanzamiento`,
             lanz: !0,
           }));
           return { venta: out, lanz };
@@ -536,11 +543,8 @@ __d(
               ok: !1,
               valor: 0,
               titulo: Wdone2 ? Wm.title : "Elige el objetivo de venta de esta semana",
-              pasos: `Elige el producto que tu equipo recomendar\xe1 esta semana${eqOps.lanz.length ? " y el lanzamiento" : ""}. Lo ver\xe1n en su inicio cada vez que entren.`,
-              porque: [
-                "Un solo objetivo para todo el equipo: f\xe1cil de recordar y de medir",
-                "Lo aplican a discreci\xf3n, seg\xfan la clienta que tengan delante",
-              ],
+              pasos: `Elige el producto que tu equipo recomendar\xe1 esta semana${eqOps.lanz.length ? " y, si lo hay, el lanzamiento de cabina o de aparatolog\xeda" : ""}. Lo ver\xe1n en su inicio cada vez que entren y lo aplicar\xe1n seg\xfan la clienta que tengan delante.`,
+              porque: [],
               impacto: r10(Math.max(...eqOps.venta.map((x) => x.valor))),
               calculo: "El c\xe1lculo es que 1 de cada 10 clientas del mes compre el producto elegido.",
               accion: "equipo",
@@ -581,28 +585,17 @@ __d(
                 name: c.name,
                 motivo: "bono",
                 note: `Bono ${sv} \xb7 caduca en ${10 + 5 * k} d\xedas`,
-                vars: {
-                  texto: `Hola {nombre}, tu bono de ${sv} caduca pronto y a\xfan te quedan sesiones.${hoyHuecos[k % Math.max(1, hoyHuecos.length)] ? ` Esta semana tenemos hueco el ${hoyHuecos[k % hoyHuecos.length]}.` : ""} \xbfTe lo reservo?`,
-                },
+                vars: { bono: sv, hueco: hoyHuecos[k % Math.max(1, hoyHuecos.length)] ?? "esta semana" },
               });
             } else if ("inactiva" === mo)
-              out.push({
-                name: c.name,
-                motivo: "inactiva",
-                note: `${3 + k} meses sin venir`,
-                vars: {
-                  texto: `Hola {nombre}, ${est.dolor}. Hace tiempo que no te vemos: \xbfte reservamos ${est.trat}? Tenemos huecos esta semana.${baja}`,
-                },
-              });
+              out.push({ name: c.name, motivo: "inactiva", note: `${3 + k} meses sin venir`, vars: {} });
             else {
               const pd = prods[k % Math.max(1, prods.length)]?.name ?? "producto";
               out.push({
                 name: c.name,
                 motivo: "producto",
                 note: `${pd} \xb7 comprado hace 60 d\xedas`,
-                vars: {
-                  texto: `Hola {nombre}, tu ${pd} estar\xe1 a punto de acabarse. Si vienes a por \xe9l antes del ${fecha}, te llevas un regalo. \xa1Te esperamos!${baja}`,
-                },
+                vars: { producto: pd, fecha, regalo: "una miniatura de regalo" },
               });
             }
           });
@@ -672,13 +665,13 @@ __d(
         Yr = (r) => {
           (Cr(null),
             "equipo" === r.accion
-              ? (setChSel(Object.fromEntries([[eqOps.venta[0]?.id, !0], ...eqOps.lanz.map((x) => [x.id, !0])])),
+              ? (setChSel({ [eqOps.venta[0]?.id]: !0 }),
                 setCh({
                   area: "equipo",
                   title: "Objetivo del equipo esta semana",
-                  sub: "Elige un producto de venta" + (eqOps.lanz.length ? " y el lanzamiento de la semana." : "."),
+                  sub: "Elige un producto de venta" + (eqOps.lanz.length ? " y, si quieres, un lanzamiento de cabina y uno de aparatolog\xeda." : "."),
                   options: [...eqOps.venta, ...eqOps.lanz],
-                  single: eqOps.venta.map((x) => x.id),
+                  grouped: !0,
                   cta: "Preparar el mensaje",
                 }))
               : "parati" === r.accion
@@ -686,7 +679,7 @@ __d(
                 setCh({
                   area: "agenda",
                   title: "Oferta «Para ti» de esta semana",
-                  sub: "Solo para los huecos de los próximos 7 días. Elige una o las dos.",
+                  sub: "Solo para los huecos de los próximos 7 días. Elige una o varias.",
                   options: ptOps,
                   cta: "Elegir clientas y enviar",
                 }))
@@ -696,7 +689,14 @@ __d(
                   title: "Avisos a clientas de hoy",
                   sub: "Cada clienta con su motivo. Puedes quitar las que no quieras avisar.",
                   recipients: clAvisos,
-                  template: "{texto}",
+                  template: "",
+                  templates: {
+                    bono: "Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Esta semana tenemos hueco el {hueco}. \xbfTe lo reservo?",
+                    inactiva: `Hola {nombre}, ${est.dolor}. Hace tiempo que no te vemos: \xbfte reservamos ${est.trat}? Tenemos huecos esta semana.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
+                    producto:
+                      "Hola {nombre}, tu {producto} estar\xe1 a punto de acabarse. Si vienes a por \xe9l antes del {fecha}, te llevas {regalo}. \xa1Te esperamos!\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
+                  },
+                  labels: { bono: "Bono que caduca", inactiva: `Visita de ${est.n}`, producto: "Producto que se acaba" },
                 })
               : "informe" === r.accion
               ? e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } })
@@ -1681,19 +1681,23 @@ __d(
                     children: [
                       (0, $.jsx)(C.T, { w: "bold", size: 20, children: Ch.title }),
                       (0, $.jsx)(C.T, { size: 13, color: R.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: Ch.sub }),
-                      ...Ch.options.map((x) => {
+                      ...Ch.options.map((x, k) => {
                         const on = !!ChSel[x.id],
-                          col = A[Ch.area];
-                        return (0, $.jsxs)(
+                          col = A[Ch.area],
+                          hdr = Ch.grouped && x.grupo && (0 === k || Ch.options[k - 1].grupo !== x.grupo);
+                        return (0, $.jsxs)(d.default, { children: [
+                          hdr ? (0, $.jsx)(C.T, { w: "semibold", size: 11, color: R.C.muted, style: { letterSpacing: 1.2, marginTop: 16 }, children: x.grupo.toUpperCase() }) : null,
+                          (0, $.jsxs)(
                           s.default,
                           {
                             onPress: () => {
                               (0, C.tap)();
                               setChSel((m) => {
                                 const n = { ...m };
-                                if (Ch.single && Ch.single.includes(x.id)) {
-                                  for (const k of Ch.single) delete n[k];
-                                  n[x.id] = !0;
+                                if (Ch.grouped) {
+                                  const was = !!n[x.id];
+                                  for (const o2 of Ch.options) o2.grupo === x.grupo && delete n[o2.id];
+                                  (!was || !x.lanz) && (n[x.id] = !0);
                                 } else n[x.id] ? delete n[x.id] : (n[x.id] = !0);
                                 return n;
                               });
@@ -1715,7 +1719,7 @@ __d(
                                 style: {
                                   width: 22,
                                   height: 22,
-                                  borderRadius: Ch.single && Ch.single.includes(x.id) ? 11 : 6,
+                                  borderRadius: Ch.grouped ? 11 : 6,
                                   borderWidth: 2,
                                   borderColor: on ? col : R.C.line,
                                   backgroundColor: on ? col : "transparent",
@@ -1734,7 +1738,7 @@ __d(
                             ],
                           },
                           x.id,
-                        );
+                        )] }, "w" + x.id);
                       }),
                       (0, $.jsx)(s.default, {
                         onPress: () => {
@@ -1746,7 +1750,7 @@ __d(
                             setSq({
                               area: "agenda",
                               title: "Oferta \xabPara ti\xbb",
-                              sub: "Clientas que aceptan ofertas, han venido en los \xfaltimos 12 meses y no tienen cita esta semana. Quita las que no quieras avisar.",
+                              sub: "Clientas que aceptan ofertas, sin cita esta semana y sin otro mensaje esta semana (m\xe1ximo 15). Quita las que no quieras avisar.",
                               recipients: (0, H.sampleClients)(10).map((c) => ({ ...c, note: "Acepta ofertas" })),
                               template: `Hola {nombre}, esta semana tenemos una oferta Para ti: ${sel.map((x) => x.oferta).join(" o ")}.${hoyHuecos.length ? ` Tenemos huecos el ${hoyHuecos.join(", ")}.` : ""} \xbfTe reservo uno?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                             });

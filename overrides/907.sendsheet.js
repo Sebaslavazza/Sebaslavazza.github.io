@@ -13,10 +13,11 @@ __d(
           [R, k] = (0, n.useState)({}),
           [S, A] = (0, n.useState)(!1),
           [E, O] = (0, n.useState)(null),
-          [Xo, setXo] = (0, n.useState)({});
+          [Xo, setXo] = (0, n.useState)({}),
+          [Tm, setTm] = (0, n.useState)({});
         if (
           ((0, n.useEffect)(() => {
-            e && (v(e.template), k({}), O(null), setXo({}), w(e.emailOnly ? "email" : "whatsapp"));
+            e && (v(e.template), k({}), O(null), setXo({}), setTm(e.templates ?? {}), w(e.emailOnly ? "email" : "whatsapp"));
           }, [e]),
           !e)
         )
@@ -26,7 +27,7 @@ __d(
           Sel = e.recipients.map((r, i) => i).filter((i) => !Xo[i]),
           B = Sel.filter((i) => R[i]).length,
           V = async (n) => {
-            ((0, u.tap)(), await (0, c.openOne)(T, e.recipients[n], z, H), k((e) => ({ ...e, [n]: !0 })), x?.(1));
+            ((0, u.tap)(), await (0, c.openOne)(T, e.recipients[n], e.templates ? Tm[e.recipients[n].motivo] ?? "" : z, H), k((e) => ({ ...e, [n]: !0 })), x?.(1));
           };
         return (0, f.jsxs)(t.default, {
           visible: !0,
@@ -79,17 +80,57 @@ __d(
                         ),
                       ),
                     }),
-                "{texto}" === e.template
-                  ? (0, f.jsx)(u.T, { size: 13, color: p.C.brand, style: { marginTop: 14 }, children: "Cada mensaje est\xe1 escrito para esa clienta seg\xfan su motivo." })
+                e.templates
+                  ? (0, f.jsxs)(s.default, {
+                      style: { maxHeight: 300, marginTop: 10 },
+                      children: [
+                        (0, f.jsx)(u.T, {
+                          size: 12,
+                          color: p.C.brand,
+                          style: { marginBottom: 4 },
+                          children: "Un mensaje por motivo. Puedes cambiarlo; lo que va entre llaves ({nombre}, {producto}\u2026) se rellena solo para cada clienta.",
+                        }),
+                        ...Object.keys(e.templates)
+                          .filter((m) => e.recipients.some((rr) => rr.motivo === m))
+                          .map((m) =>
+                            (0, f.jsxs)(
+                              r.default,
+                              {
+                                style: { marginTop: 8 },
+                                children: [
+                                  (0, f.jsx)(u.T, { w: "semibold", size: 12, color: p.C.muted, children: (e.labels?.[m] ?? m).toUpperCase() }),
+                                  (0, f.jsx)(i.default, {
+                                    value: Tm[m] ?? "",
+                                    onChangeText: (t) => setTm((x) => ({ ...x, [m]: t })),
+                                    multiline: !0,
+                                    style: {
+                                      marginTop: 4,
+                                      fontFamily: p.F.regular,
+                                      fontSize: 14,
+                                      color: p.C.text,
+                                      backgroundColor: p.C.surface2,
+                                      borderRadius: 14,
+                                      padding: 10,
+                                      minHeight: 70,
+                                      textAlignVertical: "top",
+                                    },
+                                  }),
+                                ],
+                              },
+                              m,
+                            ),
+                          ),
+                      ],
+                    })
                   : null,
-                "{texto}" === e.template ? null : (0, f.jsx)(u.T, { w: "semibold", size: 13, color: p.C.muted, style: { marginTop: 14 }, children: "MENSAJE" }),
-                "{texto}" === e.template ? null : (0, f.jsxs)(u.T, {
+                e.templates ? null : (0, f.jsx)(u.T, { w: "semibold", size: 13, color: p.C.muted, style: { marginTop: 14 }, children: "MENSAJE" }),
+                e.templates ? null : (0, f.jsxs)(u.T, {
                   size: 13,
                   color: p.C.brand,
                   style: { marginBottom: 6 },
                   children: ["Puedes cambiar el texto antes de enviarlo. ", "{nombre}", " se cambia por el nombre de cada clienta."],
                 }),
-                "{texto}" === e.template ? null : (0, f.jsx)(i.default, {
+                e.templates ? null : (0, f.jsx)(i.default, {
                   value: z,
                   onChangeText: v,
                   multiline: !0,
@@ -200,7 +241,13 @@ __d(
                       onPress: async () => {
                         (A(!0), O(null));
                         try {
-                          const n = await (0, c.sendAll)(j.id, T, Sel.map((i) => e.recipients[i]), z, H);
+                          let n = 0;
+                          if (e.templates)
+                            for (const m of Object.keys(e.templates)) {
+                              const g = Sel.map((i) => e.recipients[i]).filter((rr) => rr.motivo === m);
+                              g.length && (n += await (0, c.sendAll)(j.id, T, g, Tm[m] ?? "", H));
+                            }
+                          else n = await (0, c.sendAll)(j.id, T, Sel.map((i) => e.recipients[i]), z, H);
                           (k(Object.fromEntries(Sel.map((i) => [i, !0]))),
                             O(`Enviados ${n} ${"whatsapp" === T ? "WhatsApp" : "correos"} \u2713`),
                             x?.(n));
