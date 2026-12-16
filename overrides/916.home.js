@@ -639,8 +639,8 @@ __d(
             : a;
         })(),
         qr = (() => {
-          const all = [Ak, Ek, Fk, Ck].filter(Boolean),
-            orden = ["agenda", "equipo", "facturacion", "clientas"],
+          const all = [Ak, Ek, Ck].filter(Boolean),
+            orden = ["agenda", "equipo", "clientas"],
             pos = (e) => (e.ok ? 10 : 0) + orden.indexOf(e.area);
           return all.sort((e, r) => pos(e) - pos(r));
         })(),
@@ -1120,7 +1120,7 @@ __d(
                               .map((e) => {
                               const r = A[e.area],
                                 t = isDone(e.area),
-                                o = !1,
+                                o = !0,
                                 a = !1;
                               return (0, $.jsxs)(
                                 s.default,
