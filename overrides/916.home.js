@@ -514,7 +514,7 @@ __d(
             out = [],
             mg = [...pr].sort((a, r) => r.price - r.cost - (a.price - a.cost))[0],
             st = [...pr].filter((x) => x !== mg).sort((a, r) => (r.stock ?? 0) * (r.cost ?? 0) - (a.stock ?? 0) * (a.cost ?? 0))[0],
-            ln = pr.find((x) => x.launch || x.novedad);
+            ln = pr.find((x) => x.launch || x.novedad) ?? (B?.demo ? pr.find((x) => x !== mg && x !== st) : null);
           (mg && out.push(mk(mg, "p-margen", "Alto margen", `deja ${(0, D.eur)(mg.price - mg.cost)} por unidad`)),
             st && out.push(mk(st, "p-stock", "Mucho stock", `tienes ${st.stock} unidades paradas`)),
             ln && ln !== mg && ln !== st && out.push(mk(ln, "p-lanz", "Lanzamiento", "novedad de producto")));
@@ -691,7 +691,7 @@ __d(
                   recipients: clAvisos,
                   template: "",
                   templates: {
-                    bono: "Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Esta semana tenemos hueco el {hueco}. \xbfTe lo reservo?",
+                    bono: "Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Esta semana tenemos hueco el {hueco}. \xbfTe lo reservo?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
                     inactiva: `Hola {nombre}, ${est.dolor}. Hace tiempo que no te vemos: \xbfte reservamos ${est.trat}? Tenemos huecos esta semana.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     producto:
                       "Hola {nombre}, tu {producto} estar\xe1 a punto de acabarse. Si vienes a por \xe9l antes del {fecha}, te llevas {regalo}. \xa1Te esperamos!\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
@@ -1140,7 +1140,7 @@ __d(
                                     padding: 12,
                                     borderTopWidth: 4,
                                     borderColor: r,
-                                    opacity: t ? 0.6 : 1,
+                                    opacity: 1,
                                     ...R.shadow,
                                   },
                                   children: [
@@ -1681,7 +1681,7 @@ __d(
                     children: [
                       (0, $.jsx)(C.T, { w: "bold", size: 20, children: Ch.title }),
                       (0, $.jsx)(C.T, { size: 13, color: R.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: Ch.sub }),
-                      ...Ch.options.map((x, k) => {
+                      (0, $.jsx)(l.default, { style: { maxHeight: 440, marginTop: 4 }, children: Ch.options.map((x, k) => {
                         const on = !!ChSel[x.id],
                           col = A[Ch.area],
                           hdr = Ch.grouped && x.grupo && (0 === k || Ch.options[k - 1].grupo !== x.grupo);
@@ -1739,7 +1739,7 @@ __d(
                           },
                           x.id,
                         )] }, "w" + x.id);
-                      }),
+                      }) }),
                       (0, $.jsx)(s.default, {
                         onPress: () => {
                           (0, C.tap)();
