@@ -377,7 +377,7 @@ __d(
           if (de.length) return null;
           const out = [];
           // 1) Facturación por debajo del ritmo del objetivo
-          if (qe > 1 && Le < 0.999) {
+          if (!1 && qe > 1 && Le < 0.999) {
             const ritmo = qe * Le,
               falta = ritmo - He.revenue;
             if (falta > 0.08 * ritmo) {
@@ -444,7 +444,7 @@ __d(
             ok: !0,
             valor: 0,
             titulo: "Va bien",
-            pasos: qe > 1 ? "Vas al ritmo de tu objetivo y los gastos est\xe1n en l\xednea." : "Los gastos est\xe1n en l\xednea con el periodo anterior.",
+            pasos: "Los gastos est\xe1n en l\xednea con el periodo anterior.",
             porque: [],
           };
         })(),
@@ -1806,7 +1806,7 @@ __d(
       R.C.costBg);
     const q = "#F1E2DA",
       A = { clientas: R.C.sale, facturacion: R.C.cost, agenda: R.C.agenda, cabina: R.C.brand, venta: R.C.sale, equipo: R.C.team, aparatologia: R.C.equip },
-      V = { clientas: "Clientas", facturacion: "Facturaci\xf3n y gastos", agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" },
+      V = { clientas: "Clientas", facturacion: "Gesti\xf3n", agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" },
       E = { clientas: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 3.6-7 8-7s8 3 8 7", facturacion: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8", agenda: "M7 3v3M17 3v3M4 8h16M5 5h14v15H5z", gastos: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8" },
       O = {
         cabina: "M3 13h13a4 4 0 0 1 4 4H3zM5 17v3M18 17v3M7 9.5a2 2 0 1 0 0-.01",
