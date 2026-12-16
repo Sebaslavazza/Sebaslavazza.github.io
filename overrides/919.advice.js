@@ -44,7 +44,6 @@ __d(
             pasos:
               "Avisa por WhatsApp a las clientas que tienen sesiones de bono por gastar: ya est\xe1n pagadas y suelen aceptar. Rentia prepara el mensaje con el hueco; t\xfa lo revisas y lo env\xedas.",
             porque: [
-              `${s} horas libres en los pr\xf3ximos 7 d\xedas`,
               `${(0, r.eur)(a.huecos7.sinFacturar)} sin facturar esa semana`,
               "El c\xe1lculo es llenando 1 de cada 3 huecos cada semana",
             ],

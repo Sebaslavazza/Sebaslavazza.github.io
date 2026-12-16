@@ -403,7 +403,6 @@ __d(
                 porque: [
                   `Llevas ${(0, D.eur)(He.revenue)} facturados`,
                   `A estas alturas deber\xedas llevar ${(0, D.eur)(ritmo)}`,
-                  `Objetivo del mes: ${(0, D.eur)(qe)}`,
                 ],
                 impacto: `${(0, D.eur)(Math.max(0, qe - He.revenue))}`,
                 sufijo: "por facturar",
@@ -432,7 +431,7 @@ __d(
                   `${top.name}: de ${(0, D.eur)(top.prev)} a ${(0, D.eur)(top.cur)} al mes`,
                   `Gastos fijos: de ${(0, D.eur)(tp)} a ${(0, D.eur)(tc)} al mes`,
                 ],
-                pasos: `Tus gastos fijos van un ${Math.round(((tc - tp) / tp) * 100)} % por encima de ${ue.vs}. Lo que m\xe1s ha subido es ${top.name.toLowerCase()}: de ${(0, D.eur)(top.prev)} a ${(0, D.eur)(top.cur)} al mes. Revisa la factura y pide otra oferta si no tiene explicaci\xf3n.`,
+                pasos: `Revisa la factura y pide otra oferta si no tiene explicaci\xf3n.`,
                 impacto: `+${(0, D.eur)(top.cur - top.prev)}`,
                 sufijo: "de gasto al mes",
                 boton: "Ver gastos",
