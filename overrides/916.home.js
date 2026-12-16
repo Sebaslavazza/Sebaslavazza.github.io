@@ -459,7 +459,12 @@ __d(
               pasos: "A\xf1ade tratamientos y productos para tener el consejo de tu equipo.",
               porque: [],
             },
-        qr = [Fk, ...qr0.map((e) => ("equipo" === e.area ? Ek : e))].filter(Boolean),
+        qr = (() => {
+          const all = [Fk, ...qr0.map((e) => ("equipo" === e.area ? Ek : e))].filter(Boolean),
+            orden = ["agenda", "facturacion", "cabina", "venta", "equipo", "aparatologia"],
+            pos = (e) => (e.ok ? 10 : 0) + orden.indexOf(e.area);
+          return all.sort((e, r) => pos(e) - pos(r));
+        })(),
         Ar = qr.filter((e) => !e.ok),
         isDone = (e) => Or.includes(e) || ("equipo" === e && Wdone),
         [Wo, setWo] = (0, o.useState)(null),
@@ -507,7 +512,7 @@ __d(
           (0, $.jsxs)(l.default, {
             onScroll: (e) => yr(e.nativeEvent.contentOffset.y > 120),
             scrollEventThrottle: 16,
-            contentContainerStyle: { paddingHorizontal: 16, paddingTop: se ? 140 : 192, paddingBottom: 120 },
+            contentContainerStyle: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 120 },
             children: [
               !se && (0, M.planInfo)(B).urgent
                 ? (0, $.jsxs)(s.default, {
@@ -609,17 +614,16 @@ __d(
                         color: R.C.muted,
                         style: { flex: 1, letterSpacing: 1.4 },
                         numberOfLines: 1,
-                        children: `${ue.text} \xb7 ${se ? "has facturado t\xfa" : "has facturado"}`.toUpperCase(),
+                        children: `${ue.text.split(" ")[0]} \xb7 tu facturaci\xf3n a fecha`.toUpperCase(),
                       }),
-                      (0, $.jsx)(s.default, {
+                      !1 && (0, $.jsx)(s.default, {
                         onPress: () => {
                           ((0, C.tap)(), ae((e) => (0, b.shift)(re, e, -1)));
                         },
                         hitSlop: 10,
                         children: (0, $.jsx)(C.T, { w: "bold", size: 17, color: R.C.muted, children: "\u2039" }),
                       }),
-                      (0, $.jsx)(d.default, { style: { width: 14 } }),
-                      (0, $.jsx)(s.default, {
+                      !1 && (0, $.jsx)(s.default, {
                         onPress: () => {
                           ((0, C.tap)(), ae((e) => (0, b.shift)(re, e, 1)));
                         },
@@ -682,7 +686,7 @@ __d(
                           }),
                         ],
                       }),
-                  (0, $.jsxs)(d.default, {
+                  !1 && (0, $.jsxs)(d.default, {
                     style: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 6 },
                     children: [
                       null != Mr
@@ -715,7 +719,7 @@ __d(
                         : null,
                     ],
                   }),
-                  Sr
+                  !1 && Sr
                     ? (0, $.jsx)(C.T, {
                         size: 12,
                         color: R.C.muted,
@@ -729,26 +733,18 @@ __d(
                       style: { width: `${Math.min(100, Math.max(0, Tr))}%`, height: 8, borderRadius: 5, backgroundColor: R.C.brand },
                     }),
                   }),
-                  (0, $.jsxs)(C.T, {
-                    size: 12,
-                    color: R.C.muted,
-                    style: { marginTop: 6 },
+                  (0, $.jsxs)(d.default, {
+                    style: { flexDirection: "row", justifyContent: "space-between", marginTop: 6 },
                     children: [
-                      Math.round(Math.max(0, Tr)),
-                      " % del objetivo ",
-                      "dia" === re
-                        ? "del d\xeda"
-                        : "semana" === re
-                          ? "de la semana"
-                          : "mes" === re
-                            ? "del mes"
-                            : "trimestre" === re
-                              ? "del trimestre"
-                              : "del a\xf1o",
-                      qe > 1 && qe > He.revenue ? ` \xb7 faltan ${(0, D.eur)(qe - He.revenue)}` : "",
+                      (0, $.jsx)(C.T, { w: "semibold", size: 12, color: R.C.text, children: `${Math.round(Math.max(0, Tr))} % realizado` }),
+                      (0, $.jsx)(C.T, {
+                        size: 12,
+                        color: R.C.muted,
+                        children: qe > 1 ? (qe > He.revenue ? `Faltan ${(0, D.eur)(qe - He.revenue)}` : "\xa1Objetivo cumplido!") : "",
+                      }),
                     ],
                   }),
-                  se || (!wr && !X)
+                  !0
                     ? null
                     : (0, $.jsxs)(d.default, {
                         style: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 10 },
@@ -915,8 +911,8 @@ __d(
                             children: qr.map((e) => {
                               const r = A[e.area],
                                 t = isDone(e.area),
-                                o = "agenda" === e.area || "facturacion" === e.area,
-                                a = Gr === e.area && !t;
+                                o = !1,
+                                a = !1;
                               return (0, $.jsxs)(
                                 s.default,
                                 {
@@ -1151,6 +1147,7 @@ __d(
                   }),
             ],
           }),
+          !1 &&
           (0, $.jsxs)(P.Glass, {
             radius: jr ? 24 : 30,
             style: { position: "absolute", left: 12, right: 12, top: vr.top + 8, paddingHorizontal: 14, paddingVertical: 12 },
