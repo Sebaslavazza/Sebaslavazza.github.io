@@ -609,7 +609,7 @@ __d(
         Ck = (() => {
           const n = clAvisos.length,
             cnt = (m) => clAvisos.filter((x) => x.motivo === m).length,
-            v = cnt("inactiva") * 0.3 * ticketMedio * margenMedio + cnt("producto") * 0.5 * (He.product.basket ?? 35) * 0.5;
+            v = (cnt("inactiva") * 0.3 * ticketMedio * margenMedio + cnt("producto") * 0.5 * (He.product.basket ?? 35) * 0.5) * Math.round(4.3 * (B?.days_open ?? 5));
           return n
             ? {
                 area: "clientas",
