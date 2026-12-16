@@ -367,11 +367,101 @@ __d(
               (e) => e.mes > 0,
             ),
           }),
-        qr = ((0, I.useAdvice)(B?.id, Lr, !se && "mes" === re), (0, I.areaAdvice)(Lr)),
-        Ar = qr.filter((e) => !e.ok),
-        Vr = (0, I.teamAdvice)(Lr, qr),
+        qr0 = ((0, I.useAdvice)(B?.id, Lr, !se && "mes" === re), (0, I.areaAdvice)(Lr)),
+        Vr = (0, I.teamAdvice)(Lr, qr0),
         Wk = (0, I.weeklyTeamTip)({ services: Hr, products: B?.products, equipment: Y }),
         [Wm, Wsend] = (0, I.useTeamMessage)(B?.id, Wk?.week),
+        Wdone = !!(Wm && Wk && Wm.area === Wk.area),
+        // Consejo de facturación y gastos (va el primero)
+        Fk = (() => {
+          if (de.length) return null;
+          const out = [];
+          // 1) Facturación por debajo del ritmo del objetivo
+          if (qe > 1 && Le < 0.999) {
+            const ritmo = qe * Le,
+              falta = ritmo - He.revenue;
+            if (falta > 0.08 * ritmo) {
+              const quedan = Math.max(1, Math.round(((1 - Le) * $e * (B?.days_open ?? 6)) / 7)),
+                porDia = Math.max(0, qe - He.revenue) / quedan,
+                caidas = [
+                  ["Cabina", Ve.cabin / Le, Ee.cabin],
+                  ["Venta", Ve.product / Le, Ee.product],
+                ]
+                  .filter(([, , p]) => p > 0)
+                  .map(([n, c, p]) => [n, ((c - p) / p) * 100])
+                  .sort((a, r) => a[1] - r[1])[0],
+                donde =
+                  caidas && caidas[1] < -3
+                    ? ` La mayor ca\xedda est\xe1 en ${caidas[0]} (${Math.round(caidas[1])} % frente a ${ue.vs}): empieza por su consejo.`
+                    : "";
+              out.push({
+                area: "facturacion",
+                ok: !1,
+                valor: falta,
+                titulo: `Vas ${(0, D.eur)(falta)} por debajo de tu objetivo`,
+                pasos: `Para llegar a ${(0, D.eur)(qe)} necesitas ${(0, D.eur)(porDia)} al d\xeda los ${quedan} d\xedas que quedan.${donde}`,
+                impacto: `${(0, D.eur)(Math.max(0, qe - He.revenue))}`,
+                sufijo: "por facturar",
+                boton: "Ver d\xf3nde",
+                accion: "informe",
+              });
+            }
+          }
+          // 2) Gastos que han subido mucho frente al periodo anterior
+          if (Ee.share > 0 && Ve.share > 0 && Ee.revenue > 0) {
+            const prev = new Map((Ee.fixedRows ?? []).map((e) => [e.name, e.real / Ee.share])),
+              filas = (Ve.fixedRows ?? [])
+                .map((e) => ({ name: e.name, cur: e.real / Ve.share, prev: prev.get(e.name) ?? 0 }))
+                .filter((e) => e.prev > 0),
+              tc = filas.reduce((e, r) => e + r.cur, 0),
+              tp = filas.reduce((e, r) => e + r.prev, 0),
+              top = [...filas].sort((e, r) => r.cur - r.prev - (e.cur - e.prev))[0];
+            if (tp > 0 && tc > 1.1 * tp && tc - tp > 50 && top && top.cur > top.prev) {
+              const pc = Math.round(((top.cur - top.prev) / top.prev) * 100);
+              out.push({
+                area: "facturacion",
+                ok: !1,
+                valor: tc - tp,
+                titulo: `${top.name}: +${pc} % este mes`,
+                pasos: `Tus gastos fijos van un ${Math.round(((tc - tp) / tp) * 100)} % por encima de ${ue.vs}. Lo que m\xe1s ha subido es ${top.name.toLowerCase()}: de ${(0, D.eur)(top.prev)} a ${(0, D.eur)(top.cur)} al mes. Revisa la factura y pide otra oferta si no tiene explicaci\xf3n.`,
+                impacto: `+${(0, D.eur)(top.cur - top.prev)}`,
+                sufijo: "de gasto al mes",
+                boton: "Ver gastos",
+                accion: "informe",
+              });
+            }
+          }
+          return out.sort((e, r) => r.valor - e.valor)[0] ?? {
+            area: "facturacion",
+            ok: !0,
+            valor: 0,
+            titulo: "Va bien",
+            pasos: qe > 1 ? "Vas al ritmo de tu objetivo y los gastos est\xe1n en l\xednea." : "Los gastos est\xe1n en l\xednea con el periodo anterior.",
+            porque: [],
+          };
+        })(),
+        // Equipo: el consejo que tu equipo aplica cada d\xeda (el de la semana)
+        Ek = Wk
+          ? {
+              area: "equipo",
+              ok: !1,
+              valor: 0,
+              titulo: Wk.titulo,
+              pasos: Wk.paraDuena,
+              boton: Wdone ? "Enviado \u2713" : "Enviar al equipo",
+              accion: "equipo",
+            }
+          : {
+              area: "equipo",
+              ok: !0,
+              valor: 0,
+              titulo: "Va bien",
+              pasos: "A\xf1ade tratamientos y productos para tener el consejo de tu equipo.",
+              porque: [],
+            },
+        qr = [Fk, ...qr0.map((e) => ("equipo" === e.area ? Ek : e))].filter(Boolean),
+        Ar = qr.filter((e) => !e.ok),
+        isDone = (e) => Or.includes(e) || ("equipo" === e && Wdone),
         [Wo, setWo] = (0, o.useState)(null),
         Er = `hechas:${B?.id}:${(0, b.iso)(je)}`,
         [Or, Wr] = (0, o.useState)([]);
@@ -385,11 +475,15 @@ __d(
           const r = [...new Set([...Or, e])];
           (Wr(r), a.default.setItem(Er, JSON.stringify(r)).catch(() => {}));
         },
-        Nr = Ar.filter((e) => Or.includes(e.area)).length,
-        Gr = [...Ar].filter((e) => !Or.includes(e.area)).sort((e, r) => r.valor - e.valor)[0]?.area,
+        Nr = Ar.filter((e) => isDone(e.area)).length,
+        Gr = [...Ar].filter((e) => !isDone(e.area) && "equipo" !== e.area).sort((e, r) => r.valor - e.valor)[0]?.area,
         Yr = (r) => {
           (Cr(null),
-            "llenar" === r.accion
+            "equipo" === r.accion
+              ? Wk && setWo(Wm && Wm.area === Wk.area ? Wm.body : Wk.mensaje)
+              : "informe" === r.accion
+              ? e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } })
+              : "llenar" === r.accion
               ? ur(!0)
               : "servicio" === r.accion && r.servicioKey
                 ? e.push({ pathname: "/servicio-editar", params: { key: r.servicioKey } })
@@ -820,14 +914,14 @@ __d(
                             style: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
                             children: qr.map((e) => {
                               const r = A[e.area],
-                                t = Or.includes(e.area),
-                                o = "agenda" === e.area,
+                                t = isDone(e.area),
+                                o = "agenda" === e.area || "facturacion" === e.area,
                                 a = Gr === e.area && !t;
                               return (0, $.jsxs)(
                                 s.default,
                                 {
                                   onPress: () => {
-                                    ((0, C.tap)(), Cr(e.area));
+                                    ((0, C.tap)(), "equipo" !== e.area || e.ok ? Cr(e.area) : Yr(e));
                                   },
                                   style: {
                                     width: o ? "100%" : "48.5%",
@@ -891,7 +985,7 @@ __d(
                                         t ? (0, $.jsx)(C.T, { w: "bold", size: 12, color: R.C.up, children: "Hecho \u2713" }) : null,
                                       ],
                                     }),
-                                    e.ok || Vr.area !== e.area || "agenda" === e.area
+                                    e.ok || ("equipo" !== e.area && (Vr.area !== e.area || "agenda" === e.area))
                                       ? null
                                       : (0, $.jsx)(d.default, {
                                           style: {
@@ -906,7 +1000,7 @@ __d(
                                             w: "bold",
                                             size: 10,
                                             color: R.C.text,
-                                            children: "Lo hace tu equipo",
+                                            children: "equipo" === e.area ? "Para tu equipo" : "Lo hace tu equipo",
                                           }),
                                         }),
                                     (0, $.jsx)(C.T, {
@@ -944,22 +1038,24 @@ __d(
                                             marginTop: 10,
                                           },
                                           children: [
-                                            (0, $.jsxs)(C.T, {
-                                              w: "bold",
-                                              size: 14,
-                                              color: r,
-                                              children: [
-                                                e.impacto,
-                                                " ",
-                                                (0, $.jsx)(C.T, { size: 11, color: R.C.muted, children: "al mes" }),
-                                              ],
-                                            }),
+                                            e.impacto
+                                              ? (0, $.jsxs)(C.T, {
+                                                  w: "bold",
+                                                  size: 14,
+                                                  color: r,
+                                                  children: [
+                                                    e.impacto,
+                                                    " ",
+                                                    (0, $.jsx)(C.T, { size: 11, color: R.C.muted, children: e.sufijo ?? "al mes" }),
+                                                  ],
+                                                })
+                                              : (0, $.jsx)(C.T, { size: 12, color: R.C.muted, style: { lineHeight: 16 }, children: e.pasos }),
                                             (0, $.jsx)(s.default, {
                                               onPress: () => {
                                                 ((0, C.tap)(), Yr(e));
                                               },
                                               style: {
-                                                backgroundColor: r,
+                                                backgroundColor: t && "equipo" === e.area ? R.C.up : r,
                                                 borderRadius: 999,
                                                 paddingHorizontal: 16,
                                                 paddingVertical: 8,
@@ -975,7 +1071,7 @@ __d(
                               );
                             }),
                           }),
-                          Wk
+                          !1
                             ? (0, $.jsxs)(s.default, {
                                 onPress: () => {
                                   ((0, C.tap)(), setWo(Wm && Wm.area === Wk.area ? Wm.body : Wk.mensaje));
@@ -1197,7 +1293,7 @@ __d(
                 ? (() => {
                     const r = Jr,
                       t = A[r.area],
-                      o = Or.includes(r.area);
+                      o = isDone(r.area);
                     return (0, $.jsxs)(d.default, {
                       style: {
                         backgroundColor: R.C.bg,
@@ -1277,7 +1373,7 @@ __d(
                                         paddingHorizontal: 12,
                                         paddingVertical: 5,
                                       },
-                                      children: (0, $.jsxs)(C.T, { w: "bold", size: 13, color: t, children: [r.impacto, " al mes"] }),
+                                      children: (0, $.jsxs)(C.T, { w: "bold", size: 13, color: t, children: [r.impacto, " ", r.sufijo ?? "al mes"] }),
                                     }),
                                     (0, $.jsx)(s.default, {
                                       onPress: () => {
@@ -1399,9 +1495,9 @@ __d(
       R.C.cost,
       R.C.costBg);
     const q = "#F1E2DA",
-      A = { agenda: R.C.agenda, cabina: R.C.brand, venta: R.C.sale, equipo: R.C.team, aparatologia: R.C.equip },
-      V = { agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" },
-      E = { agenda: "M7 3v3M17 3v3M4 8h16M5 5h14v15H5z", gastos: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8" },
+      A = { facturacion: R.C.cost, agenda: R.C.agenda, cabina: R.C.brand, venta: R.C.sale, equipo: R.C.team, aparatologia: R.C.equip },
+      V = { facturacion: "Facturaci\xf3n y gastos", agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" },
+      E = { facturacion: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8", agenda: "M7 3v3M17 3v3M4 8h16M5 5h14v15H5z", gastos: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8" },
       O = {
         cabina: "M3 13h13a4 4 0 0 1 4 4H3zM5 17v3M18 17v3M7 9.5a2 2 0 1 0 0-.01",
         venta: "M9 3h6M10 3v3.5L8 9v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-2.5V3M8 13h8",
