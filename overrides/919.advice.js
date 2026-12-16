@@ -235,7 +235,23 @@ __d(
       }),
       (_e.weekKey = weekKey),
       (_e.weeklyTeamTip = weeklyTeamTip),
-      (_e.useTeamMessage = useTeamMessage));
+      (_e.useTeamMessage = useTeamMessage),
+      (_e.pendientes = pendientes));
+    /** Avisos pendientes por pestaña (punto en el menú de abajo). Devuelve { agenda: [], informes: [], mas: [] }. */
+    function pendientes({ fixed: fx }) {
+      const mes = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][new Date().getMonth()],
+        fact = (fx || []).filter((x) => /^(luz|agua)|tel\xe9fono|internet|software/i.test(x.name || x.label || "") && null == x.real_amount),
+        mas = [];
+      fact.length &&
+        mas.push({
+          key: "facturas",
+          titulo: `${fact.length} ${1 === fact.length ? "factura" : "facturas"} de ${mes} sin subir`,
+          detalle: fact.map((x) => x.name || x.label).join(" \xb7 "),
+          boton: "Subir",
+          href: "/facturas",
+        });
+      return { agenda: [], informes: [], mas };
+    }
 
     // ---- Consejo de la semana para el equipo: rota cabina → venta → aparatología cada semana ----
     function weekKey(dt) {
