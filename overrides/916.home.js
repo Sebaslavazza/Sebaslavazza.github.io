@@ -542,7 +542,7 @@ __d(
               area: "equipo",
               ok: !1,
               valor: 0,
-              titulo: Wdone2 ? Wm.title : "Elige el objetivo de venta de esta semana",
+              titulo: "La recomendaci\xf3n de la semana",
               pasos: `Elige el producto que tu equipo recomendar\xe1 esta semana${eqOps.lanz.length ? " y, si lo hay, el lanzamiento de cabina o de aparatolog\xeda" : ""}. Lo ver\xe1n en su inicio cada vez que entren y lo aplicar\xe1n seg\xfan la clienta que tengan delante.`,
               porque: [],
               impacto: r10(Math.max(...eqOps.venta.map((x) => x.valor))),
@@ -1190,7 +1190,7 @@ __d(
                                           }),
                                         }),
                                         (0, $.jsx)(C.T, { w: "bold", size: 12, color: r, style: { flex: 1 }, children: V[e.area] }),
-                                        t ? (0, $.jsx)(C.T, { w: "bold", size: 12, color: R.C.up, children: "Hecho \u2713" }) : null,
+                                        null,
                                       ],
                                     }),
                                     !0
@@ -1251,7 +1251,12 @@ __d(
                                                   ],
                                                 })
                                               : (0, $.jsx)(C.T, { size: 12, color: R.C.muted, style: { lineHeight: 16 }, children: e.pasos }),
-                                            (0, $.jsx)(s.default, {
+                                            t
+                                              ? (0, $.jsx)(d.default, {
+                                                  style: { backgroundColor: R.C.upBg, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+                                                  children: (0, $.jsx)(C.T, { w: "bold", size: 13, color: R.C.up, children: "Tarea hecha hoy \u2713" }),
+                                                })
+                                              : (0, $.jsx)(s.default, {
                                               onPress: () => {
                                                 ((0, C.tap)(), Cr(e.area));
                                               },
