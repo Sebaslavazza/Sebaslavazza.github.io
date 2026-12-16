@@ -449,16 +449,98 @@ __d(
           };
         })(),
         // Equipo: el consejo que tu equipo aplica cada d\xeda (el de la semana)
-        Ek = Wk
+        // ---------- Datos comunes para los consejos ----------
+        eqKeys0 = new Set((Y ?? []).map((x) => x.service_key).filter(Boolean)),
+        eqKeys = { has: (k) => eqKeys0.has(k) || /l[a\xe1]ser|diodo|radiofrec|indiba|presoter|cavitac|hifu/i.test(Hr.find((x) => x.key === k)?.label ?? "") },
+        margenMedio = (() => {
+          const t = Hr.reduce((a, x) => a + (x.price ?? 0) * (x.n ?? 0), 0);
+          return t ? Hr.reduce((a, x) => a + (x.price ?? 0) * (x.n ?? 0) * ((x.margin ?? 0) / 100), 0) / t : 0.5;
+        })(),
+        dtoApto = (x) => {
+          if (!x?.price) return 0;
+          const coste = x.price * (1 - (x.margin ?? 0) / 100),
+            d = 1 - coste / (x.price * (1 - margenMedio));
+          return Math.min(0.25, Math.floor(d * 20) / 20);
+        },
+        hoyHuecos = Se(ze)
+          .filter((x) => "hueco" === x.kind && x.date <= (0, b.iso)(we))
+          .map((x) => {
+            const t = new Date(x.date);
+            return `${b.DAYS[t.getDay()]} ${t.getDate()}`;
+          })
+          .filter((x, k, a) => a.indexOf(x) === k)
+          .slice(0, 4),
+        ticketMedio = He.cabin.clients ? He.cabin.revenue / He.cabin.clients : 50,
+        r10 = (v) => `+${(0, D.eur)(Math.max(10, 10 * Math.round(v / 10)))}`,
+        // ---------- Agenda: oferta «Para ti» ----------
+        ptOps = (() => {
+          const out = [],
+            cab = Hr.filter((x) => !eqKeys.has(x.key) && (x.margin ?? 0) / 100 > margenMedio && dtoApto(x) >= 0.05).sort(
+              (a, r) => (r.margin ?? 0) - (a.margin ?? 0),
+            )[0],
+            apa = Hr.filter((x) => eqKeys.has(x.key) && dtoApto(x) >= 0.05).sort((a, r) => (a.n ?? 0) - (r.n ?? 0))[0];
+          for (const [x, tipo] of [
+            [cab, "Tratamiento de alto margen"],
+            [apa, "Aparatolog\xeda parada"],
+          ])
+            if (x) {
+              const d = dtoApto(x),
+                pn = Math.round(x.price * (1 - d)),
+                mg = Math.round((1 - (x.price * (1 - (x.margin ?? 0) / 100)) / pn) * 100);
+              out.push({
+                id: x.key,
+                tipo,
+                nombre: x.label,
+                titulo: `${x.label}: ${(0, D.eur)(pn)} en vez de ${(0, D.eur)(x.price)}`,
+                detalle: `${tipo} \xb7 −${Math.round(d * 100)} % \xb7 te sigue dejando un ${mg} % de margen (media del centro: ${Math.round(margenMedio * 100)} %)`,
+                oferta: `${x.label} a ${(0, D.eur)(pn)} (antes ${(0, D.eur)(x.price)})`,
+              });
+            }
+          return out;
+        })(),
+        // ---------- Equipo: objetivo de venta de la semana ----------
+        eqOps = (() => {
+          const pr = (B?.products ?? []).filter((x) => "venta" === x.kind && (x.price ?? 0) > (x.cost ?? 0)),
+            uds = Math.max(1, Math.round(0.1 * (He.cabin.clients || 40))),
+            mk = (x, id, tipo, detalle) => ({
+              id,
+              tipo,
+              nombre: x.name,
+              titulo: x.name,
+              detalle: `${tipo} \xb7 ${detalle}`,
+              valor: uds * ((x.price ?? 0) - (x.cost ?? 0)),
+            }),
+            out = [],
+            mg = [...pr].sort((a, r) => r.price - r.cost - (a.price - a.cost))[0],
+            st = [...pr].filter((x) => x !== mg).sort((a, r) => (r.stock ?? 0) * (r.cost ?? 0) - (a.stock ?? 0) * (a.cost ?? 0))[0],
+            ln = pr.find((x) => x.launch || x.novedad);
+          (mg && out.push(mk(mg, "p-margen", "Alto margen", `deja ${(0, D.eur)(mg.price - mg.cost)} por unidad`)),
+            st && out.push(mk(st, "p-stock", "Mucho stock", `tienes ${st.stock} unidades paradas`)),
+            ln && ln !== mg && ln !== st && out.push(mk(ln, "p-lanz", "Lanzamiento", "novedad de producto")));
+          const lanz = Hr.filter((x) => x.launch || x.novedad).map((x) => ({
+            id: "s-" + x.key,
+            tipo: eqKeys.has(x.key) ? "Lanzamiento de aparatolog\xeda" : "Lanzamiento de cabina",
+            nombre: x.label,
+            titulo: x.label,
+            detalle: eqKeys.has(x.key) ? "Lanzamiento de aparatolog\xeda" : "Lanzamiento de cabina",
+            lanz: !0,
+          }));
+          return { venta: out, lanz };
+        })(),
+        [Wt, setWt] = (0, o.useState)(null),
+        Wdone2 = !!Wm,
+        Ek = eqOps.venta.length
           ? {
               area: "equipo",
               ok: !1,
               valor: 0,
-              titulo: Wk.titulo,
-              pasos: "Env\xeda a tu equipo el mensaje de la semana. Lo ver\xe1n en su inicio cada vez que entren, toda la semana.",
-              porque: [Wk.paraDuena],
-              impacto: Wk.valor ? `+${(0, D.eur)(Math.max(10, 10 * Math.round(Wk.valor / 10)))}` : null,
-              boton: "Aplicar",
+              titulo: Wdone2 ? Wm.title : "Elige el objetivo de venta de esta semana",
+              pasos: `Elige el producto que tu equipo recomendar\xe1 esta semana${eqOps.lanz.length ? " y el lanzamiento" : ""}. Lo ver\xe1n en su inicio cada vez que entren.`,
+              porque: [
+                "Un solo objetivo para todo el equipo: f\xe1cil de recordar y de medir",
+                "Lo aplican a discreci\xf3n, seg\xfan la clienta que tengan delante",
+              ],
+              impacto: r10(Math.max(...eqOps.venta.map((x) => x.valor))),
               accion: "equipo",
             }
           : {
@@ -466,17 +548,107 @@ __d(
               ok: !0,
               valor: 0,
               titulo: "Va bien",
-              pasos: "A\xf1ade tratamientos y productos para tener el consejo de tu equipo.",
+              pasos: "A\xf1ade productos de venta para elegir el objetivo del equipo.",
               porque: [],
             },
+        // ---------- Clientas: avisos personalizados ----------
+        est = (() => {
+          const m = je.getMonth();
+          return m <= 1 || 11 === m
+            ? { n: "invierno", dolor: "con el fr\xedo la piel se reseca, tira y pierde luz", trat: "un tratamiento de hidrataci\xf3n profunda" }
+            : m <= 4
+              ? { n: "primavera", dolor: "con el cambio de estaci\xf3n la piel se ve cansada y apagada", trat: "una limpieza con peeling suave" }
+              : m <= 7
+                ? { n: "verano", dolor: "el sol y el calor dejan manchas y deshidrataci\xf3n", trat: "un tratamiento calmante y antimanchas" }
+                : { n: "oto\xf1o", dolor: "despu\xe9s del verano salen manchas y la piel est\xe1 m\xe1s fina", trat: "un tratamiento despigmentante" };
+        })(),
+        clAvisos = (() => {
+          const nombres = (0, H.sampleClients)(12, 3),
+            prods = (B?.products ?? []).filter((x) => "venta" === x.kind),
+            lim = new Date(je.getFullYear(), je.getMonth(), je.getDate() + 15),
+            fecha = `${lim.getDate()} de ${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][lim.getMonth()]}`,
+            baja = "\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
+            motivos = ["bono", "bono", "inactiva", "inactiva", "inactiva", "producto", "producto"],
+            out = [];
+          motivos.forEach((mo, k) => {
+            const c = nombres[k];
+            if (!c) return;
+            if ("bono" === mo) {
+              const sv = Hr[k % Math.max(1, Hr.length)]?.label ?? "tratamiento";
+              out.push({
+                name: c.name,
+                motivo: "bono",
+                note: `Bono ${sv} \xb7 caduca en ${10 + 5 * k} d\xedas`,
+                vars: {
+                  texto: `Hola {nombre}, tu bono de ${sv} caduca pronto y a\xfan te quedan sesiones.${hoyHuecos[k % Math.max(1, hoyHuecos.length)] ? ` Esta semana tenemos hueco el ${hoyHuecos[k % hoyHuecos.length]}.` : ""} \xbfTe lo reservo?`,
+                },
+              });
+            } else if ("inactiva" === mo)
+              out.push({
+                name: c.name,
+                motivo: "inactiva",
+                note: `${3 + k} meses sin venir`,
+                vars: {
+                  texto: `Hola {nombre}, ${est.dolor}. Hace tiempo que no te vemos: \xbfte reservamos ${est.trat}? Tenemos huecos esta semana.${baja}`,
+                },
+              });
+            else {
+              const pd = prods[k % Math.max(1, prods.length)]?.name ?? "producto";
+              out.push({
+                name: c.name,
+                motivo: "producto",
+                note: `${pd} \xb7 comprado hace 60 d\xedas`,
+                vars: {
+                  texto: `Hola {nombre}, tu ${pd} estar\xe1 a punto de acabarse. Si vienes a por \xe9l antes del ${fecha}, te llevas un regalo. \xa1Te esperamos!${baja}`,
+                },
+              });
+            }
+          });
+          return out.slice(0, 15);
+        })(),
+        Ck = (() => {
+          const n = clAvisos.length,
+            cnt = (m) => clAvisos.filter((x) => x.motivo === m).length,
+            v = cnt("inactiva") * 0.3 * ticketMedio * margenMedio + cnt("producto") * 0.5 * (He.product.basket ?? 35) * 0.5;
+          return n
+            ? {
+                area: "clientas",
+                ok: !1,
+                valor: v,
+                titulo: `${n} clientas a las que avisar hoy`,
+                pasos: "Env\xeda a cada clienta su aviso. Rentia ha elegido el motivo m\xe1s importante de cada una y ha escrito el mensaje.",
+                porque: [
+                  cnt("bono") ? `${cnt("bono")} con un bono a punto de caducar` : null,
+                  cnt("inactiva") ? `${cnt("inactiva")} llevan m\xe1s de 3 meses sin venir` : null,
+                  cnt("producto") ? `${cnt("producto")} con un producto que se les est\xe1 acabando` : null,
+                  "Cada clienta recibe como mucho un mensaje a la semana",
+                ].filter(Boolean),
+                impacto: r10(v),
+                accion: "clientas",
+              }
+            : { area: "clientas", ok: !0, valor: 0, titulo: "Va bien", pasos: "Hoy no hay clientas a las que avisar.", porque: [] };
+        })(),
+        Ak = (() => {
+          const a = qr0.find((x) => "agenda" === x.area);
+          return a && !a.ok && ptOps.length
+            ? {
+                ...a,
+                pasos: "Elige la oferta \xabPara ti\xbb de esta semana y env\xedasela a tus clientas. El descuento solo vale para los huecos de los pr\xf3ximos 7 d\xedas.",
+                accion: "parati",
+              }
+            : a;
+        })(),
         qr = (() => {
-          const all = [Fk, ...qr0.map((e) => ("equipo" === e.area ? Ek : e))].filter(Boolean),
-            orden = ["agenda", "facturacion", "cabina", "venta", "equipo", "aparatologia"],
+          const all = [Ak, Ek, Fk, Ck].filter(Boolean),
+            orden = ["agenda", "equipo", "facturacion", "clientas"],
             pos = (e) => (e.ok ? 10 : 0) + orden.indexOf(e.area);
           return all.sort((e, r) => pos(e) - pos(r));
         })(),
         Ar = qr.filter((e) => !e.ok),
-        isDone = (e) => Or.includes(e) || ("equipo" === e && Wdone),
+        [Ch, setCh] = (0, o.useState)(null),
+        [ChSel, setChSel] = (0, o.useState)({}),
+        [Sq, setSq] = (0, o.useState)(null),
+        isDone = (e) => Or.includes(e) || ("equipo" === e && Wdone2),
         [Wo, setWo] = (0, o.useState)(null),
         Er = `hechas:${B?.id}:${(0, b.iso)(je)}`,
         [Or, Wr] = (0, o.useState)([]);
@@ -495,7 +667,32 @@ __d(
         Yr = (r) => {
           (Cr(null),
             "equipo" === r.accion
-              ? Wk && setWo(Wm && Wm.area === Wk.area ? Wm.body : Wk.mensaje)
+              ? (setChSel(Object.fromEntries([[eqOps.venta[0]?.id, !0], ...eqOps.lanz.map((x) => [x.id, !0])])),
+                setCh({
+                  area: "equipo",
+                  title: "Objetivo del equipo esta semana",
+                  sub: "Elige un producto de venta" + (eqOps.lanz.length ? " y el lanzamiento de la semana." : "."),
+                  options: [...eqOps.venta, ...eqOps.lanz],
+                  single: eqOps.venta.map((x) => x.id),
+                  cta: "Preparar el mensaje",
+                }))
+              : "parati" === r.accion
+              ? (setChSel({ [ptOps[0]?.id]: !0 }),
+                setCh({
+                  area: "agenda",
+                  title: "Oferta «Para ti» de esta semana",
+                  sub: "Solo para los huecos de los próximos 7 días. Elige una o las dos.",
+                  options: ptOps,
+                  cta: "Elegir clientas y enviar",
+                }))
+              : "clientas" === r.accion
+              ? setSq({
+                  area: "clientas",
+                  title: "Avisos a clientas de hoy",
+                  sub: "Cada clienta con su motivo. Puedes quitar las que no quieras avisar.",
+                  recipients: clAvisos,
+                  template: "{texto}",
+                })
               : "informe" === r.accion
               ? e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } })
               : "llenar" === r.accion
@@ -1272,7 +1469,7 @@ __d(
                   }),
                   (0, $.jsx)(s.default, {
                     onPress: () => {
-                      ((0, C.tap)(), Wk && Wsend({ area: Wk.area, title: Wk.titulo, body: (Wo ?? "").trim() || Wk.mensaje }), setWo(null));
+                      ((0, C.tap)(), Wsend({ area: "venta", title: Wt ?? Wm?.title ?? "Objetivo de la semana", body: (Wo ?? "").trim() }), setWo(null));
                     },
                     style: { marginTop: 14, backgroundColor: R.C.team, borderRadius: 999, paddingVertical: 13, alignItems: "center" },
                     children: (0, $.jsx)(C.T, { w: "bold", size: 15, color: "#fff", children: Wm ? "Actualizar el mensaje" : "Enviar al equipo" }),
@@ -1463,8 +1660,120 @@ __d(
                 : null,
             ],
           }),
+          (0, $.jsx)(i.default, {
+            visible: !!Ch,
+            transparent: !0,
+            animationType: "slide",
+            onRequestClose: () => setCh(null),
+            children: (0, $.jsx)(s.default, {
+              style: { flex: 1, backgroundColor: "rgba(30,20,20,0.35)", justifyContent: "flex-end" },
+              onPress: () => setCh(null),
+              children: Ch
+                ? (0, $.jsxs)(s.default, {
+                    onPress: () => {},
+                    style: { backgroundColor: R.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 20 + vr.bottom },
+                    children: [
+                      (0, $.jsx)(C.T, { w: "bold", size: 20, children: Ch.title }),
+                      (0, $.jsx)(C.T, { size: 13, color: R.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: Ch.sub }),
+                      ...Ch.options.map((x) => {
+                        const on = !!ChSel[x.id],
+                          col = A[Ch.area];
+                        return (0, $.jsxs)(
+                          s.default,
+                          {
+                            onPress: () => {
+                              (0, C.tap)();
+                              setChSel((m) => {
+                                const n = { ...m };
+                                if (Ch.single && Ch.single.includes(x.id)) {
+                                  for (const k of Ch.single) delete n[k];
+                                  n[x.id] = !0;
+                                } else n[x.id] ? delete n[x.id] : (n[x.id] = !0);
+                                return n;
+                              });
+                            },
+                            style: {
+                              marginTop: 10,
+                              flexDirection: "row",
+                              gap: 12,
+                              alignItems: "center",
+                              backgroundColor: "#fff",
+                              borderRadius: 16,
+                              padding: 14,
+                              borderWidth: 2,
+                              borderColor: on ? col : "transparent",
+                              ...R.shadow,
+                            },
+                            children: [
+                              (0, $.jsx)(d.default, {
+                                style: {
+                                  width: 22,
+                                  height: 22,
+                                  borderRadius: Ch.single && Ch.single.includes(x.id) ? 11 : 6,
+                                  borderWidth: 2,
+                                  borderColor: on ? col : R.C.line,
+                                  backgroundColor: on ? col : "transparent",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                },
+                                children: on ? (0, $.jsx)(C.T, { w: "bold", size: 12, color: "#fff", children: "✓" }) : null,
+                              }),
+                              (0, $.jsxs)(d.default, {
+                                style: { flex: 1 },
+                                children: [
+                                  (0, $.jsx)(C.T, { w: "bold", size: 15, style: { lineHeight: 20 }, children: x.titulo }),
+                                  (0, $.jsx)(C.T, { size: 12, color: R.C.muted, style: { marginTop: 3, lineHeight: 17 }, children: x.detalle }),
+                                ],
+                              }),
+                            ],
+                          },
+                          x.id,
+                        );
+                      }),
+                      (0, $.jsx)(s.default, {
+                        onPress: () => {
+                          (0, C.tap)();
+                          const sel = Ch.options.filter((x) => ChSel[x.id]);
+                          if (!sel.length) return;
+                          if ("agenda" === Ch.area) {
+                            setCh(null);
+                            setSq({
+                              area: "agenda",
+                              title: "Oferta \xabPara ti\xbb",
+                              sub: "Clientas que aceptan recibir ofertas. Quita las que no quieras avisar.",
+                              recipients: (0, H.sampleClients)(10).map((c) => ({ ...c, note: "Acepta ofertas" })),
+                              template: `Hola {nombre}, esta semana tenemos una oferta Para ti: ${sel.map((x) => x.oferta).join(" o ")}.${hoyHuecos.length ? ` Tenemos huecos el ${hoyHuecos.join(", ")}.` : ""} \xbfTe reservo uno?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
+                            });
+                          } else {
+                            const pv = sel.find((x) => !x.lanz),
+                              lz = sel.filter((x) => x.lanz);
+                            if (!pv) return;
+                            setWt(`Recomienda ${pv.nombre}${lz.length ? ` y ${lz.map((x) => x.nombre).join(" y ")}` : ""}`);
+                            setCh(null);
+                            setWo(
+                              `Equipo: esta semana nuestro objetivo de venta es ${pv.nombre}. Al terminar cada tratamiento, si le va bien a la clienta, recomi\xe9ndaselo para continuar el cuidado en casa.${lz.length ? ` Adem\xe1s, tenemos lanzamiento: ${lz.map((x) => x.nombre).join(" y ")}. Si encaja con la clienta, cu\xe9ntaselo y ofr\xe9celo para su pr\xf3xima cita.` : ""} \xa1Vamos!`,
+                            );
+                          }
+                        },
+                        style: {
+                          marginTop: 16,
+                          backgroundColor: A[Ch.area],
+                          borderRadius: 999,
+                          paddingVertical: 14,
+                          alignItems: "center",
+                          opacity: Ch.options.some((x) => ChSel[x.id]) ? 1 : 0.5,
+                        },
+                        children: (0, $.jsx)(C.T, { w: "bold", size: 15, color: "#fff", children: Ch.cta }),
+                      }),
+                    ],
+                  })
+                : null,
+            }),
+          }),
           (0, $.jsx)(T.SendSheet, {
-            req: cr
+            req: Sq
+              ? Sq
+              : cr
               ? {
                   title: "Avisar para llenar huecos",
                   sub: "Clientas con sesiones de bono pendientes y el hueco que se les ofrece.",
@@ -1477,8 +1786,8 @@ __d(
                     "Hola {nombre}, tenemos un hueco el {hueco}. \xbfQuieres aprovecharlo para una sesi\xf3n de tu {bono}? \ud83d\ude0a",
                 }
               : null,
-            onClose: () => ur(!1),
-            onSent: () => hr(!0),
+            onClose: () => (ur(!1), setSq(null)),
+            onSent: () => (hr(!0), Sq?.area && Ur(Sq.area)),
           }),
         ],
       });
@@ -1496,9 +1805,9 @@ __d(
       R.C.cost,
       R.C.costBg);
     const q = "#F1E2DA",
-      A = { facturacion: R.C.cost, agenda: R.C.agenda, cabina: R.C.brand, venta: R.C.sale, equipo: R.C.team, aparatologia: R.C.equip },
-      V = { facturacion: "Facturaci\xf3n y gastos", agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" },
-      E = { facturacion: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8", agenda: "M7 3v3M17 3v3M4 8h16M5 5h14v15H5z", gastos: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8" },
+      A = { clientas: R.C.sale, facturacion: R.C.cost, agenda: R.C.agenda, cabina: R.C.brand, venta: R.C.sale, equipo: R.C.team, aparatologia: R.C.equip },
+      V = { clientas: "Clientas", facturacion: "Facturaci\xf3n y gastos", agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" },
+      E = { clientas: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 3.6-7 8-7s8 3 8 7", facturacion: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8", agenda: "M7 3v3M17 3v3M4 8h16M5 5h14v15H5z", gastos: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8" },
       O = {
         cabina: "M3 13h13a4 4 0 0 1 4 4H3zM5 17v3M18 17v3M7 9.5a2 2 0 1 0 0-.01",
         venta: "M9 3h6M10 3v3.5L8 9v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-2.5V3M8 13h8",
