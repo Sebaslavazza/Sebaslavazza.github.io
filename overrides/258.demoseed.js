@@ -251,7 +251,7 @@ __d(
         center_members: [],
       };
     }
-    const c = "rentia-demo-v1",
+    const c = "rentia-demo-v2",
       l = () => ({
         connections: [],
         centers: [],
