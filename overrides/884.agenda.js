@@ -113,13 +113,29 @@ __d(
         LEG = () =>
           (0, w.jsx)(n.default, {
             style: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 12, alignItems: "center" },
-            children: [
-              ["Tratamiento", j.C.cabin, !1],
-              ["Aparatolog\xeda", j.C.equip, !1],
-              ["Comida", j.C.line, !1],
-              ["Hueco", "transparent", !0],
-              ["Cerrado", j.C.faint, !1],
-            ].map(([e2, c2, d2]) =>
+            children: ("mes" === U
+              ? [
+                  ["Muy llena", j.C.cabin, !1],
+                  ["Llena", "#C27B92", !1],
+                  ["A medias", "#E8C3CF", !1],
+                  ["Con huecos", "#F6E8ED", !1],
+                  ["Cerrado", j.C.faint, !1],
+                ]
+              : "semana" === U
+                ? [
+                    ["Tratamiento", j.C.cabin, !1],
+                    ["Aparatolog\xeda", j.C.equip, !1],
+                    ["Hueco libre", "#F3C9D3", !1],
+                    ["Cerrado", j.C.surface2, !1],
+                  ]
+                : [
+                    ["Tratamiento", j.C.cabin, !1],
+                    ["Aparatolog\xeda", j.C.equip, !1],
+                    ["Comida", j.C.line, !1],
+                    ["Hueco", "transparent", !0],
+                    ["Cerrado", j.C.faint, !1],
+                  ]
+            ).map(([e2, c2, d2]) =>
               (0, w.jsxs)(
                 n.default,
                 {
@@ -131,7 +147,7 @@ __d(
                         height: 10,
                         borderRadius: 3,
                         backgroundColor: c2,
-                        opacity: "Cerrado" === e2 ? 0.45 : 1,
+                        opacity: "Cerrado" === e2 && "semana" !== U ? 0.45 : 1,
                         ...(d2 ? { borderWidth: 1, borderStyle: "dashed", borderColor: j.C.midRing } : {}),
                       },
                     }),
@@ -1186,36 +1202,6 @@ __d(
                   t,
                 );
               }),
-              (0, w.jsx)(n.default, {
-                style: {
-                  flexDirection: "row",
-                  flexWrap: "wrap",
-                  gap: 12,
-                  paddingHorizontal: 12,
-                  paddingTop: 10,
-                  paddingBottom: 4,
-                  borderTopWidth: 1,
-                  borderColor: j.C.line2,
-                },
-                children: [
-                  ["Tratamiento", j.C.cabin],
-                  ["Aparatolog\xeda", j.C.equip],
-                  ["Hueco libre", "#F3C9D3"],
-                  ["Sin abrir", j.C.surface2],
-                ].map(([e, t]) =>
-                  (0, w.jsxs)(
-                    n.default,
-                    {
-                      style: { flexDirection: "row", alignItems: "center", gap: 4 },
-                      children: [
-                        (0, w.jsx)(n.default, { style: { width: 10, height: 10, borderRadius: 3, backgroundColor: t } }),
-                        (0, w.jsx)(x.T, { size: 11, color: j.C.muted, children: e }),
-                      ],
-                    },
-                    e,
-                  ),
-                ),
-              }),
             ],
           }),
           (0, w.jsxs)(x.T, {
@@ -1293,27 +1279,6 @@ __d(
                 o,
               ),
             ),
-            (0, w.jsx)(n.default, {
-              style: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 8 },
-              children: [
-                ["Muy llena", j.C.cabin],
-                ["Llena", "#C27B92"],
-                ["A medias", "#E8C3CF"],
-                ["Con huecos", "#F6E8ED"],
-              ].map(([e, t]) =>
-                (0, w.jsxs)(
-                  n.default,
-                  {
-                    style: { flexDirection: "row", alignItems: "center", gap: 4 },
-                    children: [
-                      (0, w.jsx)(n.default, { style: { width: 10, height: 10, borderRadius: 3, backgroundColor: t } }),
-                      (0, w.jsx)(x.T, { size: 11, color: j.C.muted, children: e }),
-                    ],
-                  },
-                  e,
-                ),
-              ),
-            }),
           ],
         }),
       });
