@@ -327,8 +327,9 @@ __d(
                             w: "semibold",
                             size: 13,
                             color: j.C.muted,
-                            children:
-                              "semana" === U
+                            children: !0
+                              ? ""
+                              : "semana" === U
                                 ? "Toca las flechas: semana anterior o siguiente"
                                 : "mes" === U
                                   ? "Toca las flechas: mes anterior o siguiente"

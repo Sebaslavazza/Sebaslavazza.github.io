@@ -21,11 +21,11 @@ __d(
       c = r(d[7]),
       u = r(d[8]);
     const p = [
-        ["agenda", "Agenda", "Ocupaci\xf3n, huecos, franjas, anulaciones e ideas de cambio de fondo", c.C.brand, c.C.brandTint, "\u25a6"],
+        ["agenda", "Agenda", "Ocupaci\xf3n, franjas, anulaciones y \u20ac/hora", c.C.brand, c.C.brandTint, "\u25a6"],
         [
           "facturacion",
           "Facturaci\xf3n, gastos y beneficio",
-          "De d\xf3nde viene el dinero, a d\xf3nde va y lo que te queda",
+          "Ingresos, gastos y m\xe1rgenes",
           c.C.up,
           c.C.upBg,
           "\u20ac",
@@ -33,14 +33,14 @@ __d(
         [
           "cabina",
           "Tratamientos de cabina",
-          "Qu\xe9 tratamientos te dejan m\xe1s por hora, bonos y clientas",
+          "Rentables y no rentables, bonos y lanzamientos",
           c.C.cabin,
           c.C.brandTint,
           "C",
         ],
-        ["aparatologia", "Aparatolog\xeda", "Uso, amortizaci\xf3n y horas paradas de tus aparatos", c.C.equip, c.C.equipBg, "A"],
-        ["venta", "Venta al p\xfablico", "Productos, marcas, recompra, stock y packs", c.C.sale, c.C.saleBg, "P"],
-        ["equipo", "Equipo", "Lo que factura y deja cada profesional, comisiones y formaci\xf3n", c.C.team, c.C.teamBg, "E"],
+        ["aparatologia", "Aparatolog\xeda", "Uso, amortizaci\xf3n, horas paradas y lanzamientos", c.C.equip, c.C.equipBg, "A"],
+        ["venta", "Venta al p\xfablico", "Stock, top 10, m\xe1rgenes, recompra, packs y lanzamientos", c.C.sale, c.C.saleBg, "P"],
+        ["equipo", "Equipo", "Rentabilidad por profesional, comisiones y formaci\xf3n", c.C.team, c.C.teamBg, "E"],
       ],
       f = ({ icon: e, title: o, fg: t, bg: i }) =>
         (0, u.jsxs)(n.default, {
@@ -70,7 +70,7 @@ __d(
             }),
             (0, u.jsx)(n.default, {
               style: { alignSelf: "flex-start", marginTop: 12, marginBottom: 14, backgroundColor: c.C.brandTint, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-              children: (0, u.jsx)(l.T, { w: "semibold", size: 13, color: c.C.brand, children: "Tu hora de gesti\xf3n al mes \xb7 10 minutos por apartado" }),
+              children: (0, u.jsx)(l.T, { w: "semibold", size: 13, color: c.C.brand, children: "Tu hora de gesti\xf3n al mes" }),
             }),
             p.map(([t, i, s, p, f, b]) =>
               (0, u.jsxs)(
