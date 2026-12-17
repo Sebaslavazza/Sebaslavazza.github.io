@@ -553,6 +553,16 @@ __d(
             detalle: `${(0, D.eur)(x.price ?? 0)} \xb7 opcional: d\xe9jalo sin marcar si esta semana no hay lanzamiento`,
             lanz: !0,
           }));
+          const FVh = (B?.franjas_ventaja ?? [])[0];
+          if (FVh && (FVh.ventanas ?? []).length) {
+            const dn = ["domingo", "lunes", "martes", "mi\xe9rcoles", "jueves", "viernes", "s\xe1bado"],
+              txt = `${FVh.dias.map((d9) => dn[d9]).join(", ").replace(/, ([^,]*)$/, " y $1")} de ${FVh.ventanas.map((w) => `${w.desde} a ${w.hasta} h`).join(" y de ")}: ${FVh.bono} \u20ac menos en tratamientos desde ${FVh.desde_precio ?? Math.ceil(FVh.bono / 0.15)} \u20ac`,
+              gname = "Cabina: lanzamiento o franja con ventaja",
+              fo = { id: "franja", grupo: gname, nombre: "la franja con ventaja", titulo: "Franja con ventaja", detalle: txt, lanz: !0, fr: txt };
+            lanz.forEach((x) => "Lanzamiento de cabina" === x.grupo && (x.grupo = gname));
+            const li = lanz.map((x) => x.grupo).lastIndexOf(gname);
+            lanz.splice(li + 1, 0, fo);
+          }
           return { venta: out, lanz };
         })(),
         [Wt, setWt] = (0, o.useState)(null),
@@ -1803,14 +1813,15 @@ __d(
                             });
                           } else {
                             const pv = sel.find((x) => !x.lanz),
-                              lz = sel.filter((x) => x.lanz);
+                              frq = sel.find((x) => x.fr),
+                              lz = sel.filter((x) => x.lanz && !x.fr);
                             if (!pv) return;
-                            setWt(`Recomienda ${pv.nombre}${lz.length ? ` y ${lz.map((x) => x.nombre).join(" y ")}` : ""}`);
+                            setWt(`Recomienda ${pv.nombre}${lz.length || frq ? ` y ${[...lz.map((x) => x.nombre), ...(frq ? ["la franja con ventaja"] : [])].join(" y ")}` : ""}`);
                             setCh(null);
                             setWo(
                               (() => {
                                 const fp = (B?.products ?? []).find((x) => x.name === pv.nombre) ?? {};
-                                return `Equipo, esta semana nuestro objetivo de venta es ${pv.nombre}.\n\n\xbfPara qui\xe9n? ${fp.para_quien || "[escribe aqu\xed los signos de piel y/o la edad]"}\n\xbfPara qu\xe9? ${fp.para_que || "[escribe aqu\xed el resultado esperado]"}\nModo de empleo: ${fp.modo_empleo || "[escribe aqu\xed c\xf3mo se usa]"}${fp.formula ? `\nF\xf3rmula: ${fp.formula}` : ""}\n\nMirad la piel de la clienta durante el tratamiento. Si veis alguno de esos signos, preguntadle si se ha dado cuenta y hacedle la recomendaci\xf3n hablando de resultados en su piel. No olvid\xe9is explicarle el modo de empleo cuando haya dicho que s\xed.${lz.length ? `\n\nAdem\xe1s, esta semana tenemos lanzamiento: ${lz.map((x) => x.nombre).join(" y ")}. Si encaja con la clienta, cont\xe1dselo y ofrec\xe9dselo para su pr\xf3xima cita.` : ""}`;
+                                return `Equipo, esta semana nuestro objetivo de venta es ${pv.nombre}.\n\n\xbfPara qui\xe9n? ${fp.para_quien || "[escribe aqu\xed los signos de piel y/o la edad]"}\n\xbfPara qu\xe9? ${fp.para_que || "[escribe aqu\xed el resultado esperado]"}\nModo de empleo: ${fp.modo_empleo || "[escribe aqu\xed c\xf3mo se usa]"}${fp.formula ? `\nF\xf3rmula: ${fp.formula}` : ""}\n\nMirad la piel de la clienta durante el tratamiento. Si veis alguno de esos signos, preguntadle si se ha dado cuenta y hacedle la recomendaci\xf3n hablando de resultados en su piel. No olvid\xe9is explicarle el modo de empleo cuando haya dicho que s\xed.${lz.length ? `\n\nAdem\xe1s, esta semana tenemos lanzamiento: ${lz.map((x) => x.nombre).join(" y ")}. Si encaja con la clienta, cont\xe1dselo y ofrec\xe9dselo para su pr\xf3xima cita.` : ""}${frq ? `\n\nEsta semana promocionad tambi\xe9n nuestra franja con ventaja: ${frq.fr}. Ofrec\xe9dsela al cobrar a las clientas que puedan venir en ese horario para su pr\xf3xima cita.` : ""}`;
                               })(),
                             );
                           }

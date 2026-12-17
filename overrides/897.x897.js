@@ -33,7 +33,7 @@ __d(
           })(),
           DY = (e.ctx?.days ?? []).filter((q) => q.d > 0),
           openF = () => {
-            if (FV) return void SFS({ ...FV, ventanas: FV.ventanas ?? [] });
+            if (FV) return void SFS({ ...FV, ventanas: FV.ventanas ?? [], bono: Math.max(10, FV.bono) });
             const ws = [...SL].filter((q) => null != q.pct).sort((a9, b9) => a9.pct - b9.pct),
               w1 = ws[0] ?? SL[SL.length - 1],
               w2 = ws.find((q) => (q.hasta <= w1.desde || q.desde >= w1.hasta) && q.pct - w1.pct <= 5),
@@ -271,12 +271,12 @@ __d(
                           }),
                         }),
                         lbl("Bonificaci\xf3n fija por cita", "En euros, que la clienta lo entiende mejor que un %"),
-                        step(FS.bono, 5, (q) => `${q} \u20ac`, 5, 50, "bono"),
+                        step(FS.bono, 5, (q) => `${q} \u20ac`, 10, 50, "bono"),
                         (0, C.jsx)(f.T, {
                           size: 12,
                           color: x.C.muted,
                           style: { marginTop: 6, lineHeight: 17 },
-                          children: `Solo en tratamientos desde ${4 * FS.bono} \u20ac, para que la bonificaci\xf3n no pase del 25 % del precio.`,
+                          children: `Solo en tratamientos desde ${Math.ceil(FS.bono / 0.15)} \u20ac, para que la bonificaci\xf3n no pase del 15 % del precio. M\xednimo 10 \u20ac.`,
                         }),
                         lbl("Horas que esperas llenar a la semana"),
                         step(FS.horas, 1, (q) => `${q} h`, 1, 20, "horas"),
@@ -298,7 +298,7 @@ __d(
                           onPress: async () => {
                             (0, f.tap)();
                             try {
-                              await UC({ franjas_ventaja: [{ dias: FS.dias, ventanas: FS.ventanas, bono: FS.bono, horas: FS.horas, desde_precio: 4 * FS.bono }] });
+                              await UC({ franjas_ventaja: [{ dias: FS.dias, ventanas: FS.ventanas, bono: FS.bono, horas: FS.horas, desde_precio: Math.ceil(FS.bono / 0.15) }] });
                             } catch {}
                             (w(!0), SFS(null));
                           },
