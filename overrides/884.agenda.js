@@ -51,6 +51,7 @@ __d(
         [O, W] = (0, t.useState)(null),
         [q, N] = (0, t.useState)("persona"),
         [U, J] = (0, t.useState)(AN ? "mes" : "dia"),
+        [VW, setVW] = (0, t.useState)("equipo"),
         [X, G] = (0, t.useState)(!1),
         K = AN || "trimestre" === U || "ano" === U,
         [Q, Z] = (0, t.useState)(0),
@@ -106,6 +107,41 @@ __d(
           return ((60 * (t - T) + r) / 60) * D;
         };
       (0, m.params)(k);
+      const VWP = "persona" === VW && fe.length > 1 ? fe[Math.min(Q, fe.length - 1)] : null,
+        VWL = VWP ? he.filter((e2) => e2.employee_id === VWP.id) : he,
+        VWT = VWP ? [VWP] : fe,
+        LEG = () =>
+          (0, w.jsx)(n.default, {
+            style: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 12, alignItems: "center" },
+            children: [
+              ["Tratamiento", j.C.cabin, !1],
+              ["Aparatolog\xeda", j.C.equip, !1],
+              ["Comida", j.C.line, !1],
+              ["Hueco", "transparent", !0],
+              ["Cerrado", j.C.faint, !1],
+            ].map(([e2, c2, d2]) =>
+              (0, w.jsxs)(
+                n.default,
+                {
+                  style: { flexDirection: "row", alignItems: "center", gap: 4 },
+                  children: [
+                    (0, w.jsx)(n.default, {
+                      style: {
+                        width: 10,
+                        height: 10,
+                        borderRadius: 3,
+                        backgroundColor: c2,
+                        opacity: "Cerrado" === e2 ? 0.45 : 1,
+                        ...(d2 ? { borderWidth: 1, borderStyle: "dashed", borderColor: j.C.midRing } : {}),
+                      },
+                    }),
+                    (0, w.jsx)(x.T, { size: 11, color: j.C.muted, children: e2 }),
+                  ],
+                },
+                e2,
+              ),
+            ),
+          });
       return (0, w.jsxs)(s.SafeAreaView, {
         edges: ["top"],
         style: { flex: 1, backgroundColor: j.C.bg },
@@ -358,7 +394,7 @@ __d(
                       gap: 10,
                       marginTop: 10,
                       alignItems: "center",
-                      display: "semana" === U || K ? "none" : "flex",
+                      display: "none",
                     },
                     children: [
                       [
@@ -398,12 +434,71 @@ __d(
                   }),
                 ],
               }),
+              K || "dia" === U
+                ? null
+                : (0, w.jsxs)(n.default, {
+                    style: { paddingHorizontal: 20 },
+                    children: [
+                      fe.length > 1
+                        ? (0, w.jsx)(n.default, {
+                            style: { flexDirection: "row", backgroundColor: j.C.surface, borderRadius: 12, padding: 3, marginTop: 12, ...j.shadow },
+                            children: ["persona", "equipo"].map((e2) =>
+                              (0, w.jsx)(
+                                l.default,
+                                {
+                                  onPress: () => {
+                                    ((0, x.tap)(), setVW(e2));
+                                  },
+                                  style: { flex: 1, paddingVertical: 8, borderRadius: 9, alignItems: "center", backgroundColor: VW === e2 ? j.C.text : "transparent" },
+                                  children: (0, w.jsx)(x.T, {
+                                    w: "semibold",
+                                    size: 13,
+                                    color: VW === e2 ? "#fff" : j.C.muted,
+                                    children: "persona" === e2 ? "Por profesional" : "Todo el equipo",
+                                  }),
+                                },
+                                e2,
+                              ),
+                            ),
+                          })
+                        : null,
+                      "persona" === VW && fe.length > 1
+                        ? (0, w.jsx)(o.default, {
+                            horizontal: !0,
+                            showsHorizontalScrollIndicator: !1,
+                            style: { marginTop: 12, flexGrow: 0, flexShrink: 0, height: 44 },
+                            contentContainerStyle: { gap: 8, alignItems: "center" },
+                            children: fe.map((e2, t2) =>
+                              (0, w.jsx)(
+                                l.default,
+                                {
+                                  onPress: () => {
+                                    ((0, x.tap)(), Z(t2));
+                                  },
+                                  style: {
+                                    paddingHorizontal: 16,
+                                    height: 38,
+                                    justifyContent: "center",
+                                    borderRadius: 19,
+                                    backgroundColor: t2 === Q ? j.C.brand : j.C.surface,
+                                    ...j.shadow,
+                                  },
+                                  children: (0, w.jsx)(x.T, { w: "semibold", size: 15, color: t2 === Q ? "#fff" : j.C.text, children: (0, y.firstName)(e2.name) }),
+                                },
+                                e2.id,
+                              ),
+                            ),
+                          })
+                        : null,
+                      LEG(),
+                    ],
+                  }),
               K
                 ? null
                 : "mes" === U
-                  ? (0, w.jsx)(v, { day: H, list: he, today: oe, onPick: ge })
+                  ? (0, w.jsx)(v, { day: H, list: VWL, today: oe, onPick: ge })
                   : "semana" === U
-                    ? (0, w.jsx)(S, { mon: ne, list: he, team: fe, employees: z, today: oe, onPick: ge, onOpen: W })
+                    ? (0, w.jsx)(S, { mon: ne, list: VWL, team: VWT, employees: z, today: oe, onPick: ge, onOpen: W })
                     : (0, w.jsxs)(w.Fragment, {
                         children: [
                           (0, w.jsx)(n.default, {
@@ -435,7 +530,7 @@ __d(
                                     w: "semibold",
                                     size: 13,
                                     color: q === e ? "#fff" : j.C.muted,
-                                    children: "persona" === e ? "Por profesional" : "Lista",
+                                    children: "persona" === e ? "Por profesional" : "Todo el equipo",
                                   }),
                                 },
                                 e,
@@ -499,6 +594,7 @@ __d(
                                       );
                                     }),
                                   }),
+                                  (0, w.jsx)(n.default, { style: { paddingHorizontal: 20 }, children: LEG() }),
                                   (0, w.jsx)(n.default, {
                                     style: { marginTop: 10, overflow: "hidden" },
                                     onLayout: (e) => te(e.nativeEvent.layout.width),
@@ -704,8 +800,10 @@ __d(
                                 ],
                               })
                             : (0, w.jsxs)(n.default, {
-                                style: { marginTop: 12, paddingHorizontal: 20 },
+                                style: { marginTop: 0, paddingHorizontal: 20 },
                                 children: [
+                                  LEG(),
+                                  (0, w.jsx)(n.default, { style: { height: 12 } }),
                                   [...he]
                                     .sort((e, t) => e.start.localeCompare(t.start) || e.employee_id.localeCompare(t.employee_id))
                                     .filter((e) => "comida" !== e.kind && "venta" !== e.kind)
