@@ -1,0 +1,285 @@
+__d(
+  function (g, r, i, _a, _m, _e, d) {
+    "use strict";
+    (Object.defineProperty(_e, "__esModule", { value: !0 }),
+      (_e.pick = function (e, a) {
+        const t = (e) => (e ?? "").replace(/\{(\w+)\}/g, (e, t) => a.vars[t] ?? e),
+          o = [...e].sort((e, a) => (e.priority ?? 100) - (a.priority ?? 100)).find((e) => e.trigger_key && a.ok[e.trigger_key]);
+        return o
+          ? { ...o, title: t(o.title), action: t(o.action), button_label: t(o.button_label), message_template: t(o.message_template) }
+          : null;
+      }),
+      (_e.facts = function (t, o) {
+        const n = {},
+          s = {},
+          c = (0, e.perService)(o.cur, o.cm).filter((e) => e.n > 0),
+          l = c.reduce((e, a) => e + a.mins, 0),
+          u = c.reduce((e, a) => e + a.profit, 0),
+          p = l ? u / (l / 60) : 0,
+          m = (0, a.periodFactor)(o.p, o.center?.days_open ?? 6);
+        if ("cabina" === t || "facturacion" === t) {
+          const e = [...c].filter((e) => e.perHour >= 1.2 * p && e.mins / (l || 1) < 0.1).sort((e, a) => a.perHour - e.perHour)[0];
+          ((n.cabina_estrella_poco = !!e && c.length >= 4), e && (s.tratamiento = e.label));
+          const a = c.filter((e) => e.perHour < 0.7 * p),
+            t = a.reduce((e, a) => e + a.mins, 0);
+          ((n.cabina_bajo_margen_ocupa = l > 0 && t / l >= 0.3), a.length && (s.bajo = [...a].sort((e, a) => a.mins - e.mins)[0].label));
+          const u = (o.costs ?? []).filter((e) => e.price && !e.bundle?.length),
+            _ = u.filter((e) => (c.find((a) => a.key === e.service_key)?.n ?? 0) <= 1 * Math.max(1, m));
+          ((n.cabina_carta_larga = m >= 1 && u.length >= 8 && _.length / u.length >= 0.3), (s.n = String(_.length)));
+        }
+        if ("facturacion" === t) {
+          const e = o.money.now,
+            a = o.money.prev;
+          n.fact_gastos_crecen = !!a?.revenue && !!a?.gastos && e.gastos / a.gastos - e.revenue / a.revenue > 0.05;
+          const t = [...c].sort((e, a) => a.rev - e.rev),
+            l = t.reduce((e, a) => e + a.rev, 0),
+            u = t.slice(0, 3).reduce((e, a) => e + a.rev, 0);
+          n.fact_concentracion = l > 0 && t.length >= 5 && u / l >= 0.5;
+          const p = [...t.slice(3)].sort((e, a) => a.perHour - e.perHour)[0];
+          p && (s.tratamiento = p.label);
+        }
+        if ("venta" === t) {
+          const e = o.money.now?.cabin ?? 0,
+            a = o.money.now?.product ?? 0;
+          n.venta_baja = e > 0 && a / e < 0.15;
+          const t = (o.products ?? []).filter((e) => "venta" === e.kind),
+            c = t.reduce((e, a) => e + (a.stock ?? 0) * (a.cost ?? 0), 0),
+            l = (a / Math.max(1e-4, m * o.elapsed)) * ((o.center?.resale_cost_pct ?? 50) / 100);
+          ((n.venta_stock_parado = c > 0 && c > 3 * l), (s.stock = `${Math.round(c)} \u20ac`));
+          const u = new Set(t.map((e) => e.brand).filter(Boolean));
+          ((n.venta_marcas = u.size >= 5), (s.marcas = String(u.size)));
+        }
+        if ("equipo" === t) {
+          const e = (o.employees ?? []).filter((e) => !1 !== e.active && (e.hours_week ?? 0) > 0),
+            a = {};
+          let t = 0;
+          for (const e of o.cur) e.product && ((a[e.employee_id] = (a[e.employee_id] ?? 0) + e.product), (t += e.product));
+          const c = Object.entries(a).sort((e, a) => a[1] - e[1])[0];
+          ((n.equipo_venta_concentrada = e.length >= 2 && t > 0 && !!c && c[1] / t >= 0.5),
+            c && (s.persona = (e.find((e) => e.id === c[0])?.name ?? "").split(" ")[0]));
+          const l = {};
+          for (const e of o.cur)
+            ("servicio" !== e.kind && "venta" !== e.kind) ||
+              (l[e.employee_id] = (l[e.employee_id] ?? 0) + (e.price ?? 0) + (e.product ?? 0));
+          const u = e.filter((e) => !e.is_owner && e.target_monthly);
+          ((n.equipo_nadie_ideal = u.length > 0 && o.elapsed >= 0.4 && u.every((e) => (l[e.id] ?? 0) / o.elapsed < e.target_monthly * m)),
+            (n.equipo_rutina = e.length >= 2));
+        }
+        if ("aparatologia" === t) {
+          const e = (o.equipment ?? []).filter((e) => e.uses_per_month > 0),
+            a = (e) =>
+              o.cur.filter((a) => "servicio" === a.kind && (a.service_key === e.service_key || (!!a.equipment && a.equipment === e.name)))
+                .length,
+            t = e
+              .map((e) => ({ e: e, r: a(e) / Math.max(1e-4, e.uses_per_month * m * o.elapsed) }))
+              .filter((e) => e.r < 0.8)
+              .sort((e, a) => e.r - a.r)[0];
+          ((n.aparato_bajo_minimo = !!t), t && (s.aparato = t.e.name));
+          const c = e.find((e) => {
+            const a = e.created_at ? (Date.now() - new Date(e.created_at).getTime()) / 2592e6 : 0;
+            return a >= 18 && a < 24 && (e.months ?? 0) > 24;
+          });
+          ((n.aparato_garantia = !!c), c && (s.aparato = s.aparato ?? c.name));
+        }
+        return { ok: n, vars: s };
+      }),
+      Object.defineProperty(_e, "DEMO_LIBRARY", {
+        enumerable: !0,
+        get: function () {
+          return t;
+        },
+      }));
+    var e = r(d[0]),
+      a = r(d[1]);
+    const t = [
+      {
+        area: "agenda",
+        trigger_key: "agenda_punta_margen",
+        priority: 10,
+        title: "Tus horas m\xe1s llenas se van en tratamientos que dejan poco",
+        action: "Reserva {franja} para los tratamientos de m\xe1s margen y crea una franja fija con ventaja en las horas flojas para llevar all\xed los de poco margen.",
+        button_label: "Crear franja con ventaja",
+        action_kind: "franja",
+      },
+      {
+        area: "agenda",
+        trigger_key: "agenda_anulaciones",
+        priority: 20,
+        title: "Pierdes muchas citas por anulaciones",
+        action: "Pide confirmaci\xf3n 24 h antes como norma y, para tratamientos largos, una se\xf1al al reservar.",
+        button_label: "Preparar el recordatorio de 24 h",
+        action_kind: "copiar",
+        message_template:
+          "Hola {nombre}, te recordamos tu cita de ma\xf1ana a las {hora}. \xbfNos la confirmas respondiendo a este mensaje? Si no puedes venir, av\xedsanos para dar el hueco a otra clienta. \xa1Gracias!",
+      },
+      {
+        area: "agenda",
+        trigger_key: "agenda_antelacion",
+        priority: 30,
+        title: "Tus clientas reservan con muy poca antelaci\xf3n",
+        action: "Que cada clienta salga con la siguiente cita propuesta: as\xed llenas la agenda con tiempo.",
+        button_label: "Enviar la pauta al equipo",
+        action_kind: "equipo",
+        message_template:
+          "Equipo: a partir de hoy, al cobrar cada servicio, proponemos la siguiente cita seg\xfan el tratamiento (\xab\xbfTe reservo para dentro de 4 semanas?\xbb). As\xed llenamos la agenda con tiempo.",
+      },
+      {
+        area: "agenda",
+        trigger_key: "agenda_dia_vacio",
+        priority: 40,
+        title: "Los {dia} est\xe1n siempre flojos",
+        action: "Convi\xe9rtelo en un d\xeda con ventaja fija para tus clientas, o c\xe1mbialo por otro horario m\xe1s pedido.",
+        button_label: "Crear franja con ventaja",
+        action_kind: "franja",
+      },
+      {
+        area: "agenda",
+        trigger_key: "agenda_tiempo_muerto",
+        priority: 50,
+        title: "Se pierden minutos en huecos demasiado cortos",
+        action: "Crea servicios expr\xe9s de 30 minutos para encajar en esos huecos.",
+        button_label: "Crear servicio expr\xe9s",
+        action_kind: "ir",
+        target: "/servicio-editar",
+      },
+      {
+        area: "cabina",
+        trigger_key: "cabina_estrella_poco",
+        priority: 10,
+        title: "{tratamiento} te deja mucho y se vende poco",
+        action: "Ofr\xe9celo con un descuento interesante en las horas de menos movimiento: llenas huecos con lo que m\xe1s te deja.",
+        button_label: "Preparar y enviar la oferta",
+        action_kind: "difusion",
+        message_template:
+          "\u2728 Solo esta semana, por las tardes: {tratamiento} con un 20 % de descuento. Plazas limitadas, \xa1reserva ya!",
+      },
+      {
+        area: "cabina",
+        trigger_key: "cabina_bajo_margen_ocupa",
+        priority: 20,
+        title: "Los tratamientos que dejan poco ocupan mucha cabina",
+        action: "Combina {bajo} en un pack con un tratamiento de m\xe1s margen, para que cada hora te deje m\xe1s.",
+        button_label: "Crear el pack",
+        action_kind: "ir",
+        target: "/servicios",
+      },
+      {
+        area: "cabina",
+        trigger_key: "cabina_carta_larga",
+        priority: 30,
+        title: "Tu carta tiene {n} tratamientos que casi no se piden",
+        action: "Simplifica la carta: menos tratamientos, mejor explicados, se venden m\xe1s.",
+        button_label: "Ver cu\xe1les quitar",
+        action_kind: "ir",
+        target: "/servicios",
+      },
+      {
+        area: "venta",
+        trigger_key: "venta_baja",
+        priority: 10,
+        title: "Vendes poco producto para la cabina que tienes",
+        action:
+          "Implanta la \xabreceta de casa\xbb: al acabar cada servicio, la profesional recomienda 1 producto para continuar el tratamiento en casa.",
+        button_label: "Enviar el guion al equipo",
+        action_kind: "equipo",
+        message_template:
+          "Equipo: desde hoy, al terminar cada tratamiento, damos la \xabreceta de casa\xbb: \xabPara mantener el resultado, te recomiendo este producto ma\xf1ana y noche\xbb. Una sola recomendaci\xf3n, la que mejor le vaya.",
+      },
+      {
+        area: "venta",
+        trigger_key: "venta_stock_parado",
+        priority: 20,
+        title: "Tienes {stock} de producto parado",
+        action: "Dale salida con packs regalo o \xfasalo en cabina, antes de comprar m\xe1s.",
+        button_label: "Crear pack regalo",
+        action_kind: "difusion",
+        message_template: "\ud83c\udf81 Nuevos packs regalo con tus productos favoritos y un detalle de la casa. \xa1P\xe1sate a verlos!",
+      },
+      {
+        area: "venta",
+        trigger_key: "venta_marcas",
+        priority: 30,
+        title: "Trabajas {marcas} marcas de venta",
+        action: "Conc\xe9ntrate en las que rotan: menos marcas, mejor conocidas por el equipo, se venden m\xe1s.",
+        button_label: "Ver cu\xe1les dejar",
+        action_kind: "ir",
+        target: "/productos",
+      },
+      {
+        area: "equipo",
+        trigger_key: "equipo_venta_concentrada",
+        priority: 10,
+        title: "Casi toda la venta de producto la hace {persona}",
+        action: "Que {persona} ense\xf1e al resto c\xf3mo recomienda: una formaci\xf3n corta entre compa\xf1eras.",
+        button_label: "Programar formaci\xf3n entre compa\xf1eras",
+        action_kind: "equipo",
+        message_template:
+          "Equipo: este jueves, 20 minutos antes de abrir, {persona} nos cuenta c\xf3mo recomienda producto. \xa1Os espero!",
+      },
+      {
+        area: "equipo",
+        trigger_key: "equipo_nadie_ideal",
+        priority: 20,
+        title: "Nadie est\xe1 llegando a su objetivo ideal",
+        action: "Revisa los objetivos y el bonus: tienen que ser alcanzables para que motiven.",
+        button_label: "Revisar objetivos",
+        action_kind: "ir",
+        target: "/objetivos",
+      },
+      {
+        area: "equipo",
+        trigger_key: "equipo_rutina",
+        priority: 90,
+        title: "Crea una rutina de equipo",
+        action: "Una reuni\xf3n de 15 minutos a la semana con 1 dato y 1 reto mantiene a todas enfocadas.",
+        button_label: "Crear reuni\xf3n semanal de 15 min",
+        action_kind: "equipo",
+        message_template:
+          "Equipo: desde esta semana, cada lunes 15 minutos antes de abrir: un dato de la semana pasada y un reto para esta. \xa1Nos vemos!",
+      },
+      {
+        area: "aparatologia",
+        trigger_key: "aparato_bajo_minimo",
+        priority: 10,
+        title: "{aparato} no llega a sus sesiones m\xednimas",
+        action: "Lanza un bono de lanzamiento en las horas flojas para que el aparato trabaje.",
+        button_label: "Preparar oferta",
+        action_kind: "difusion",
+        message_template:
+          "\u2728 Bono de lanzamiento de {aparato}: 3 sesiones con precio especial en horario de tarde. \xa1Preg\xfantanos!",
+      },
+      {
+        area: "aparatologia",
+        trigger_key: "aparato_garantia",
+        priority: 20,
+        title: "La garant\xeda de {aparato} acaba pronto y a\xfan no est\xe1 amortizado",
+        action: "Haz una campa\xf1a intensiva estos meses para recuperar la inversi\xf3n antes de que acabe la garant\xeda.",
+        button_label: "Preparar campa\xf1a",
+        action_kind: "difusion",
+        message_template: "\u2728 Este mes, sesiones de {aparato} a precio especial. \xa1Reserva la tuya!",
+      },
+      {
+        area: "facturacion",
+        trigger_key: "fact_gastos_crecen",
+        priority: 10,
+        title: "Tus gastos crecen m\xe1s que tu facturaci\xf3n",
+        action: "Revisa partida por partida qu\xe9 ha subido y qu\xe9 puedes recortar o renegociar.",
+        button_label: "Revisar Tus gastos",
+        action_kind: "ir",
+        target: "/costes",
+      },
+      {
+        area: "facturacion",
+        trigger_key: "fact_concentracion",
+        priority: 20,
+        title: "M\xe1s de la mitad de tu facturaci\xf3n viene de 3 tratamientos",
+        action: "Depende menos de ellos: impulsa {tratamiento}, que te deja buen margen.",
+        button_label: "Crear oferta de otro tratamiento",
+        action_kind: "difusion",
+        message_template: "\u2728 Descubre {tratamiento}: este mes con un detalle de regalo. \xa1Reserva tu cita!",
+      },
+    ];
+  },
+  892,
+  [869, 870],
+);

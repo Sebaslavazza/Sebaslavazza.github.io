@@ -115,7 +115,7 @@ __d(
                 g2.t,
               ),
             ),
-            (0, u.jsx)(c.StructuralCard, { idea: l, style: { marginTop: 2 } }),
+            (0, u.jsx)(c.StructuralCard, { idea: l && { ...l, ctx: { worstDay: e.worstDay, worstSlot: e.worstSlot, perHour: e.perHour } }, style: { marginTop: 2 } }),
           ],
         });
       }),

@@ -39,6 +39,12 @@ __d(
       const AN = !!props?.analisis,
         e = (0, a.useRouter)(),
         { center: k, employees: z, costs: R, connections: M } = (0, d.useCenter)(),
+        FVA = (k?.franjas_ventaja ?? [])[0] ?? null,
+        fvIn = (st) => {
+          if (!FVA || !st) return null;
+          const hh = +String(st).split(":")[0];
+          return FVA.dias.includes(H.getDay()) && hh >= FVA.desde && hh < FVA.hasta ? FVA : null;
+        },
         { laborPerMin: P } = (0, c.useServices)(),
         [H, F] = (0, t.useState)(new Date()),
         A = z.find((e) => e.is_owner),
@@ -773,9 +779,11 @@ __d(
                                                                             children: (0, w.jsxs)(x.T, {
                                                                               w: "semibold",
                                                                               size: 13,
-                                                                              color: j.C.mid,
+                                                                              color: fvIn(e.start) ? j.C.brand : j.C.mid,
                                                                               style: { flex: 1 },
-                                                                              children: ["Hueco libre \xb7 ", e.start],
+                                                                              children: fvIn(e.start)
+                                                                                ? ["Hueco con ventaja \xb7 ", e.start, " \xb7 ", fvIn(e.start).bono, " \u20ac"]
+                                                                                : ["Hueco libre \xb7 ", e.start],
                                                                             }),
                                                                           }),
                                                                 },
@@ -879,7 +887,7 @@ __d(
                                                       w: "bold",
                                                       size: 15,
                                                       numberOfLines: 1,
-                                                      children: "hueco" === e.kind ? "Hueco libre" : e.label,
+                                                      children: "hueco" === e.kind ? (fvIn(e.start) ? `Hueco con ventaja \xb7 ${fvIn(e.start).bono} \u20ac` : "Hueco libre") : e.label,
                                                     }),
                                                     (0, w.jsxs)(x.T, {
                                                       size: 13,
