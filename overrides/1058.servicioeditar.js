@@ -272,7 +272,7 @@ __d(
                       size: 12,
                       color: b.C.muted,
                       style: { marginTop: 2, lineHeight: 17 },
-                      children: "Lanzamiento: lo recomienda el equipo y se avisa una vez a las clientas. Campa\xf1a: se ofrece a las clientas con un descuento o un regalo.",
+                      children: "Elige una de las dos. Lanzamiento: lo recomienda el equipo y se avisa una vez a las clientas, sin descuento. Campa\xf1a: se ofrece a las clientas con un descuento o un regalo.",
                     }),
                     (0, v.jsx)(t.default, {
                       style: { flexDirection: "row", gap: 8, marginTop: 10, flexWrap: "wrap" },
@@ -285,7 +285,7 @@ __d(
                           l.default,
                           {
                             onPress: () =>
-                              F((o9) => o9 && { ...o9, [k9]: "launch" === k9 ? !o9.launch : o9.campaign ? null : { tipo: "descuento", valor: "" } }),
+                              F((o9) => o9 && { ...o9, ...("launch" === k9 ? { launch: !o9.launch, campaign: o9.launch ? o9.campaign : null } : { campaign: o9.campaign ? null : { tipo: "descuento", valor: "" }, launch: !1 }) }),
                             style: {
                               paddingHorizontal: 14,
                               paddingVertical: 8,
