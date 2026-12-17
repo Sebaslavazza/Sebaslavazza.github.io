@@ -21,7 +21,7 @@ __d(
       c = r(d[7]),
       u = r(d[8]);
     const p = [
-        ["agenda", "An\xe1lisis de agenda", "Ocupaci\xf3n, huecos, franjas, anulaciones e ideas de cambio de fondo", c.C.brand, c.C.brandTint, "\u25a6"],
+        ["agenda", "Agenda", "Ocupaci\xf3n, huecos, franjas, anulaciones e ideas de cambio de fondo", c.C.brand, c.C.brandTint, "\u25a6"],
         [
           "facturacion",
           "Facturaci\xf3n, gastos y beneficio",
@@ -38,9 +38,9 @@ __d(
           c.C.brandTint,
           "C",
         ],
-        ["venta", "Venta al p\xfablico", "Productos, marcas, recompra, stock y packs", c.C.sale, c.C.saleBg, "P"],
         ["aparatologia", "Aparatolog\xeda", "Uso, amortizaci\xf3n y horas paradas de tus aparatos", c.C.equip, c.C.equipBg, "A"],
-        ["equipo", "El equipo", "Lo que factura y deja cada profesional, comisiones y formaci\xf3n", c.C.team, c.C.teamBg, "E"],
+        ["venta", "Venta al p\xfablico", "Productos, marcas, recompra, stock y packs", c.C.sale, c.C.saleBg, "P"],
+        ["equipo", "Equipo", "Lo que factura y deja cada profesional, comisiones y formaci\xf3n", c.C.team, c.C.teamBg, "E"],
       ],
       f = ({ icon: e, title: o, fg: t, bg: i }) =>
         (0, u.jsxs)(n.default, {
@@ -61,14 +61,14 @@ __d(
         children: (0, u.jsxs)(t.default, {
           contentContainerStyle: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 120 },
           children: [
-            (0, u.jsx)(l.T, { w: "bold", size: 30, style: { letterSpacing: -0.6 }, children: "Informes" }),
+            (0, u.jsx)(l.T, { w: "bold", size: 30, style: { letterSpacing: -0.6 }, children: "An\xe1lisis" }),
             (0, u.jsx)(l.T, {
               size: 15,
               color: c.C.muted,
               style: { marginTop: 4 },
-              children: "El detalle de cada apartado, por d\xeda, semana, mes, trimestre o a\xf1o.",
+              children: "Entra en cada apartado para hacer cambios estructurales que aumentar\xe1n tu rentabilidad.",
             }),
-            (0, u.jsx)(f, { icon: "\u25a6", title: "Tus informes", fg: c.C.brand, bg: c.C.brandTint }),
+            (0, u.jsx)(n.default, { style: { height: 16 } }),
             p.map(([t, i, s, p, f, b]) =>
               (0, u.jsxs)(
                 o.default,
@@ -126,8 +126,6 @@ __d(
                   c.C.brand,
                   c.C.brandTint,
                 ],
-                ["/cobros", "Cierre de caja", "Lo cobrado cada d\xeda con tarjeta, efectivo y Bizum", "\u20ac", c.C.up, c.C.upBg],
-                ["/datos", "Subir datos", "Ventas, n\xf3minas y facturas, tambi\xe9n con una foto", "\u21ea", c.C.muted, c.C.surface2],
               ].map(([t, i, s, p, f, b], C) =>
                 (0, u.jsxs)(
                   o.default,

@@ -292,7 +292,39 @@ __d(
                           },
                           n.key,
                         ),
-                      ),
+                      ).concat([
+                        (0, w.jsxs)(
+                          s.default,
+                          {
+                            onPress: () => e.push("/datos"),
+                            style: ({ pressed: e }) => ({
+                              flexDirection: "row",
+                              gap: 12,
+                              alignItems: "center",
+                              paddingHorizontal: 16,
+                              paddingVertical: 13,
+                              borderTopWidth: 1,
+                              borderColor: y.C.line2,
+                              backgroundColor: e ? y.C.surface2 : "transparent",
+                            }),
+                            children: [
+                              (0, w.jsx)(o.default, {
+                                style: { width: 36, height: 36, borderRadius: 12, backgroundColor: y.C.brandTint, alignItems: "center", justifyContent: "center" },
+                                children: (0, w.jsx)(h.T, { w: "bold", size: 16, color: y.C.brand, children: "\u21ea" }),
+                              }),
+                              (0, w.jsxs)(o.default, {
+                                style: { flex: 1 },
+                                children: [
+                                  (0, w.jsx)(h.T, { w: "semibold", size: 15, children: "Subir datos" }),
+                                  (0, w.jsx)(h.T, { size: 13, color: y.C.muted, children: "Ventas, n\xf3minas y facturas, tambi\xe9n con una foto" }),
+                                ],
+                              }),
+                              (0, w.jsx)(C.Icon, { name: "chev", color: y.C.faint, size: 18 }),
+                            ],
+                          },
+                          "datos",
+                        ),
+                      ]),
                     }),
                     (0, w.jsx)(h.T, {
                       w: "semibold",

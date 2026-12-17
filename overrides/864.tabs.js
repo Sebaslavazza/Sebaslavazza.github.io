@@ -56,7 +56,7 @@ __d(
     const j = {
         index: { label: "Inicio", icon: "home" },
         agenda: { label: "Agenda", icon: "clock" },
-        informes: { label: "Informes", icon: "trend" },
+        informes: { label: "An\xe1lisis", icon: "trend" },
         mas: { label: "Mi centro", icon: "sliders" },
       },
       p = ["index", "agenda"],

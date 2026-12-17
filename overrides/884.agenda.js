@@ -175,7 +175,7 @@ __d(
                         },
                         hitSlop: 8,
                         style: { marginBottom: 6 },
-                        children: (0, w.jsx)(x.T, { w: "semibold", size: 15, color: j.C.brand, children: "\u2039 Volver a Informes" }),
+                        children: (0, w.jsx)(x.T, { w: "semibold", size: 15, color: j.C.brand, children: "\u2039 Volver a An\xe1lisis" }),
                       })
                     : "inicio" === $
                     ? (0, w.jsx)(l.default, {
@@ -196,7 +196,7 @@ __d(
                           size: 13,
                           color: j.C.muted,
                           children: AN
-                            ? "An\xe1lisis de agenda"
+                            ? "An\xe1lisis \xb7 Agenda"
                             : "dia" === U
                               ? le === oe
                                 ? "Hoy"
