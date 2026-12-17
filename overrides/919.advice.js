@@ -327,7 +327,7 @@ __d(
     /** El mensaje de la semana que la dueña ha enviado al equipo (lo ven al entrar). */
     function useTeamMessage(centerId, week) {
       const [msg, setMsg] = (0, e.useState)(null),
-        key = `equipo-msg-v2:${centerId}:${week}`;
+        key = `equipo-msg-v3:${centerId}:${week}`;
       (0, e.useEffect)(() => {
         if (!centerId || !week) return;
         let alive = !0;
