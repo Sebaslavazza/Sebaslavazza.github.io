@@ -233,6 +233,34 @@ __d(
                       ),
                     ),
                   }),
+                  AN
+                    ? null
+                    : (0, w.jsxs)(n.default, {
+                        style: {
+                          flexDirection: "row",
+                          backgroundColor: j.C.surface,
+                          borderRadius: 14,
+                          paddingVertical: 12,
+                          marginTop: 10,
+                          ...j.shadow,
+                        },
+                        children: [
+                          ["Agenda llena", ye.ready && null != ye.stats?.fillPct ? `${Math.round(100 * (ye.stats.fillPct > 1 ? ye.stats.fillPct / 100 : ye.stats.fillPct))} %` : "\u2014"],
+                          ["Horas libres", `${Math.round(be / 60)} h`],
+                        ].map(([k1, v1], i1) =>
+                          (0, w.jsxs)(
+                            n.default,
+                            {
+                              style: { flex: 1, alignItems: "center", borderLeftWidth: i1 ? 1 : 0, borderColor: j.C.line },
+                              children: [
+                                (0, w.jsx)(x.T, { w: "bold", size: 20, children: v1 }),
+                                (0, w.jsx)(x.T, { size: 12, color: j.C.muted, style: { marginTop: 1 }, children: k1 }),
+                              ],
+                            },
+                            k1,
+                          ),
+                        ),
+                      }),
                   "dia" !== U
                     ? (0, w.jsxs)(n.default, {
                         style: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 10 },
@@ -249,9 +277,9 @@ __d(
                             color: j.C.muted,
                             children:
                               "semana" === U
-                                ? "Toca un d\xeda para verlo entero"
+                                ? "Toca las flechas: semana anterior o siguiente"
                                 : "mes" === U
-                                  ? AN ? "Mes anterior / siguiente" : "Toca un d\xeda para ver sus citas"
+                                  ? "Toca las flechas: mes anterior o siguiente"
                                   : "trimestre" === U
                                     ? "Trimestre anterior / siguiente"
                                     : "A\xf1o anterior / siguiente",
@@ -322,25 +350,7 @@ __d(
                     ? !B && ye.ready && se <= oe
                       ? (0, w.jsx)(p.AgendaFront, { s: ye.stats, idea: ye.idea, multiDay: !0 })
                       : null
-                    : (0, w.jsx)(n.default, {
-                        style: { flexDirection: "row", gap: 8, marginTop: 12 },
-                        children: [
-                          ["Agenda llena", ye.ready && null != ye.stats?.fillPct ? `${Math.round(100 * (ye.stats.fillPct > 1 ? ye.stats.fillPct / 100 : ye.stats.fillPct))} %` : "\u2014"],
-                          ["Horas libres", `${Math.round(be / 60)} h`],
-                        ].map(([k1, v1]) =>
-                          (0, w.jsxs)(
-                            n.default,
-                            {
-                              style: { flex: 1, backgroundColor: j.C.surface, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, ...j.shadow },
-                              children: [
-                                (0, w.jsx)(x.T, { size: 11, color: j.C.muted, children: k1 }),
-                                (0, w.jsx)(x.T, { w: "bold", size: 17, style: { marginTop: 1 }, children: v1 }),
-                              ],
-                            },
-                            k1,
-                          ),
-                        ),
-                      }),
+                    : null,
                   (0, w.jsxs)(n.default, {
                     style: {
                       flexDirection: "row",
