@@ -472,7 +472,7 @@ __d(
           .slice(0, 4),
         ticketMedio = He.cabin.clients ? He.cabin.revenue / He.cabin.clients : 50,
         r10 = (v) => `+${(0, D.eur)(Math.max(10, 10 * Math.round(v / 10)))}`,
-        // ---------- Agenda: oferta «Para ti» ----------
+        // ---------- Agenda: oferta «Para Ti» ----------
         ptOps = (() => {
           const out = [],
             okDto = (x) => dtoApto(x) >= 0.05 && x.price * dtoApto(x) >= 10,
@@ -631,7 +631,7 @@ __d(
                 ...a,
                 porque: [],
                 calculo: "El c\xe1lculo es llenando 1 de cada 3 huecos cada semana.",
-                pasos: "Elige la oferta \xabPara ti\xbb de esta semana y env\xedasela a tus clientas. El descuento solo vale para los huecos de los pr\xf3ximos 7 d\xedas.",
+                pasos: "Elige la oferta \xabPara Ti\xbb de esta semana y env\xedasela a tus clientas. El descuento solo vale para los huecos de los pr\xf3ximos 7 d\xedas.",
                 accion: "parati",
               }
             : a;
@@ -678,9 +678,10 @@ __d(
               ? (setChSel({ [ptOps[0]?.id]: !0 }),
                 setCh({
                   area: "agenda",
-                  title: "Oferta «Para ti» de esta semana",
-                  sub: "Solo para los huecos de los próximos 7 días. Elige una o varias.",
+                  title: "Oferta «Para Ti» de esta semana",
+                  sub: "Solo para los huecos de los próximos 7 días. Elige una: mañana podrás lanzar otra.",
                   options: ptOps,
+                  single: !0,
                   cta: "Elegir clientas y enviar",
                 }))
               : "clientas" === r.accion
@@ -1699,7 +1700,10 @@ __d(
                               (0, C.tap)();
                               setChSel((m) => {
                                 const n = { ...m };
-                                if (Ch.grouped) {
+                                if (Ch.single) {
+                                  for (const k2 of Object.keys(n)) delete n[k2];
+                                  n[x.id] = !0;
+                                } else if (Ch.grouped) {
                                   const was = !!n[x.id];
                                   for (const o2 of Ch.options) o2.grupo === x.grupo && delete n[o2.id];
                                   (!was || !x.lanz) && (n[x.id] = !0);
@@ -1724,7 +1728,7 @@ __d(
                                 style: {
                                   width: 22,
                                   height: 22,
-                                  borderRadius: Ch.grouped ? 11 : 6,
+                                  borderRadius: Ch.grouped || Ch.single ? 11 : 6,
                                   borderWidth: 2,
                                   borderColor: on ? col : R.C.line,
                                   backgroundColor: on ? col : "transparent",
@@ -1754,10 +1758,10 @@ __d(
                             setCh(null);
                             setSq({
                               area: "agenda",
-                              title: "Oferta \xabPara ti\xbb",
+                              title: "Oferta \xabPara Ti\xbb",
                               sub: "Clientas que aceptan ofertas, sin cita esta semana y sin otro mensaje esta semana (m\xe1ximo 15). Quita las que no quieras avisar.",
                               recipients: (0, H.sampleClients)(10).map((c) => ({ ...c, note: "Acepta ofertas" })),
-                              template: `Hola {nombre}, esta semana tenemos una oferta Para ti: ${sel.map((x) => x.oferta).join(" o ")}.${hoyHuecos.length ? ` Tenemos huecos el ${hoyHuecos.join(", ")}.` : ""} \xbfTe reservo uno?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
+                              template: `Hola {nombre}, esta semana tenemos una oferta Para Ti: ${sel[0].oferta}.${hoyHuecos.length ? ` Tenemos huecos el ${hoyHuecos.join(", ")}.` : ""} \xbfTe reservo uno?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                             });
                           } else {
                             const pv = sel.find((x) => !x.lanz),
