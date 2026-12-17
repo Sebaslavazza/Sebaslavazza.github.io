@@ -251,7 +251,7 @@ __d(
         center_members: [],
       };
     }
-    const c = "rentia-demo-v2",
+    const c = "rentia-demo-v3",
       l = () => ({
         connections: [],
         centers: [],
@@ -599,8 +599,8 @@ __d(
     try {
       const e = String(globalThis.location?.search ?? "");
       /[?&]ejemplo\b/.test(e) &&
-        !globalThis.sessionStorage?.getItem("rentia-ejemplo-v2") &&
-        (p(), globalThis.localStorage?.setItem(h, "ejemplo@rentia.app"), globalThis.sessionStorage?.setItem("rentia-ejemplo-v2", "1"));
+        !globalThis.sessionStorage?.getItem("rentia-ejemplo-v3") &&
+        (p(), globalThis.localStorage?.setItem(h, "ejemplo@rentia.app"), globalThis.sessionStorage?.setItem("rentia-ejemplo-v3", "1"));
     } catch {}
   },
   258,

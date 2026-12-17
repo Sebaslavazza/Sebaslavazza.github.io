@@ -470,7 +470,26 @@ __d(
           })
           .filter((x, k, a) => a.indexOf(x) === k)
           .slice(0, 4),
+        franjas = (() => {
+          const f = { m: [], d: [], t: [] };
+          for (const x of Se(ze).filter((x) => "hueco" === x.kind && x.date <= (0, b.iso)(we))) {
+            const h = parseInt(String(x.start).slice(0, 2), 10),
+              t = new Date(x.date),
+              txt = `${b.DAYS[t.getDay()]} ${t.getDate()} a las ${x.start}`;
+            (h < 13 ? f.m : h < 16 ? f.d : f.t).push(txt);
+          }
+          return f;
+        })(),
+        horariosPara = (k) =>
+          [franjas.m, franjas.d, franjas.t]
+            .filter((a) => a.length)
+            .map((a) => a[(k * 7 + 3) % a.length])
+            .join(", ")
+            .replace(/, ([^,]*)$/, " y $1"),
         ticketMedio = He.cabin.clients ? He.cabin.revenue / He.cabin.clients : 50,
+        tel = B?.phone || (B?.demo ? "928 123 456" : ""),
+        enl = B?.booking_url || (B?.demo ? "reservas.centrodemo.es" : ""),
+        reservaTxt = enl ? `Reserva aqu\xed ${enl}${tel ? ` o ll\xe1manos al ${tel}` : ""}` : tel ? `Ll\xe1manos al ${tel}` : "Resp\xf3ndenos a este mensaje",
         r10 = (v) => `+${(0, D.eur)(Math.max(10, 10 * Math.round(v / 10)))}`,
         // ---------- Agenda: oferta «Para Ti» ----------
         ptOps = (() => {
@@ -568,9 +587,10 @@ __d(
                 ? { n: "verano", dolor: "el sol y el calor dejan manchas y deshidrataci\xf3n", trat: "un tratamiento calmante y antimanchas" }
                 : { n: "oto\xf1o", dolor: "despu\xe9s del verano salen manchas y la piel est\xe1 m\xe1s fina", trat: "un tratamiento despigmentante" };
         })(),
+        tratTemp = B?.season_treatments?.[est.n] || `Tratamiento ${est.n[0].toUpperCase()}${est.n.slice(1)}`,
         clAvisos = (() => {
           const nombres = (0, H.sampleClients)(12, 3),
-            prods = (B?.products ?? []).filter((x) => "venta" === x.kind),
+            prods = (B?.products ?? []).filter((x) => "venta" === x.kind && (x.treatment_cream || /crema|s[e\xe9]rum/i.test(x.name ?? ""))),
             lim = new Date(je.getFullYear(), je.getMonth(), je.getDate() + 15),
             fecha = `${lim.getDate()} de ${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][lim.getMonth()]}`,
             baja = "\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
@@ -594,8 +614,8 @@ __d(
               out.push({
                 name: c.name,
                 motivo: "producto",
-                note: `${pd} \xb7 comprado hace 60 d\xedas`,
-                vars: { producto: pd, fecha, regalo: "una miniatura de regalo" },
+                note: `Crema de tratamiento (${pd}) \xb7 hace 60 d\xedas`,
+                vars: { fecha },
               });
             }
           });
@@ -615,7 +635,7 @@ __d(
                 porque: [
                   cnt("bono") ? `${cnt("bono")} con un bono a punto de caducar` : null,
                   cnt("inactiva") ? `${cnt("inactiva")} llevan m\xe1s de 3 meses sin venir` : null,
-                  cnt("producto") ? `${cnt("producto")} con un producto que se les est\xe1 acabando` : null,
+                  cnt("producto") ? `${cnt("producto")} con la crema de tratamiento a punto de acabarse` : null,
                   "Cada clienta recibe como mucho un mensaje a la semana",
                 ].filter(Boolean),
                 impacto: r10(v),
@@ -692,12 +712,12 @@ __d(
                   recipients: clAvisos,
                   template: "",
                   templates: {
-                    bono: "Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Esta semana tenemos hueco el {hueco}. \xbfTe lo reservo?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
-                    inactiva: `Hola {nombre}, ${est.dolor}. Hace tiempo que no te vemos: \xbfte reservamos ${est.trat}? Tenemos huecos esta semana.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
+                    bono: `Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Estos pr\xf3ximos d\xedas tenemos huecos: ${reservaTxt[0].toLowerCase() + reservaTxt.slice(1)}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
+                    inactiva: `Hola {nombre}, \xbfhas perdido luminosidad, sientes la piel tirante o m\xe1s fr\xe1gil? Te invito a nuestro ${tratTemp}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     producto:
-                      "Hola {nombre}, tu {producto} estar\xe1 a punto de acabarse. Si vienes a por \xe9l antes del {fecha}, te llevas {regalo}. \xa1Te esperamos!\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
+                      "Hola {nombre}, revisando tu ficha he visto que tu crema de tratamiento tiene que estar a punto de acabarse. Si vienes a reponerla antes del {fecha}, \xa1tendr\xe1s un regalito esper\xe1ndote! P\xe1sate cuando quieras, no necesitas cita. \xa1Te esperamos!\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
                   },
-                  labels: { bono: "Bono que caduca", inactiva: `Visita de ${est.n}`, producto: "Producto que se acaba" },
+                  labels: { bono: "Bono que caduca", inactiva: `Visita de ${est.n}`, producto: "Crema de tratamiento que se acaba" },
                 })
               : "informe" === r.accion
               ? e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } })
@@ -1759,9 +1779,9 @@ __d(
                             setSq({
                               area: "agenda",
                               title: "Oferta \xabPara Ti\xbb",
-                              sub: "Clientas que aceptan ofertas, sin cita esta semana y sin otro mensaje esta semana (m\xe1ximo 15). Quita las que no quieras avisar.",
-                              recipients: (0, H.sampleClients)(10).map((c) => ({ ...c, note: "Acepta ofertas" })),
-                              template: `Hola {nombre}, esta semana tenemos una oferta Para Ti: ${sel[0].oferta}.${hoyHuecos.length ? ` Tenemos huecos el ${hoyHuecos.join(", ")}.` : ""} \xbfTe reservo uno?\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
+                              sub: "Clientas que aceptan ofertas, sin cita esta semana y sin otro mensaje esta semana (m\xe1ximo 15). {horarios} pone a cada clienta 3 horarios distintos: uno de ma\xf1ana, uno de mediod\xeda y uno de tarde.",
+                              recipients: (0, H.sampleClients)(10).map((c, k) => ({ ...c, note: "Acepta ofertas", vars: { horarios: horariosPara(k) } })),
+                              template: `Hola {nombre}, esta semana tenemos una oferta Para Ti: ${sel[0].oferta}. Te he guardado estos horarios: {horarios}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                             });
                           } else {
                             const pv = sel.find((x) => !x.lanz),
