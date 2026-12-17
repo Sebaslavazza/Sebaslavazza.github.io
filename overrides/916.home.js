@@ -587,7 +587,7 @@ __d(
                 ? { n: "verano", dolor: "el sol y el calor dejan manchas y deshidrataci\xf3n", trat: "un tratamiento calmante y antimanchas" }
                 : { n: "oto\xf1o", dolor: "despu\xe9s del verano salen manchas y la piel est\xe1 m\xe1s fina", trat: "un tratamiento despigmentante" };
         })(),
-        tratTemp = B?.season_treatments?.[est.n] || `Tratamiento ${est.n[0].toUpperCase()}${est.n.slice(1)}`,
+        tratTemp = B?.season_treatments?.[est.n] || "[escribe aqu\xed el tratamiento de esta temporada]",
         clAvisos = (() => {
           const nombres = (0, H.sampleClients)(12, 3),
             prods = (B?.products ?? []).filter((x) => "venta" === x.kind && (x.treatment_cream || /crema|s[e\xe9]rum/i.test(x.name ?? ""))),
@@ -636,10 +636,10 @@ __d(
                   cnt("bono") ? `${cnt("bono")} con un bono a punto de caducar` : null,
                   cnt("inactiva") ? `${cnt("inactiva")} llevan m\xe1s de 3 meses sin venir` : null,
                   cnt("producto") ? `${cnt("producto")} con la crema de tratamiento a punto de acabarse` : null,
-                  "Cada clienta recibe como mucho un mensaje a la semana",
                 ].filter(Boolean),
                 impacto: r10(v),
-                calculo: "El c\xe1lculo es que vuelvan 3 de cada 10 que llevan meses sin venir y recompren 5 de cada 10 a las que se les acaba el producto.",
+                calculo: "El c\xe1lculo es que vuelvan 3 de cada 10 que llevan meses sin venir y recompren 5 de cada 10 a las que se les acaba la crema de tratamiento.",
+                nota: "Cada clienta recibe como mucho un mensaje a la semana.",
                 accion: "clientas",
               }
             : { area: "clientas", ok: !0, valor: 0, titulo: "Va bien", pasos: "Hoy no hay clientas a las que avisar.", porque: [] };
@@ -713,11 +713,11 @@ __d(
                   template: "",
                   templates: {
                     bono: `Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Estos pr\xf3ximos d\xedas tenemos huecos: ${reservaTxt[0].toLowerCase() + reservaTxt.slice(1)}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
-                    inactiva: `Hola {nombre}, \xbfhas perdido luminosidad, sientes la piel tirante o m\xe1s fr\xe1gil? Te invito a nuestro ${tratTemp}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
+                    inactiva: `Hola {nombre}, \xbfhas perdido luminosidad, sientes la piel tirante o m\xe1s fr\xe1gil? Te invito a nuestro tratamiento ${tratTemp}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     producto:
                       "Hola {nombre}, revisando tu ficha he visto que tu crema de tratamiento tiene que estar a punto de acabarse. Si vienes a reponerla antes del {fecha}, \xa1tendr\xe1s un regalito esper\xe1ndote! P\xe1sate cuando quieras, no necesitas cita. \xa1Te esperamos!\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
                   },
-                  labels: { bono: "Bono que caduca", inactiva: `Visita de ${est.n}`, producto: "Crema de tratamiento que se acaba" },
+                  labels: { bono: "Bono que caduca", inactiva: "Visita de estaci\xf3n", producto: "Crema de tratamiento que se acaba" },
                 })
               : "informe" === r.accion
               ? e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } })
@@ -1489,7 +1489,7 @@ __d(
                     multiline: !0,
                     style: {
                       marginTop: 12,
-                      minHeight: 130,
+                      minHeight: 330,
                       backgroundColor: "#fff",
                       borderRadius: 14,
                       padding: 12,
@@ -1590,6 +1590,9 @@ __d(
                             }),
                             !r.ok && r.calculo
                               ? (0, $.jsx)(C.T, { size: 13, color: R.C.muted, style: { marginTop: 6, lineHeight: 18 }, children: r.calculo })
+                              : null,
+                            !r.ok && r.nota
+                              ? (0, $.jsx)(C.T, { w: "semibold", size: 13, color: t, style: { marginTop: 6, lineHeight: 18 }, children: r.nota })
                               : null,
                             r.ok
                               ? (0, $.jsx)(C.T, { size: 15, color: R.C.muted, style: { marginTop: 8, lineHeight: 21 }, children: r.pasos })
@@ -1790,7 +1793,10 @@ __d(
                             setWt(`Recomienda ${pv.nombre}${lz.length ? ` y ${lz.map((x) => x.nombre).join(" y ")}` : ""}`);
                             setCh(null);
                             setWo(
-                              `Equipo: esta semana nuestro objetivo de venta es ${pv.nombre}. Al terminar cada tratamiento, si le va bien a la clienta, recomi\xe9ndaselo para continuar el cuidado en casa.${lz.length ? ` Adem\xe1s, tenemos lanzamiento: ${lz.map((x) => x.nombre).join(" y ")}. Si encaja con la clienta, cu\xe9ntaselo y ofr\xe9celo para su pr\xf3xima cita.` : ""} \xa1Vamos!`,
+                              (() => {
+                                const fp = (B?.products ?? []).find((x) => x.name === pv.nombre) ?? {};
+                                return `Equipo, esta semana nuestro objetivo de venta es ${pv.nombre}.\n\n\xbfPara qui\xe9n? ${fp.para_quien || "[escribe aqu\xed los signos de piel y/o la edad]"}\n\xbfPara qu\xe9? ${fp.para_que || "[escribe aqu\xed el resultado esperado]"}\nModo de empleo: ${fp.modo_empleo || "[escribe aqu\xed c\xf3mo se usa]"}\n\nMirad la piel de la clienta durante el tratamiento. Si veis alguno de esos signos, preguntadle si se ha dado cuenta y hacedle la recomendaci\xf3n hablando de resultados en su piel. No olvid\xe9is explicarle el modo de empleo cuando haya dicho que s\xed.${lz.length ? `\n\nAdem\xe1s, esta semana tenemos lanzamiento: ${lz.map((x) => x.nombre).join(" y ")}. Si encaja con la clienta, cont\xe1dselo y ofrec\xe9dselo para su pr\xf3xima cita.` : ""}`;
+                              })(),
                             );
                           }
                         },
