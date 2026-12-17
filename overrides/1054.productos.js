@@ -628,7 +628,6 @@ __d(
                                   style: { flexDirection: "row", gap: 8, marginTop: 10, flexWrap: "wrap" },
                                   children: [
                                     ["treatment_cream", "Crema de tratamiento"],
-                                    ["launch", "Lanzamiento"],
                                   ].map(([e, n]) =>
                                     (0, y.jsx)(
                                       l.default,
@@ -677,6 +676,88 @@ __d(
                               ],
                             })
                           : null,
+                        (0, y.jsxs)(s.default, {
+                  style: { marginTop: 18 },
+                  children: [
+                    (0, y.jsx)(u.T, { w: "bold", size: 15, children: "Lanzamiento y campa\xf1a" }),
+                    (0, y.jsx)(u.T, {
+                      size: 12,
+                      color: p.C.muted,
+                      style: { marginTop: 2, lineHeight: 17 },
+                      children: "Lanzamiento: lo recomienda el equipo y se avisa una vez a las clientas. Campa\xf1a: se ofrece a las clientas con un descuento o un regalo.",
+                    }),
+                    (0, y.jsx)(s.default, {
+                      style: { flexDirection: "row", gap: 8, marginTop: 10, flexWrap: "wrap" },
+                      children: [
+                        ["launch", "Lanzamiento"],
+                        ["campaign", "Campa\xf1a"],
+                      ].map(([k9, n9]) => {
+                        const on9 = "launch" === k9 ? !!B.launch : !!B.campaign;
+                        return (0, y.jsx)(
+                          l.default,
+                          {
+                            onPress: () =>
+                              H((o9) => o9 && { ...o9, [k9]: "launch" === k9 ? !o9.launch : o9.campaign ? null : { tipo: "descuento", valor: "" } }),
+                            style: {
+                              paddingHorizontal: 14,
+                              paddingVertical: 8,
+                              borderRadius: 999,
+                              borderWidth: 1.5,
+                              borderColor: on9 ? p.C.brand : p.C.line,
+                              backgroundColor: on9 ? p.C.brand : "transparent",
+                            },
+                            children: (0, y.jsx)(u.T, { w: "semibold", size: 13, color: on9 ? "#fff" : p.C.text, children: (on9 ? "\u2713 " : "") + n9 }),
+                          },
+                          k9,
+                        );
+                      }),
+                    }),
+                    B.campaign
+                      ? (0, y.jsxs)(s.default, {
+                          style: { marginTop: 10 },
+                          children: [
+                            (0, y.jsx)(s.default, {
+                              style: { flexDirection: "row", gap: 8 },
+                              children: [
+                                ["descuento", "Descuento"],
+                                ["regalo", "Regalo"],
+                              ].map(([k8, n8]) =>
+                                (0, y.jsx)(
+                                  l.default,
+                                  {
+                                    onPress: () => H((o9) => o9 && { ...o9, campaign: { ...o9.campaign, tipo: k8 } }),
+                                    style: {
+                                      flex: 1,
+                                      paddingVertical: 8,
+                                      borderRadius: 10,
+                                      alignItems: "center",
+                                      backgroundColor: B.campaign.tipo === k8 ? p.C.text : p.C.surface2,
+                                    },
+                                    children: (0, y.jsx)(u.T, { w: "semibold", size: 13, color: B.campaign.tipo === k8 ? "#fff" : p.C.muted, children: n8 }),
+                                  },
+                                  k8,
+                                ),
+                              ),
+                            }),
+                            (0, y.jsx)(t.default, {
+                              value: B.campaign.valor ?? "",
+                              onChangeText: (t9) => H((o9) => o9 && { ...o9, campaign: { ...o9.campaign, valor: t9 } }),
+                              placeholder: "descuento" === B.campaign.tipo ? "Ej.: 15 %" : "Ej.: una mascarilla de regalo",
+                              style: {
+                                marginTop: 8,
+                                backgroundColor: p.C.surface2,
+                                borderRadius: 12,
+                                paddingHorizontal: 12,
+                                paddingVertical: 10,
+                                fontSize: 15,
+                                color: p.C.text,
+                              },
+                            }),
+                          ],
+                        })
+                      : null,
+                  ],
+                }),
                         (0, y.jsx)(l.default, {
                           disabled: !B.name.trim(),
                           onPress: async () => {

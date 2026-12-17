@@ -23,14 +23,6 @@ __d(
     const p = [
         ["agenda", "Agenda", "Ocupaci\xf3n, franjas, anulaciones y \u20ac/hora", c.C.brand, c.C.brandTint, "\u25a6"],
         [
-          "facturacion",
-          "Facturaci\xf3n, gastos y beneficio",
-          "Ingresos, gastos y m\xe1rgenes",
-          c.C.up,
-          c.C.upBg,
-          "\u20ac",
-        ],
-        [
           "cabina",
           "Tratamientos de cabina",
           "Rentables y no rentables, bonos y lanzamientos",
@@ -41,6 +33,14 @@ __d(
         ["aparatologia", "Aparatolog\xeda", "Uso, amortizaci\xf3n, horas paradas y lanzamientos", c.C.equip, c.C.equipBg, "A"],
         ["venta", "Venta al p\xfablico", "Stock, top 10, m\xe1rgenes, recompra, packs y lanzamientos", c.C.sale, c.C.saleBg, "P"],
         ["equipo", "Equipo", "Rentabilidad por profesional, comisiones y formaci\xf3n", c.C.team, c.C.teamBg, "E"],
+        [
+          "facturacion",
+          "Rentabilidad",
+          "Ingresos, gastos y m\xe1rgenes",
+          c.C.up,
+          c.C.upBg,
+          "\u20ac",
+        ],
       ],
       f = ({ icon: e, title: o, fg: t, bg: i }) =>
         (0, u.jsxs)(n.default, {

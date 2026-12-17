@@ -20,7 +20,7 @@ __d(
       AG = r(d[9]);
     const p = {
       cabina: ["Tratamientos de cabina", o.Cabina],
-      facturacion: ["Facturaci\xf3n, gastos y beneficio", c.Facturacion],
+      facturacion: ["Rentabilidad", c.Facturacion],
       venta: ["Venta al p\xfablico", u.Venta],
       aparatologia: ["Aparatolog\xeda", s.Aparatologia],
       equipo: ["El equipo", l.Equipo],

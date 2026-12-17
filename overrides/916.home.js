@@ -538,7 +538,8 @@ __d(
             st && out.push(mk(st, "p-stock", "Mucho stock", `tienes ${st.stock} unidades paradas`)),
             ln && ln !== mg && ln !== st && out.push(mk(ln, "p-lanz", "Lanzamiento", "novedad de producto")));
           out.forEach((x) => (x.grupo = "Producto de venta"));
-          let ls = Hr.filter((x) => x.launch || x.novedad);
+          const lk = new Set((U ?? []).filter((c9) => c9.launch).map((c9) => c9.service_key));
+          let ls = Hr.filter((x) => x.launch || x.novedad || lk.has(x.key));
           if (!ls.length && B?.demo) {
             // demo: tratamientos poco conocidos como ejemplo de lanzamiento
             const poco = [...Hr].sort((a, r) => (a.n ?? 0) - (r.n ?? 0));
@@ -594,7 +595,11 @@ __d(
             lim = new Date(je.getFullYear(), je.getMonth(), je.getDate() + 15),
             fecha = `${lim.getDate()} de ${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][lim.getMonth()]}`,
             baja = "\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
-            motivos = ["bono", "bono", "inactiva", "inactiva", "inactiva", "producto", "producto"],
+            camps = [
+              ...(U ?? []).filter((c9) => c9.campaign && c9.campaign.valor).map((c9) => ({ nombre: c9.label, ...c9.campaign })),
+              ...(B?.products ?? []).filter((c9) => c9.campaign && c9.campaign.valor).map((c9) => ({ nombre: c9.name, ...c9.campaign })),
+            ],
+            motivos = ["bono", "bono", "inactiva", "inactiva", "inactiva", "producto", "producto", ...camps.slice(0, 3).map(() => "campana")],
             out = [];
           motivos.forEach((mo, k) => {
             const c = nombres[k];
@@ -606,6 +611,14 @@ __d(
                 motivo: "bono",
                 note: `Bono ${sv} \xb7 caduca en ${10 + 5 * k} d\xedas`,
                 vars: { bono: sv, hueco: hoyHuecos[k % Math.max(1, hoyHuecos.length)] ?? "esta semana" },
+              });
+            } else if ("campana" === mo) {
+              const cp = camps[(k - 7) % Math.max(1, camps.length)];
+              out.push({
+                name: c.name,
+                motivo: "campana",
+                note: `Campa\xf1a \xb7 ${cp.nombre}`,
+                vars: { campana: cp.nombre, beneficio: "descuento" === cp.tipo ? `un ${cp.valor} de descuento` : cp.valor },
               });
             } else if ("inactiva" === mo)
               out.push({ name: c.name, motivo: "inactiva", note: `${3 + k} meses sin venir`, vars: {} });
@@ -636,6 +649,7 @@ __d(
                   cnt("bono") ? `${cnt("bono")} con un bono a punto de caducar` : null,
                   cnt("inactiva") ? `${cnt("inactiva")} llevan m\xe1s de 3 meses sin venir` : null,
                   cnt("producto") ? `${cnt("producto")} con la crema de tratamiento a punto de acabarse` : null,
+                  cnt("campana") ? `${cnt("campana")} para la campa\xf1a del mes` : null,
                 ].filter(Boolean),
                 impacto: r10(v),
                 calculo: "El c\xe1lculo es que vuelvan 3 de cada 10 que llevan meses sin venir y recompren 5 de cada 10 a las que se les acaba la crema de tratamiento.",
@@ -712,12 +726,13 @@ __d(
                   recipients: clAvisos,
                   template: "",
                   templates: {
+                    campana: `Hola {nombre}, este mes tenemos una campa\xf1a especial en {campana}: {beneficio}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     bono: `Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Estos pr\xf3ximos d\xedas tenemos huecos: ${reservaTxt[0].toLowerCase() + reservaTxt.slice(1)}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     inactiva: `Hola {nombre}, \xbfhas perdido luminosidad, sientes la piel tirante o m\xe1s fr\xe1gil? Te invito a nuestro tratamiento ${tratTemp}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     producto:
                       "Hola {nombre}, revisando tu ficha he visto que tu crema de tratamiento tiene que estar a punto de acabarse. Si vienes a reponerla antes del {fecha}, \xa1tendr\xe1s un regalito esper\xe1ndote! P\xe1sate cuando quieras, no necesitas cita. \xa1Te esperamos!\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
                   },
-                  labels: { bono: "Bono que caduca", inactiva: "Visita de estaci\xf3n", producto: "Crema de tratamiento que se acaba" },
+                  labels: { campana: "Campa\xf1a", bono: "Bono que caduca", inactiva: "Visita de estaci\xf3n", producto: "Crema de tratamiento que se acaba" },
                 })
               : "informe" === r.accion
               ? e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } })
