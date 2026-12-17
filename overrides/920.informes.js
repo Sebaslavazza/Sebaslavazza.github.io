@@ -66,9 +66,12 @@ __d(
               size: 15,
               color: c.C.muted,
               style: { marginTop: 4 },
-              children: "Entra en cada apartado para hacer cambios estructurales que aumentar\xe1n tu rentabilidad.",
+              children: "Los cambios de fondo que har\xe1n tu centro m\xe1s rentable.",
             }),
-            (0, u.jsx)(n.default, { style: { height: 16 } }),
+            (0, u.jsx)(n.default, {
+              style: { alignSelf: "flex-start", marginTop: 12, marginBottom: 14, backgroundColor: c.C.brandTint, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+              children: (0, u.jsx)(l.T, { w: "semibold", size: 13, color: c.C.brand, children: "Tu hora de gesti\xf3n al mes \xb7 10 minutos por apartado" }),
+            }),
             p.map(([t, i, s, p, f, b]) =>
               (0, u.jsxs)(
                 o.default,
@@ -114,9 +117,8 @@ __d(
                 t,
               ),
             ),
-            (0, u.jsx)(f, { icon: "\u21ea", title: "Tus datos", fg: c.C.muted, bg: c.C.surface2 }),
             (0, u.jsx)(n.default, {
-              style: { backgroundColor: c.C.surface, borderRadius: 18, overflow: "hidden", ...c.shadow },
+              style: { backgroundColor: c.C.brand, borderRadius: 18, overflow: "hidden", marginTop: 14, ...c.shadow },
               children: [
                 [
                   "/informe",
@@ -140,7 +142,7 @@ __d(
                       padding: 14,
                       borderTopWidth: C ? 1 : 0,
                       borderColor: "#F1E9E7",
-                      backgroundColor: e ? c.C.surface2 : "transparent",
+                      opacity: e ? 0.85 : 1,
                     }),
                     children: [
                       (0, u.jsx)(n.default, {
@@ -148,20 +150,20 @@ __d(
                           width: 36,
                           height: 36,
                           borderRadius: 12,
-                          backgroundColor: b,
+                          backgroundColor: "rgba(255,255,255,0.2)",
                           alignItems: "center",
                           justifyContent: "center",
                         },
-                        children: (0, u.jsx)(l.T, { w: "bold", size: 15, color: f, children: p }),
+                        children: (0, u.jsx)(l.T, { w: "bold", size: 15, color: "#fff", children: p }),
                       }),
                       (0, u.jsxs)(n.default, {
                         style: { flex: 1 },
                         children: [
-                          (0, u.jsx)(l.T, { w: "bold", size: 15, children: i }),
-                          (0, u.jsx)(l.T, { size: 13, color: c.C.muted, style: { marginTop: 2 }, children: s }),
+                          (0, u.jsx)(l.T, { w: "bold", size: 15, color: "#fff", children: i }),
+                          (0, u.jsx)(l.T, { size: 13, color: "rgba(255,255,255,0.8)", style: { marginTop: 2 }, children: s }),
                         ],
                       }),
-                      (0, u.jsx)(l.T, { w: "semibold", size: 20, color: c.C.faint, children: "\u203a" }),
+                      (0, u.jsx)(l.T, { w: "semibold", size: 20, color: "#fff", children: "\u203a" }),
                     ],
                   },
                   t,
