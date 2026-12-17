@@ -43,7 +43,7 @@ __d(
         fvIn = (st) => {
           if (!FVA || !st) return null;
           const hh = +String(st).split(":")[0];
-          return FVA.dias.includes(H.getDay()) && hh >= FVA.desde && hh < FVA.hasta ? FVA : null;
+          return FVA.dias.includes(H.getDay()) && (FVA.ventanas ?? []).some((w) => hh >= w.desde && hh < w.hasta) ? FVA : null;
         },
         { laborPerMin: P } = (0, c.useServices)(),
         [H, F] = (0, t.useState)(new Date()),

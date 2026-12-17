@@ -24,13 +24,22 @@ __d(
             ["mediodia", "Mediod\xeda", 13, 16],
             ["tarde", "Tarde", 16, 20],
           ],
+          SL = (() => {
+            const m9 = new Map((e.ctx?.slots ?? []).map((q) => [q.h, q.pct])),
+              out = [];
+            for (const [h9, p9] of [...m9].sort((a9, b9) => a9[0] - b9[0]))
+              m9.has(h9 + 1) && out.push({ desde: h9, hasta: h9 + 2, pct: (p9 + m9.get(h9 + 1)) / 2 });
+            return out.length ? out : FR.map((f) => ({ desde: f[2], hasta: f[3], pct: null }));
+          })(),
+          DY = (e.ctx?.days ?? []).filter((q) => q.d > 0),
           openF = () => {
-            if (FV) return void SFS({ ...FV });
-            const wd = DN.indexOf(String(e.ctx?.worstDay?.day ?? "").toLowerCase().replace(/s$/, "")),
-              mm = /(\d+)\D+(\d+)/.exec(e.ctx?.worstSlot?.slot ?? ""),
-              h0 = mm ? +mm[1] : 16,
-              fr = (FR.find((f) => h0 >= f[2] && h0 < f[3]) ?? FR[2])[0];
-            SFS({ dias: wd > 0 ? [wd] : [2, 3], franja: fr, bono: 10, horas: 4 });
+            if (FV) return void SFS({ ...FV, ventanas: FV.ventanas ?? [] });
+            const ws = [...SL].filter((q) => null != q.pct).sort((a9, b9) => a9.pct - b9.pct),
+              w1 = ws[0] ?? SL[SL.length - 1],
+              w2 = ws.find((q) => (q.hasta <= w1.desde || q.desde >= w1.hasta) && q.pct - w1.pct <= 5),
+              ds = [...DY].sort((a9, b9) => a9.pct - b9.pct),
+              d2 = ds[1] && ds[1].pct - ds[0].pct <= 5 ? [ds[0].d, ds[1].d] : ds[0] ? [ds[0].d] : [2];
+            SFS({ dias: d2.sort(), ventanas: [w1, w2].filter(Boolean).map((q) => ({ desde: q.desde, hasta: q.hasta })), bono: 10, horas: 4 });
           },
           isDone = v || ("franja" === O && !!FV);
         return (0, C.jsxs)(u.default, {
@@ -174,8 +183,7 @@ __d(
             (0, C.jsx)(b.SendSheet, { req: z, onClose: () => P(null), onSent: () => w(!0) }),
             (() => {
               if (!FS) return null;
-              const fr = FR.find((f) => f[0] === FS.franja) ?? FR[2],
-                ph = e.ctx?.perHour ?? 45,
+              const ph = e.ctx?.perHour ?? 45,
                 gana = Math.max(0, Math.round(FS.horas * (ph - FS.bono) * 4.3)),
                 cost = Math.round(FS.horas * FS.bono * 4.3),
                 set = (o9) => SFS((q) => ({ ...q, ...o9 })),
@@ -240,16 +248,36 @@ __d(
                         (0, C.jsx)(u.default, {
                           style: { flexDirection: "row", gap: 6, flexWrap: "wrap" },
                           children: [1, 2, 3, 4, 5, 6].map((d9) =>
-                            chip(FS.dias.includes(d9), DL[d9], () => set({ dias: FS.dias.includes(d9) ? FS.dias.filter((q) => q !== d9) : [...FS.dias, d9].sort() }), d9),
+                            chip(FS.dias.includes(d9), DL[d9] + ((q) => (q ? ` ${Math.round(q.pct)} %` : ""))(DY.find((q) => q.d === d9)), () => set({ dias: FS.dias.includes(d9) ? FS.dias.filter((q) => q !== d9) : [...FS.dias, d9].sort() }), d9),
                           ),
                         }),
-                        lbl("Horario"),
+                        lbl("Horario", "Una franja, o dos si est\xe1n igual de vac\xedas. Entre par\xe9ntesis, lo llena que est\xe1 hoy"),
                         (0, C.jsx)(u.default, {
                           style: { flexDirection: "row", gap: 6, flexWrap: "wrap" },
-                          children: FR.map((f9) => chip(FS.franja === f9[0], `${f9[1]} \xb7 ${f9[2]}\u2013${f9[3]} h`, () => set({ franja: f9[0] }), f9[0])),
+                          children: SL.map((w9) => {
+                            const on = FS.ventanas.some((q) => q.desde === w9.desde),
+                              clash = (q) => q.desde < w9.hasta && w9.desde < q.hasta && q.desde !== w9.desde;
+                            return chip(
+                              on,
+                              `${w9.desde}\u2013${w9.hasta} h${null == w9.pct ? "" : ` (${Math.round(w9.pct)} %)`}`,
+                              () =>
+                                set({
+                                  ventanas: on
+                                    ? FS.ventanas.filter((q) => q.desde !== w9.desde)
+                                    : [...FS.ventanas.filter((q) => !clash(q)), { desde: w9.desde, hasta: w9.hasta }].slice(-2),
+                                }),
+                              w9.desde,
+                            );
+                          }),
                         }),
-                        lbl("Bonificaci\xf3n fija por cita", "La misma siempre, para que la clienta la recuerde"),
+                        lbl("Bonificaci\xf3n fija por cita", "En euros, que la clienta lo entiende mejor que un %"),
                         step(FS.bono, 5, (q) => `${q} \u20ac`, 5, 50, "bono"),
+                        (0, C.jsx)(f.T, {
+                          size: 12,
+                          color: x.C.muted,
+                          style: { marginTop: 6, lineHeight: 17 },
+                          children: `Solo en tratamientos desde ${4 * FS.bono} \u20ac, para que la bonificaci\xf3n no pase del 25 % del precio.`,
+                        }),
                         lbl("Horas que esperas llenar a la semana"),
                         step(FS.horas, 1, (q) => `${q} h`, 1, 20, "horas"),
                         (0, C.jsxs)(u.default, {
@@ -266,17 +294,17 @@ __d(
                           ],
                         }),
                         (0, C.jsx)(o.default, {
-                          disabled: !FS.dias.length,
+                          disabled: !FS.dias.length || !FS.ventanas.length,
                           onPress: async () => {
                             (0, f.tap)();
                             try {
-                              await UC({ franjas_ventaja: [{ dias: FS.dias, franja: fr[0], desde: fr[2], hasta: fr[3], bono: FS.bono, horas: FS.horas }] });
+                              await UC({ franjas_ventaja: [{ dias: FS.dias, ventanas: FS.ventanas, bono: FS.bono, horas: FS.horas, desde_precio: 4 * FS.bono }] });
                             } catch {}
                             (w(!0), SFS(null));
                           },
                           style: {
                             marginTop: 18,
-                            backgroundColor: FS.dias.length ? x.C.brand : x.C.line,
+                            backgroundColor: FS.dias.length && FS.ventanas.length ? x.C.brand : x.C.line,
                             borderRadius: 999,
                             paddingVertical: 13,
                             alignItems: "center",
