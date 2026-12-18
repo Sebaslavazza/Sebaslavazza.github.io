@@ -74,6 +74,38 @@ __d(
         return (0, u.jsxs)(o.default, {
           style: { marginTop: 12 },
           children: [
+            (0, u.jsx)(c.StructuralCard, { idea: l && { ...l, ctx: { worstDay: e.worstDay, worstSlot: e.worstSlot, perHour: e.perHour, slots: e.slotsAll, days: e.daysAll } }, style: { marginBottom: 10 } }),
+            (() => {
+              const FV9 = (UCX.center?.franjas_ventaja ?? [])[0];
+              if (!FV9 || !e.slotsAll?.length) return null;
+              const hs = e.slotsAll.filter((q) => (FV9.ventanas ?? []).some((w) => q.h >= w.desde && q.h < w.hasta)),
+                ds = (e.daysAll ?? []).filter((q) => FV9.dias.includes(q.d)),
+                avg = (q) => (q.length ? q.reduce((x, y) => x + y.pct, 0) / q.length : 0),
+                ok = hs.length && avg(hs) >= e.fillPct && (!ds.length || avg(ds) >= e.fillPct);
+              return ok
+                ? (0, u.jsxs)(o.default, {
+                    style: { backgroundColor: "#fff", borderRadius: 16, padding: 14, marginBottom: 10, borderLeftWidth: 4, borderColor: t.C.up },
+                    children: [
+                      (0, u.jsx)(s.T, { w: "bold", size: 15, children: "Tu franja con ventaja ya se llena" }),
+                      (0, u.jsx)(s.T, {
+                        size: 13,
+                        color: t.C.muted,
+                        style: { marginTop: 4, lineHeight: 18 },
+                        children: `Est\xe1 al ${Math.round(avg(hs))} %, por encima de la media de tu agenda (${Math.round(e.fillPct)} %). Ya no necesitas regalar ${FV9.bono} \u20ac: qu\xedtala.`,
+                      }),
+                      (0, u.jsx)(l9.default, {
+                        onPress: async () => {
+                          try {
+                            await UCX.updateCenter({ franjas_ventaja: [] });
+                          } catch {}
+                        },
+                        style: { alignSelf: "flex-start", marginTop: 10, backgroundColor: t.C.text, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },
+                        children: (0, u.jsx)(s.T, { w: "bold", size: 13, color: "#fff", children: "Quitar la franja" }),
+                      }),
+                    ],
+                  })
+                : null;
+            })(),
             ...G.map((g2) =>
               (0, u.jsxs)(
                 o.default,
@@ -116,38 +148,6 @@ __d(
                 g2.t,
               ),
             ),
-            (() => {
-              const FV9 = (UCX.center?.franjas_ventaja ?? [])[0];
-              if (!FV9 || !e.slotsAll?.length) return null;
-              const hs = e.slotsAll.filter((q) => (FV9.ventanas ?? []).some((w) => q.h >= w.desde && q.h < w.hasta)),
-                ds = (e.daysAll ?? []).filter((q) => FV9.dias.includes(q.d)),
-                avg = (q) => (q.length ? q.reduce((x, y) => x + y.pct, 0) / q.length : 0),
-                ok = hs.length && avg(hs) >= e.fillPct && (!ds.length || avg(ds) >= e.fillPct);
-              return ok
-                ? (0, u.jsxs)(o.default, {
-                    style: { backgroundColor: "#fff", borderRadius: 16, padding: 14, marginTop: 2, marginBottom: 10, borderLeftWidth: 4, borderColor: t.C.up },
-                    children: [
-                      (0, u.jsx)(s.T, { w: "bold", size: 15, children: "Tu franja con ventaja ya se llena" }),
-                      (0, u.jsx)(s.T, {
-                        size: 13,
-                        color: t.C.muted,
-                        style: { marginTop: 4, lineHeight: 18 },
-                        children: `Est\xe1 al ${Math.round(avg(hs))} %, por encima de la media de tu agenda (${Math.round(e.fillPct)} %). Ya no necesitas regalar ${FV9.bono} \u20ac: qu\xedtala.`,
-                      }),
-                      (0, u.jsx)(l9.default, {
-                        onPress: async () => {
-                          try {
-                            await UCX.updateCenter({ franjas_ventaja: [] });
-                          } catch {}
-                        },
-                        style: { alignSelf: "flex-start", marginTop: 10, backgroundColor: t.C.text, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },
-                        children: (0, u.jsx)(s.T, { w: "bold", size: 13, color: "#fff", children: "Quitar la franja" }),
-                      }),
-                    ],
-                  })
-                : null;
-            })(),
-            (0, u.jsx)(c.StructuralCard, { idea: l && { ...l, ctx: { worstDay: e.worstDay, worstSlot: e.worstSlot, perHour: e.perHour, slots: e.slotsAll, days: e.daysAll } }, style: { marginTop: 2 } }),
           ],
         });
       }),
