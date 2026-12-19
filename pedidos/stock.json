@@ -1,5 +1,5 @@
 {
-"actualizado": "2026-12-17T13:36:54+00:00",
+"actualizado": "2026-12-19T17:46:27+00:00",
 "origen": "01_2026.accdb",
 "stock": {
 "+": true,
@@ -745,6 +745,7 @@
 "ES V7006": false,
 "ES V9008": true,
 "ES V9100": true,
+"ES V9101": false,
 "ES V9103": true,
 "ES V9104": false,
 "ES V9105": true,
