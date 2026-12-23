@@ -120,8 +120,8 @@ __d(
           {
             calc: "puntaA",
             label: "Horas de m\xe1s demanda solo para los tratamientos que m\xe1s dejan",
-            action_kind: "equipo",
-            button_label: "Enviar al equipo",
+            action_kind: "reglas",
+            button_label: "Ver horas y tratamientos",
             message_template: "Equipo: las horas con m\xe1s demanda ({horasAD}) se reservan a los tratamientos tipo A: {tipoA}. El resto de tratamientos, en las dem\xe1s horas.",
           },
           {
@@ -129,7 +129,7 @@ __d(
             label: "Ajustar el uso de la agenda: eliminar huecos vac\xedos",
             action_kind: "equipo",
             button_label: "Enviar al equipo",
-            message_template: "Equipo: al dar cita, pegadla a la anterior o a la siguiente para no dejar huecos de menos de 30 minutos. Cada hueco que no se puede vender es una cita menos.",
+            message_template: "Equipo: al dar la cita, recordad que en los horarios ya tenemos calculado el tiempo de entrada y el de salida, as\xed que no dej\xe9is huecos de menos de {duracion} minutos entre una cita y otra.",
           },
           {
             calc: "ampliar",

@@ -11,7 +11,6 @@ __d(
                 ...MU9,
                 muestra: "MUESTRA PARA REVISAR \xb7 AGENDA 1 DE 17 \xb7 DATOS DE EJEMPLO",
                 title: MU9.title.replace("{espera}", "18"),
-                options: MU9.options.map((q) => ({ ...q, message_template: (q.message_template ?? "").replace("{horasAD}", "de 10 a 13 h y de 16 a 19 h").replace("{tipoA}", "facial antiedad con radiofrecuencia, peeling qu\xedmico y presoterapia") })),
                 stx: { espera: 18 },
               }
             : l0;

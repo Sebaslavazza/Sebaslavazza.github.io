@@ -31,7 +31,8 @@ __d(
       b = _r(_d[16]),
       j = _r(_d[17]),
       y = _r(_d[18]),
-      w = _r(_d[19]);
+      w = _r(_d[19]),
+      LE9 = _r(_d[20]);
     const T = 9,
       k = 20,
       D = 84;
@@ -47,6 +48,8 @@ __d(
         },
         { laborPerMin: P } = (0, c.useServices)(),
         [H, F] = (0, t.useState)(new Date()),
+        RGH = k?.reglas_horario ?? null,
+        tipoC = (q) => !!RGH && "servicio" === q.kind && (RGH.ad ?? []).includes(+String(q.start).split(":")[0]) && (RGH.c ?? []).includes(q.service_key),
         ptIn = (st, em) => (k?.para_ti ?? []).find((p) => p.date === (0, f.iso)(H) && p.start === st && (!p.emp || !em || p.emp === em)) ?? null,
         A = z.find((e) => e.is_owner),
         [I, _] = (0, t.useState)(!0),
@@ -265,6 +268,7 @@ __d(
                         ),
                       })
                     : null,
+                  !AN && "dia" === U ? (0, w.jsx)(LE9.ListaEspera, { fecha: H, huecos: he.filter((q) => "hueco" === q.kind) }) : null,
                   (0, w.jsx)(n.default, {
                     style: { flexDirection: "row", backgroundColor: j.C.surface, borderRadius: 12, padding: 3, marginTop: 12, ...j.shadow },
                     children: (AN ? ["mes", "trimestre", "ano"] : ["dia", "semana", "mes"]).map((e) =>
@@ -735,6 +739,7 @@ __d(
                                                                                     e.minutes,
                                                                                     " min",
                                                                                     r ? " \xb7 con aparato" : "",
+                                                                                    tipoC(e) ? " \xb7 \u26a0 tipo C en hora de alta demanda" : "",
                                                                                   ],
                                                                                 }),
                                                                               ],
@@ -1297,5 +1302,5 @@ __d(
     }
   },
   884,
-  [11, 470, 194, 118, 26, 298, 290, 866, 885, 887, 870, 890, 895, 869, 296, 876, 909, 287, 896, 6],
+  [11, 470, 194, 118, 26, 298, 290, 866, 885, 887, 870, 890, 895, 869, 296, 876, 909, 287, 896, 6, 897],
 );

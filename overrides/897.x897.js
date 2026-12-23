@@ -5,9 +5,182 @@ __d(
       return e && e.__esModule ? e : { default: e };
     }
     (Object.defineProperty(_e, "__esModule", { value: !0 }),
+      (_e.ListaEspera = function ({ fecha: FE, huecos: HU }) {
+        const { center: CK, costs: CS, updateCenter: UC } = (0, h.useCenter)(),
+          [OP, SOP] = (0, t.useState)(!1),
+          [NF, SNF] = (0, t.useState)(null),
+          [Z, PZ] = (0, t.useState)(null),
+          LS =
+            CK?.lista_espera ??
+            (CK?.demo
+              ? [
+                  { id: "le1", nombre: "Marta Su\xe1rez", telefono: "600111222", tratamiento: "Limpieza facial profunda", dias: [], franja: "cualquiera" },
+                  { id: "le2", nombre: "Carmen Ruiz", telefono: "600333444", tratamiento: "Presoterapia", dias: [2, 4], franja: "tarde" },
+                  { id: "le3", nombre: "Elena D\xedaz", telefono: "600555666", tratamiento: "Peeling qu\xedmico", dias: [], franja: "manana" },
+                ]
+              : []),
+          DL = ["D", "L", "M", "X", "J", "V", "S"],
+          FRJ = { manana: [9, 13, "Ma\xf1ana"], mediodia: [13, 16, "Mediod\xeda"], tarde: [16, 21, "Tarde"] },
+          fits = (q, hu) => {
+            const hh = +String(hu.start).split(":")[0],
+              okD = !(q.dias ?? []).length || q.dias.includes(FE.getDay()),
+              okF = !q.franja || "cualquiera" === q.franja || (hh >= FRJ[q.franja][0] && hh < FRJ[q.franja][1]);
+            return okD && okF;
+          },
+          MT = LS.map((q) => {
+            const dur = (CS ?? []).find((c9) => c9.label === q.tratamiento)?.duration_min ?? 0;
+            return { q, hs: [...new Set((HU ?? []).filter((hu) => fits(q, hu) && (hu.minutes ?? 999) >= dur).map((hu) => hu.start))].sort() };
+          }).filter((m9) => m9.hs.length),
+          DLL = ["domingo", "lunes", "martes", "mi\xe9rcoles", "jueves", "viernes", "s\xe1bado"],
+          save = (nl) => UC({ lista_espera: nl }),
+          chip = (on, txt, fn, key) =>
+            (0, C.jsx)(
+              o.default,
+              { onPress: fn, style: { paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999, backgroundColor: on ? x.C.agendaInk : x.C.surface, marginRight: 6, marginTop: 6 }, children: (0, C.jsx)(f.T, { size: 13, w: "bold", color: on ? "#fff" : x.C.text, children: txt }) },
+              key,
+            ),
+          inp = (val, ph, fn, extra) =>
+            (0, C.jsx)(d.default, { value: val, onChangeText: fn, placeholder: ph, placeholderTextColor: x.C.muted, style: { marginTop: 8, backgroundColor: x.C.surface, borderRadius: 12, padding: 12, fontSize: 15, color: x.C.text, ...(extra ?? {}) } });
+        return (0, C.jsxs)(u.default, {
+          children: [
+            (0, C.jsx)(o.default, {
+              onPress: () => ((0, f.tap)(), SOP(!0)),
+              style: { alignSelf: "flex-start", marginTop: 10, flexDirection: "row", alignItems: "center", backgroundColor: MT.length ? x.C.agendaBg : x.C.surface, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
+              children: (0, C.jsx)(f.T, {
+                w: "semibold",
+                size: 13,
+                color: MT.length ? x.C.agendaInk : x.C.text,
+                children: `Lista de espera \xb7 ${LS.length}${MT.length ? ` \xb7 ${MT.length} encaja${1 === MT.length ? "" : "n"} hoy` : ""} \u203a`,
+              }),
+            }),
+            (0, C.jsx)(l.default, {
+              visible: OP,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => (SOP(!1), SNF(null)),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => (SOP(!1), SNF(null)),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
+                  children: (0, C.jsxs)(s.default, {
+                    keyboardShouldPersistTaps: "handled",
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Lista de espera" }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Clientas que no encontraron hueco. Cuando quede uno libre que les encaje, av\xedsalas desde aqu\xed. Si tu programa de reservas tiene lista de espera, se sincronizar\xe1 con esta." }),
+                      MT.length
+                        ? (0, C.jsx)(f.T, { w: "bold", size: 12, color: x.C.agendaInk, style: { marginTop: 16, letterSpacing: 0.5 }, children: `ENCAJAN EN LOS HUECOS DEL ${DLL[FE.getDay()].toUpperCase()}` })
+                        : null,
+                      ...MT.map(({ q, hs }, k9) =>
+                        (0, C.jsxs)(
+                          u.default,
+                          {
+                            style: { marginTop: 8, backgroundColor: "#fff", borderRadius: 14, padding: 12, borderWidth: 1.5, borderColor: x.C.agendaInk },
+                            children: [
+                              (0, C.jsx)(f.T, { w: "bold", size: 15, children: q.nombre }),
+                              (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 2 }, children: `${q.tratamiento} \xb7 huecos: ${hs.join(", ")}` }),
+                              (0, C.jsx)(o.default, {
+                                onPress: () =>
+                                  ((0, f.tap)(),
+                                  PZ({
+                                    title: "Avisar de un hueco libre",
+                                    sub: "Puedes cambiar el texto antes de enviarlo.",
+                                    recipients: [{ name: q.nombre, phone: q.telefono, note: q.tratamiento }],
+                                    template: `Hola {nombre}, se nos ha quedado libre un hueco el ${DLL[FE.getDay()]} a las ${hs[0]} para ${q.tratamiento}. \xbfTe lo reservamos? Resp\xf3ndenos a este mensaje.`,
+                                    leId: q.id,
+                                  })),
+                                style: { alignSelf: "flex-start", marginTop: 10, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+                                children: (0, C.jsx)(f.T, { w: "bold", size: 13, color: "#fff", children: "Avisar \u203a" }),
+                              }),
+                            ],
+                          },
+                          "m" + k9,
+                        ),
+                      ),
+                      (0, C.jsx)(f.T, { w: "bold", size: 12, color: x.C.muted, style: { marginTop: 18, letterSpacing: 0.5 }, children: `EN LISTA (${LS.length})` }),
+                      ...LS.map((q, k9) =>
+                        (0, C.jsxs)(
+                          u.default,
+                          {
+                            style: { marginTop: 8, backgroundColor: x.C.surface, borderRadius: 14, padding: 12, flexDirection: "row", alignItems: "center" },
+                            children: [
+                              (0, C.jsxs)(u.default, {
+                                style: { flex: 1 },
+                                children: [
+                                  (0, C.jsx)(f.T, { w: "bold", size: 14, children: q.nombre }),
+                                  (0, C.jsx)(f.T, {
+                                    size: 12,
+                                    color: x.C.muted,
+                                    style: { marginTop: 2 },
+                                    children: `${q.tratamiento} \xb7 ${(q.dias ?? []).length ? q.dias.map((d9) => DL[d9]).join(" ") : "cualquier d\xeda"} \xb7 ${q.franja && "cualquiera" !== q.franja ? FRJ[q.franja][2].toLowerCase() : "cualquier hora"}`,
+                                  }),
+                                ],
+                              }),
+                              (0, C.jsx)(o.default, {
+                                onPress: () => ((0, f.tap)(), save(LS.filter((z9) => z9.id !== q.id))),
+                                style: { paddingHorizontal: 10, paddingVertical: 6 },
+                                children: (0, C.jsx)(f.T, { size: 13, color: x.C.low, children: "Quitar" }),
+                              }),
+                            ],
+                          },
+                          "l" + k9,
+                        ),
+                      ),
+                      NF
+                        ? (0, C.jsxs)(u.default, {
+                            style: { marginTop: 16 },
+                            children: [
+                              (0, C.jsx)(f.T, { w: "bold", size: 15, children: "A\xf1adir a la lista" }),
+                              inp(NF.nombre, "Nombre", (v9) => SNF({ ...NF, nombre: v9 })),
+                              inp(NF.telefono, "Tel\xe9fono", (v9) => SNF({ ...NF, telefono: v9 })),
+                              inp(NF.tratamiento, "Tratamiento", (v9) => SNF({ ...NF, tratamiento: v9 })),
+                              (0, C.jsx)(u.default, {
+                                style: { flexDirection: "row", flexWrap: "wrap" },
+                                children: (CS ?? [])
+                                  .filter((c9) => c9.price)
+                                  .slice(0, 6)
+                                  .map((c9, k9) => chip(NF.tratamiento === c9.label, c9.label, () => SNF({ ...NF, tratamiento: c9.label }), "t" + k9)),
+                              }),
+                              (0, C.jsx)(f.T, { size: 13, w: "bold", style: { marginTop: 12 }, children: "D\xedas que le vienen bien" }),
+                              (0, C.jsx)(u.default, {
+                                style: { flexDirection: "row", flexWrap: "wrap" },
+                                children: [1, 2, 3, 4, 5, 6].map((d9) => chip((NF.dias ?? []).includes(d9), DL[d9], () => SNF({ ...NF, dias: (NF.dias ?? []).includes(d9) ? NF.dias.filter((z9) => z9 !== d9) : [...(NF.dias ?? []), d9] }), "d" + d9)),
+                              }),
+                              (0, C.jsx)(f.T, { size: 13, w: "bold", style: { marginTop: 12 }, children: "Horario" }),
+                              (0, C.jsx)(u.default, {
+                                style: { flexDirection: "row", flexWrap: "wrap" },
+                                children: [["cualquiera", "Cualquiera"], ["manana", "Ma\xf1ana"], ["mediodia", "Mediod\xeda"], ["tarde", "Tarde"]].map(([k9, t9]) => chip((NF.franja ?? "cualquiera") === k9, t9, () => SNF({ ...NF, franja: k9 }), "f" + k9)),
+                              }),
+                              (0, C.jsx)(o.default, {
+                                onPress: () => {
+                                  if (!NF.nombre?.trim() || !NF.tratamiento?.trim()) return;
+                                  (0, f.tap)();
+                                  save([...LS, { ...NF, id: String(Date.now()), alta: new Date().toISOString().slice(0, 10), franja: NF.franja ?? "cualquiera" }]);
+                                  SNF(null);
+                                },
+                                style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center", opacity: NF.nombre?.trim() && NF.tratamiento?.trim() ? 1 : 0.5 },
+                                children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Guardar en la lista" }),
+                              }),
+                            ],
+                          })
+                        : (0, C.jsx)(o.default, {
+                            onPress: () => ((0, f.tap)(), SNF({ nombre: "", telefono: "", tratamiento: "", dias: [], franja: "cualquiera" })),
+                            style: { marginTop: 14, borderWidth: 1.5, borderColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 11, alignItems: "center" },
+                            children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: x.C.agendaInk, children: "+ A\xf1adir clienta" }),
+                          }),
+                    ],
+                  }),
+                }),
+              }),
+            }),
+            (0, C.jsx)(b.SendSheet, { req: Z, onClose: () => PZ(null), onSent: () => {} }),
+          ],
+        });
+      }),
       (_e.StructuralCard = function ({ idea: e0, style: y }) {
         const j = (0, c.useRouter)(),
-          { employees: T, center: CK, updateCenter: UC } = (0, h.useCenter)(),
+          { employees: T, center: CK, updateCenter: UC, costs: CS2 } = (0, h.useCenter)(),
           [ED, SED] = (0, t.useState)(null),
           [FS, SFS] = (0, t.useState)(null),
           [_, S] = (0, t.useState)(null),
@@ -15,8 +188,10 @@ __d(
           [v, w] = (0, t.useState)(!1),
           [z, P] = (0, t.useState)(null),
           [OI, SOI] = (0, t.useState)(null),
-          [CAL, SCAL] = (0, t.useState)(!1);
+          [CAL, SCAL] = (0, t.useState)(!1),
+          [RG, SRG] = (0, t.useState)(!1);
         if (!e0) return null;
+        const e1 = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const ST = e0.ctx?.st ?? {},
           PH = ST.perHour ?? 50,
           CN = (ST.cancels ?? 0) + (ST.noShows ?? 0),
@@ -24,18 +199,23 @@ __d(
           DO = CK?.days_open ?? 6,
           EM = (T ?? []).filter((q) => !q.is_owner && !1 !== q.active && (q.hours_week ?? 0) > 0),
           CH = EM.length ? EM.reduce((a9, q) => a9 + ((q.salary_gross ?? 1300) * (q.payments ?? 14) * (1 + (q.ss_company_pct ?? 31) / 100)) / ((q.hours_week ?? 40) * 52), 0) / EM.length : 13,
+          PRD9 = (() => {
+            const l9 = (CS2 ?? []).filter((q) => q.price),
+              pr = l9.reduce((a9, q) => a9 + q.price, 0);
+            return pr ? Math.round((l9.reduce((a9, q) => a9 + (q.material_cost ?? 0) + (q.disposables_cost ?? 0), 0) / pr) * 100) : 20;
+          })(),
           AMP = (() => {
             const hDia = (ST.served ?? 0) / (4.3 * DO),
               hSem = Math.round((Math.max(0, ESP - 7) * hDia) / 8),
               hEq = Math.round(EM.length * 1.8),
               hEx = Math.min(hSem, hEq),
-              bEx = Math.round(hEx * 4.3 * (0.8 * PH - 1.25 * CH)),
+              bEx = Math.round(hEx * 4.3 * ((1 - PRD9 / 100) * PH - 1.25 * CH)),
               hMj = Math.min(hSem, 20),
               cMj = Math.round(20 * 4.33 * CH),
-              bMj = Math.round(hMj * 4.3 * 0.8 * PH - cMj);
+              bMj = Math.round(hMj * 4.3 * (1 - PRD9 / 100) * PH - cMj);
             return { hDia, hSem, hEq, hEx, bEx, hMj, cMj, bMj, mj: hSem >= 15 };
           })(),
-          PCT = ESP > 21 ? 5 : 3,
+          PCT = 5,
           CALC = {
             espera: () => CN * 0.5 * PH,
             adelantado: () => CN * 0.4 * PH,
@@ -49,8 +229,45 @@ __d(
             return v9 > 0 ? Math.round(v9 / 10) * 10 : null;
           }),
           BEST = EST.reduce((bi, v9, k) => (null != v9 && (bi < 0 || v9 > EST[bi]) ? k : bi), -1),
-          DETX = { precios: `Con tanta demanda puedes subir un ${PCT} % sin perder clientas: poco, para que no se note.` };
-        const e = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
+          HRS = (() => {
+            const sl = [...(e0.ctx?.slots ?? [])].sort((a9, b9) => a9.h - b9.h);
+            return { ad: sl.filter((q) => q.pct >= 85), md: sl.filter((q) => q.pct >= 65 && q.pct < 85), bd: sl.filter((q) => q.pct < 65) };
+          })(),
+          TRS = (() => {
+            const l9 = (CS2 ?? [])
+                .filter((q) => q.price && q.duration_min)
+                .map((q) => ({ key: q.service_key, label: q.label, mh: ((q.price - (q.material_cost ?? 0) - (q.disposables_cost ?? 0)) / q.duration_min) * 60 }))
+                .sort((a9, b9) => b9.mh - a9.mh),
+              n9 = Math.ceil(l9.length / 3);
+            return { a: l9.slice(0, n9), b: l9.slice(n9, l9.length - n9), c: l9.slice(l9.length - n9) };
+          })(),
+          hTxt = (arr) => {
+            const out = [];
+            for (const q of arr) {
+              const last = out[out.length - 1];
+              last && last[1] === q.h ? (last[1] = q.h + 1) : out.push([q.h, q.h + 1]);
+            }
+            return out.map(([a9, b9]) => `de ${a9} a ${b9} h`).join(", ") || "ninguna";
+          },
+          DUR = (() => {
+            const l9 = (CS2 ?? []).filter((q) => q.duration_min);
+            return l9.length ? Math.round(l9.reduce((a9, q) => a9 + q.duration_min, 0) / l9.length / 5) * 5 : 45;
+          })(),
+          PRD = (() => {
+            const l9 = (CS2 ?? []).filter((q) => q.price),
+              pr = l9.reduce((a9, q) => a9 + q.price, 0);
+            return pr ? Math.round((l9.reduce((a9, q) => a9 + (q.material_cost ?? 0) + (q.disposables_cost ?? 0), 0) / pr) * 100) : 20;
+          })(),
+          e = e1.message_template
+            ? {
+                ...e1,
+                message_template: e1.message_template
+                  .replace("{duracion}", String(DUR))
+                  .replace("{horasAD}", hTxt(HRS.ad))
+                  .replace("{tipoA}", TRS.a.map((q) => q.label).join(", ").toLowerCase() || "los de m\xe1s margen"),
+              }
+            : e1,
+          DETX = { precios: `Te recomendamos un ${PCT} %: con tanta demanda, una subida peque\xf1a no te hace perder clientas. T\xfa decides cu\xe1nto.` };
         const O = e.action_kind ?? (e.target ? "ir" : e.message_template ? "difusion" : null),
           FV = (CK?.franjas_ventaja ?? [])[0] ?? null,
           DN = ["domingo", "lunes", "martes", "mi\xe9rcoles", "jueves", "viernes", "s\xe1bado"],
@@ -127,6 +344,7 @@ __d(
                   onPress: () => {
                     if (((0, f.tap)(), "franja" === O)) return void openF();
                     if ("calculo" === O) return void SCAL(!0);
+                    if ("reglas" === O) return void SRG(!0);
                     if ("ir" === O && e.target) j.push(e.target);
                     else {
                       if ("equipo" === O) {
@@ -158,6 +376,56 @@ __d(
                 })
               : null,
             (0, C.jsx)(l.default, {
+              visible: RG,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => SRG(!1),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => SRG(!1),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
+                  children: (0, C.jsxs)(s.default, {
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Horas de alta demanda para los tratamientos A" }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Rentia divide tu horario por lo que se llena y tus tratamientos por lo que te dejan por hora." }),
+                      ...[
+                        ["AD \xb7 Alta demanda (m\xe1s del 85 %)", hTxt(HRS.ad)],
+                        ["MD \xb7 Media demanda (65\u201385 %)", hTxt(HRS.md)],
+                        ["BD \xb7 Baja demanda (menos del 65 %)", hTxt(HRS.bd)],
+                        ["A \xb7 Alto margen", TRS.a.map((q) => `${q.label} (${(0, b9.eur)(Math.round(q.mh))}/h)`).join(", ") || "\u2014"],
+                        ["B \xb7 Margen medio", TRS.b.map((q) => q.label).join(", ") || "\u2014"],
+                        ["C \xb7 Bajo margen", TRS.c.map((q) => `${q.label} (${(0, b9.eur)(Math.round(q.mh))}/h)`).join(", ") || "\u2014"],
+                      ].map(([h9, t9], k9) =>
+                        (0, C.jsxs)(u.default, { style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 13, children: h9 }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3, lineHeight: 19 }, children: t9 })] }, "rg" + k9),
+                      ),
+                      (0, C.jsx)(f.T, { size: 13, w: "bold", style: { marginTop: 14, lineHeight: 19 }, children: "La regla: en las horas AD solo se reservan tratamientos A." }),
+                      (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 6, lineHeight: 17 }, children: "Rentia queda preparada para bloquear las reservas que no cumplan la regla y te avisa en la agenda si alguna se cuela. Para que el bloqueo funcione, tu programa de reservas tiene que permitir limitar tratamientos por horario; si no lo permite, esta mejora no se podr\xe1 aplicar en tus reservas." }),
+                      (0, C.jsx)(o.default, {
+                        onPress: async () => {
+                          (0, f.tap)();
+                          await UC({ reglas_horario: { ad: HRS.ad.map((q) => q.h), md: HRS.md.map((q) => q.h), bd: HRS.bd.map((q) => q.h), a: TRS.a.map((q) => q.key), b: TRS.b.map((q) => q.key), c: TRS.c.map((q) => q.key) } });
+                          SRG(!1);
+                          const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
+                          P({ title: "Mensaje al equipo", sub: "Puedes cambiar el texto antes de enviarlo.", recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })), template: e.message_template ?? "" });
+                        },
+                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Aplicar y avisar al equipo" }),
+                      }),
+                      CK?.reglas_horario
+                        ? (0, C.jsx)(o.default, {
+                            onPress: async () => ((0, f.tap)(), await UC({ reglas_horario: null }), SRG(!1)),
+                            style: { marginTop: 10, paddingVertical: 10, alignItems: "center" },
+                            children: (0, C.jsx)(f.T, { size: 13, color: x.C.low, children: "Quitar la regla" }),
+                          })
+                        : null,
+                    ],
+                  }),
+                }),
+              }),
+            }),
+            (0, C.jsx)(l.default, {
               visible: CAL,
               transparent: !0,
               animationType: "slide",
@@ -172,9 +440,9 @@ __d(
                     children: [
                       (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Ampliar horas: el c\xe1lculo" }),
                       ...[
-                        ["1 \xb7 Horas que necesitas", `Para bajar la espera de ${ESP} a 7 d\xedas en 2 meses necesitas ${AMP.hSem} h m\xe1s a la semana.`],
+                        ["1 \xb7 Horas que necesitas", `Tus clientas esperan ${ESP} d\xedas y la espera no deber\xeda pasar de una semana. Para atender esos ${Math.max(0, ESP - 7)} d\xedas de citas de m\xe1s (unas ${Math.round(Math.max(0, ESP - 7) * AMP.hDia)} h) necesitas ${AMP.hSem} h m\xe1s a la semana durante 2 meses.`],
                         ["2 \xb7 Con horas extra de tu equipo", `Tu equipo puede hacer unas ${AMP.hEq} h extra a la semana (el m\xe1ximo legal son 80 h al a\xf1o por persona). ${AMP.hEx < AMP.hSem ? `Cubre ${AMP.hEx} de las ${AMP.hSem} h.` : "Cubre todas las horas."}`],
-                        ["3 \xb7 Lo que te deja", `${AMP.hEx} h extra a la semana te dejan ${(0, b9.eur)(AMP.bEx)} al mes, pagando la hora extra a ${(0, b9.eur)(Math.round(1.25 * CH))} y descontando un 20 % de producto.`],
+                        ["3 \xb7 Lo que te deja", `${AMP.hEx} h extra a la semana te dejan ${(0, b9.eur)(AMP.bEx)} al mes, pagando la hora extra a ${(0, b9.eur)(Math.round(1.25 * CH))} y descontando el producto de cabina (${PRD9} % de tu facturaci\xf3n de cabina, seg\xfan tu escandallo).`],
                         ...(AMP.mj ? [["Comparar \xb7 Una persona a media jornada", `20 h a la semana te cuestan ${(0, b9.eur)(AMP.cMj)} al mes con Seguridad Social. Cubre ${AMP.hMj} h y te deja ${(0, b9.eur)(AMP.bMj)} al mes.`]] : []),
                       ].map(([h9, t9], k9) =>
                         (0, C.jsxs)(u.default, { style: { marginTop: 14, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 14, children: h9 }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 4, lineHeight: 19 }, children: t9 })] }, "c" + k9),

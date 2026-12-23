@@ -82,6 +82,11 @@ __d(
           program: null,
           inbox_key: "demo1234",
           seats: 4,
+          lista_espera: [
+            { id: "le1", nombre: "Marta Su\xe1rez", telefono: "600111222", tratamiento: "Limpieza facial profunda", dias: [], franja: "cualquiera", alta: "2026-12-15" },
+            { id: "le2", nombre: "Carmen Ruiz", telefono: "600333444", tratamiento: "Presoterapia", dias: [2, 4], franja: "tarde", alta: "2026-12-18" },
+            { id: "le3", nombre: "Elena D\xedaz", telefono: "600555666", tratamiento: "Peeling qu\xedmico", dias: [], franja: "manana", alta: "2026-12-20" },
+          ],
           days_open: 6,
           open_time: "09:30",
           close_time: "20:00",
