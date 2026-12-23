@@ -67,6 +67,14 @@ __d(
           slotsAll: O.map((t) => ({ h: t.k, pct: t.pct })),
           daysAll: H.map((t) => ({ d: t.k, pct: t.pct })),
           leadDays: $.length ? $.reduce((t, a) => t + a, 0) / $.length : null,
+          excesoSem: (() => {
+            const h0 = new Date(h).getTime(),
+              rc = l.filter((t) => "servicio" === t.kind && t.booked_at && "cancelada" !== t.status && h0 - new Date(t.booked_at).getTime() >= 0 && h0 - new Date(t.booked_at).getTime() <= 28 * 864e5),
+              dem = rc.reduce((t, a) => t + a.minutes, 0) / 4,
+              wk = Math.max(1, (new Date(c < h ? c : h).getTime() - new Date(o).getTime()) / 6048e5),
+              cap = (v + w) / wk;
+            return rc.length ? Math.max(0, (dem - cap) / 60) : 0;
+          })(),
           deadH: A / 60,
           perHour: v ? (F / v) * 60 : null,
           hourGoal: u,

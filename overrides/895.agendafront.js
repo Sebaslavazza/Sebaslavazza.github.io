@@ -11,7 +11,7 @@ __d(
                 ...MU9,
                 muestra: "MUESTRA PARA REVISAR \xb7 AGENDA 1 DE 17 \xb7 DATOS DE EJEMPLO",
                 title: MU9.title.replace("{espera}", "18"),
-                stx: { espera: 18 },
+                stx: { espera: 18, excesoSem: 4 },
               }
             : l0;
         const j = null != e.perHour && e.perHour >= e.hourGoal,

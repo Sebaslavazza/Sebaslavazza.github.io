@@ -206,29 +206,21 @@ __d(
           })(),
           AMP = (() => {
             const hDia = (ST.served ?? 0) / (4.3 * DO),
-              hSem = Math.round((Math.max(0, ESP - 7) * hDia) / 8),
+              acu = Math.round(Math.max(0, ESP - 7) * hDia),
+              exc = Math.round(ST.excesoSem ?? 0),
+              mg = (1 - PRD9 / 100) * PH,
               hEq = Math.round(EM.length * 1.8),
-              hEx = Math.min(hSem, hEq),
-              bEx = Math.round(hEx * 4.3 * ((1 - PRD9 / 100) * PH - 1.25 * CH)),
-              hMj = Math.min(hSem, 20),
               cMj = Math.round(20 * 4.33 * CH),
-              bMj = Math.round(hMj * 4.3 * (1 - PRD9 / 100) * PH - cMj);
-            return { hDia, hSem, hEq, hEx, bEx, hMj, cMj, bMj, mj: hSem >= 15 };
+              sem = (hh) => (hh > exc ? Math.ceil(acu / (hh - exc)) : null),
+              wEx = sem(hEq),
+              wMj = sem(20 + hEq),
+              bEx = Math.round(Math.min(hEq, exc + (wEx ? acu / wEx : 0)) * 4.3 * (mg - 1.25 * CH)),
+              bExD = Math.round(Math.min(hEq, exc) * 4.3 * (mg - 1.25 * CH)),
+              bMj = Math.round(20 * 4.3 * mg - cMj),
+              bMjD = Math.round(Math.min(20, exc) * 4.3 * mg - cMj);
+            return { hDia, acu, exc, hEq, cMj, wEx, wMj, bEx, bExD, bMj, bMjD, mj: !wEx || wEx > 26 };
           })(),
           PCT = 5,
-          CALC = {
-            espera: () => CN * 0.5 * PH,
-            adelantado: () => CN * 0.4 * PH,
-            puntaA: () => (ST.possible ?? 0) * 0.3 * ((ST.peakLowMarginPct ?? 0) / 100) * PH * 0.4,
-            huecos: () => (ST.deadH ?? 0) * PH * 0.5,
-            ampliar: () => Math.max(AMP.bEx, AMP.mj ? AMP.bMj : 0),
-            precios: () => ((ST.served ?? 0) * PH * PCT) / 100,
-          },
-          EST = (e0.options ?? []).map((q) => {
-            const v9 = CALC[q.calc]?.();
-            return v9 > 0 ? Math.round(v9 / 10) * 10 : null;
-          }),
-          BEST = EST.reduce((bi, v9, k) => (null != v9 && (bi < 0 || v9 > EST[bi]) ? k : bi), -1),
           HRS = (() => {
             const sl = [...(e0.ctx?.slots ?? [])].sort((a9, b9) => a9.h - b9.h);
             return { ad: sl.filter((q) => q.pct >= 85), md: sl.filter((q) => q.pct >= 65 && q.pct < 85), bd: sl.filter((q) => q.pct < 65) };
@@ -241,6 +233,24 @@ __d(
               n9 = Math.ceil(l9.length / 3);
             return { a: l9.slice(0, n9), b: l9.slice(n9, l9.length - n9), c: l9.slice(l9.length - n9) };
           })(),
+          CALC = {
+            espera: () => CN * 0.5 * PH,
+            adelantado: () => CN * 0.4 * PH,
+            puntaA: () => {
+              const sl = e0.ctx?.slots ?? [],
+                adH = sl.length ? ((ST.possible ?? 0) * sl.filter((q) => q.pct >= 85).length) / sl.length : 0,
+                avg = (l9) => (l9.length ? l9.reduce((a9, q) => a9 + q.mh, 0) / l9.length : 0);
+              return adH * ((ST.peakLowMarginPct ?? 0) / 100) * Math.max(0, avg(TRS.a) - avg(TRS.c)) * 0.25;
+            },
+            huecos: () => (ST.deadH ?? 0) * PH * 0.5,
+            ampliar: () => Math.max(AMP.bExD, AMP.mj ? AMP.bMjD : 0, 0),
+            precios: () => ((ST.served ?? 0) * PH * PCT) / 100,
+          },
+          EST = (e0.options ?? []).map((q) => {
+            const v9 = CALC[q.calc]?.();
+            return v9 > 0 ? Math.round(v9 / 10) * 10 : null;
+          }),
+          BEST = EST.reduce((bi, v9, k) => (null != v9 && (bi < 0 || v9 > EST[bi]) ? k : bi), -1),
           hTxt = (arr) => {
             const out = [];
             for (const q of arr) {
@@ -440,10 +450,10 @@ __d(
                     children: [
                       (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Ampliar horas: el c\xe1lculo" }),
                       ...[
-                        ["1 \xb7 Horas que necesitas", `Tus clientas esperan ${ESP} d\xedas y la espera no deber\xeda pasar de una semana. Para atender esos ${Math.max(0, ESP - 7)} d\xedas de citas de m\xe1s (unas ${Math.round(Math.max(0, ESP - 7) * AMP.hDia)} h) necesitas ${AMP.hSem} h m\xe1s a la semana durante 2 meses.`],
-                        ["2 \xb7 Con horas extra de tu equipo", `Tu equipo puede hacer unas ${AMP.hEq} h extra a la semana (el m\xe1ximo legal son 80 h al a\xf1o por persona). ${AMP.hEx < AMP.hSem ? `Cubre ${AMP.hEx} de las ${AMP.hSem} h.` : "Cubre todas las horas."}`],
-                        ["3 \xb7 Lo que te deja", `${AMP.hEx} h extra a la semana te dejan ${(0, b9.eur)(AMP.bEx)} al mes, pagando la hora extra a ${(0, b9.eur)(Math.round(1.25 * CH))} y descontando el producto de cabina (${PRD9} % de tu facturaci\xf3n de cabina, seg\xfan tu escandallo).`],
-                        ...(AMP.mj ? [["Comparar \xb7 Una persona a media jornada", `20 h a la semana te cuestan ${(0, b9.eur)(AMP.cMj)} al mes con Seguridad Social. Cubre ${AMP.hMj} h y te deja ${(0, b9.eur)(AMP.bMj)} al mes.`]] : []),
+                        ["1 \xb7 D\xf3nde est\xe1s", `Tus clientas esperan ${ESP} d\xedas: ${Math.max(0, ESP - 7)} d\xedas m\xe1s de la semana que como mucho deber\xedan esperar. Son unas ${AMP.acu} h de citas acumuladas${AMP.exc ? `, y cada semana entran unas ${AMP.exc} h m\xe1s de las que pod\xe9is atender, as\xed que la espera sigue creciendo` : ""}.`],
+                        ["2 \xb7 Lo que necesitas", AMP.exc ? `Para que la espera no pase nunca de una semana necesitas siempre ${AMP.exc} h m\xe1s a la semana, y alguna m\xe1s mientras se quitan las ${AMP.acu} h acumuladas.` : `Tus horas ya cubren lo que entra cada semana: solo hay que quitar las ${AMP.acu} h acumuladas. Despu\xe9s la espera se queda en una semana.`],
+                        ["3 \xb7 Con horas extra de tu equipo", `Tu equipo puede hacer unas ${AMP.hEq} h extra a la semana (m\xe1ximo legal: 80 h al a\xf1o por persona). ${AMP.wEx ? `La espera baja a una semana en ${AMP.wEx} semanas. Te deja ${(0, b9.eur)(AMP.bEx)} al mes mientras baja y ${(0, b9.eur)(AMP.bExD)} al mes despu\xe9s, pagando la hora extra a ${(0, b9.eur)(Math.round(1.25 * CH))}.` : "No alcanza: no cubre ni lo que entra de m\xe1s cada semana."}`],
+                        ...(AMP.mj ? [["4 \xb7 Con una persona a media jornada", `20 h a la semana te cuestan ${(0, b9.eur)(AMP.cMj)} al mes con Seguridad Social. Junto con las horas extra, la espera baja a una semana en ${AMP.wMj ?? "\u2014"} semanas. Te deja ${(0, b9.eur)(AMP.bMj)} al mes mientras baja y ${(0, b9.eur)(AMP.bMjD)} al mes despu\xe9s.`]] : []),
                       ].map(([h9, t9], k9) =>
                         (0, C.jsxs)(u.default, { style: { marginTop: 14, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 14, children: h9 }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 4, lineHeight: 19 }, children: t9 })] }, "c" + k9),
                       ),
@@ -451,7 +461,11 @@ __d(
                         size: 13,
                         w: "bold",
                         style: { marginTop: 14 },
-                        children: AMP.mj ? (AMP.bMj > AMP.bEx ? "Te sale mejor sumar una persona a media jornada." : "Te salen mejor las horas extra del equipo.") : "Con horas extra del equipo es suficiente.",
+                        children: AMP.mj
+                          ? AMP.bMjD < 0
+                            ? `Contrata a media jornada solo hasta bajar la espera (unas ${AMP.wMj} semanas): despu\xe9s ya no la llenar\xedas y te costar\xeda dinero.`
+                            : "Te sale mejor sumar una persona a media jornada de forma fija."
+                          : "Con horas extra del equipo es suficiente.",
                       }),
                       (0, C.jsx)(o.default, {
                         onPress: () => (SCAL(!1), w(!0)),
