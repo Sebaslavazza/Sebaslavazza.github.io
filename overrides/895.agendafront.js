@@ -2,8 +2,11 @@ __d(
   function (g, r, i, a, m, _e, d) {
     "use strict";
     (Object.defineProperty(_e, "__esModule", { value: !0 }),
-      (_e.AgendaFront = function ({ s: e, idea: l, multiDay: h }) {
+      (_e.AgendaFront = function ({ s: e, idea: l0, multiDay: h }) {
         const UCX = (0, C9.useCenter)();
+        // demo: muestra de un cambio de fondo cada vez, para revisarlos uno a uno
+        const MU9 = UCX.center?.demo ? (LB9.DEMO_LIBRARY ?? []).find((q) => q.trigger_key === LB9.MUESTRA_AGENDA) : null,
+          l = MU9 ? { ...MU9, muestra: "MUESTRA PARA REVISAR \xb7 AGENDA 1 DE 17 \xb7 DATOS DE EJEMPLO", title: MU9.title.replace("{espera}", "18") } : l0;
         const j = null != e.perHour && e.perHour >= e.hourGoal,
           _y = [
             ["Clientas atendidas", `${e.served}/${e.possible}`],
@@ -215,6 +218,7 @@ __d(
       c = r(d[5]),
       u = r(d[6]),
       C9 = r(d[7]),
+      LB9 = r(d[9]),
       l9 = (function (q) {
         return q && q.__esModule ? q : { default: q };
       })(r(d[8]));
@@ -237,5 +241,5 @@ __d(
     }
   },
   895,
-  [11, 26, 296, 287, 896, 897, 6, 866, 194],
+  [11, 26, 296, 287, 896, 897, 6, 866, 194, 892],
 );

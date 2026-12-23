@@ -5,7 +5,7 @@ __d(
       return e && e.__esModule ? e : { default: e };
     }
     (Object.defineProperty(_e, "__esModule", { value: !0 }),
-      (_e.StructuralCard = function ({ idea: e, style: y }) {
+      (_e.StructuralCard = function ({ idea: e0, style: y }) {
         const j = (0, c.useRouter)(),
           { employees: T, center: CK, updateCenter: UC } = (0, h.useCenter)(),
           [ED, SED] = (0, t.useState)(null),
@@ -13,8 +13,10 @@ __d(
           [_, S] = (0, t.useState)(null),
           [k, R] = (0, t.useState)(!1),
           [v, w] = (0, t.useState)(!1),
-          [z, P] = (0, t.useState)(null);
-        if (!e) return null;
+          [z, P] = (0, t.useState)(null),
+          [OI, SOI] = (0, t.useState)(null);
+        if (!e0) return null;
+        const e = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const O = e.action_kind ?? (e.target ? "ir" : e.message_template ? "difusion" : null),
           FV = (CK?.franjas_ventaja ?? [])[0] ?? null,
           DN = ["domingo", "lunes", "martes", "mi\xe9rcoles", "jueves", "viernes", "s\xe1bado"],
@@ -52,8 +54,38 @@ __d(
               style: { letterSpacing: 0.6 },
               children: "IDEA DE CAMBIO DE FONDO",
             }),
+            e0.muestra ? (0, C.jsx)(f.T, { size: 10, color: x.C.muted, style: { marginTop: 2, letterSpacing: 0.4 }, children: e0.muestra }) : null,
             (0, C.jsx)(f.T, { w: "bold", size: 16, style: { marginTop: 6 }, children: e.title }),
-            (0, C.jsx)(f.T, { size: 14, style: { marginTop: 4, lineHeight: 20 }, children: e.action }),
+            e0.why ? (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: e0.why }) : null,
+            (0, C.jsx)(f.T, { size: 14, w: e0.options ? "bold" : void 0, style: { marginTop: e0.options ? 10 : 4, lineHeight: 20 }, children: e0.action }),
+            ...(e0.options ?? []).map((op, k) =>
+              (0, C.jsxs)(
+                o.default,
+                {
+                  onPress: () => ((0, f.tap)(), SOI(OI === k ? null : k), w(!1), SED(null)),
+                  style: {
+                    flexDirection: "row",
+                    marginTop: 8,
+                    padding: 10,
+                    borderRadius: 12,
+                    backgroundColor: OI === k ? "#fff" : "rgba(255,255,255,0.55)",
+                    borderWidth: 1.5,
+                    borderColor: OI === k ? x.C.agendaInk : "transparent",
+                  },
+                  children: [
+                    (0, C.jsx)(f.T, { w: "bold", size: 14, color: x.C.agendaInk, style: { width: 22 }, children: OI === k ? "\u2713" : "\u25cb" }),
+                    (0, C.jsxs)(u.default, {
+                      style: { flex: 1 },
+                      children: [
+                        (0, C.jsx)(f.T, { size: 14, w: OI === k ? "bold" : void 0, children: op.label }),
+                        op.detail && OI === k ? (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 3, lineHeight: 17 }, children: op.detail }) : null,
+                      ],
+                    }),
+                  ],
+                },
+                "op" + k,
+              ),
+            ),
             O && e.button_label
               ? (0, C.jsx)(o.default, {
                   onPress: () => {

@@ -83,6 +83,7 @@ __d(
         }
         return { ok: n, vars: s };
       }),
+      (_e.MUESTRA_AGENDA = "agenda_saturada"),
       Object.defineProperty(_e, "DEMO_LIBRARY", {
         enumerable: !0,
         get: function () {
@@ -92,6 +93,60 @@ __d(
     var e = r(d[0]),
       a = r(d[1]);
     const t = [
+      {
+        area: "agenda",
+        trigger_key: "agenda_saturada",
+        priority: 5,
+        title: "Tu agenda est\xe1 llena: tus clientas esperan {espera} d\xedas para una cita",
+        why: "Hay m\xe1s demanda que horas y se pierden las clientas que no esperan.",
+        action: "Elige c\xf3mo aprovecharlo:",
+        options: [
+          {
+            label: "Lista de espera para cubrir cancelaciones",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: desde hoy, a la clienta que no encuentre hueco la apuntamos en la lista de espera con el tratamiento y los d\xedas que le vienen bien. Cuando alguien cancele, llamamos a la primera de la lista.",
+          },
+          {
+            label: "Cobrar las cancelaciones con menos de 48 h",
+            action_kind: "copiar",
+            button_label: "Preparar la norma",
+            message_template: "Para cuidar la agenda de todas: las citas que se cancelen con menos de 48 h de antelaci\xf3n o a las que no se acuda se cobrar\xe1n al 50 %.",
+          },
+          {
+            label: "Pedir el 50 % por adelantado al reservar",
+            action_kind: "copiar",
+            button_label: "Preparar el aviso",
+            message_template: "Para confirmar tu cita te pedimos el 50 % del tratamiento por adelantado. Si cancelas con m\xe1s de 48 h, te lo devolvemos o lo guardamos para tu pr\xf3xima cita.",
+          },
+          {
+            label: "Horas punta solo para los tratamientos que m\xe1s dejan",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: las horas m\xe1s pedidas las reservamos para los tratamientos que m\xe1s nos dejan. Los dem\xe1s, ofrecedlos en el resto del horario.",
+          },
+          {
+            label: "Ampliar horario o sumar una persona a media jornada",
+            detail: "Cuando las citas de los pr\xf3ximos meses cubran el trabajo de una persona m\xe1s, si hay cabina libre o se puede alargar el horario.",
+            action_kind: "ir",
+            button_label: "Ver tu equipo",
+            target: "/equipo",
+          },
+          {
+            label: "Subir ligeramente los precios el a\xf1o que viene",
+            detail: "Si tu tarifa a\xfan tiene margen frente a la media de tu zona.",
+            action_kind: "ir",
+            button_label: "Revisar precios",
+            target: "/servicios",
+          },
+          {
+            label: "Huecos fijos para las clientas de bono",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: reservamos huecos fijos cada semana para las sesiones de bono. Al vender un bono, dejad ya fijadas las citas de todas las sesiones.",
+          },
+        ],
+      },
       {
         area: "agenda",
         trigger_key: "agenda_punta_margen",
