@@ -6,7 +6,15 @@ __d(
         const UCX = (0, C9.useCenter)();
         // demo: muestra de un cambio de fondo cada vez, para revisarlos uno a uno
         const MU9 = UCX.center?.demo ? (LB9.DEMO_LIBRARY ?? []).find((q) => q.trigger_key === LB9.MUESTRA_AGENDA) : null,
-          l = MU9 ? { ...MU9, muestra: "MUESTRA PARA REVISAR \xb7 AGENDA 1 DE 17 \xb7 DATOS DE EJEMPLO", title: MU9.title.replace("{espera}", "18") } : l0;
+          l = MU9
+            ? {
+                ...MU9,
+                muestra: "MUESTRA PARA REVISAR \xb7 AGENDA 1 DE 17 \xb7 DATOS DE EJEMPLO",
+                title: MU9.title.replace("{espera}", "18"),
+                options: MU9.options.map((q) => ({ ...q, message_template: (q.message_template ?? "").replace("{horasAD}", "de 10 a 13 h y de 16 a 19 h").replace("{tipoA}", "facial antiedad con radiofrecuencia, peeling qu\xedmico y presoterapia") })),
+                stx: { espera: 18 },
+              }
+            : l0;
         const j = null != e.perHour && e.perHour >= e.hourGoal,
           _y = [
             ["Clientas atendidas", `${e.served}/${e.possible}`],
@@ -77,7 +85,7 @@ __d(
         return (0, u.jsxs)(o.default, {
           style: { marginTop: 12 },
           children: [
-            (0, u.jsx)(c.StructuralCard, { idea: l && { ...l, ctx: { worstDay: e.worstDay, worstSlot: e.worstSlot, perHour: e.perHour, slots: e.slotsAll, days: e.daysAll } }, style: { marginBottom: 10 } }),
+            (0, u.jsx)(c.StructuralCard, { idea: l && { ...l, ctx: { worstDay: e.worstDay, worstSlot: e.worstSlot, perHour: e.perHour, slots: e.slotsAll, days: e.daysAll, st: { ...e, ...(l.stx ?? {}) } } }, style: { marginBottom: 10 } }),
             (() => {
               const FV9 = (UCX.center?.franjas_ventaja ?? [])[0];
               if (!FV9 || !e.slotsAll?.length) return null;

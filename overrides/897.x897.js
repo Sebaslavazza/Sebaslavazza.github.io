@@ -14,8 +14,42 @@ __d(
           [k, R] = (0, t.useState)(!1),
           [v, w] = (0, t.useState)(!1),
           [z, P] = (0, t.useState)(null),
-          [OI, SOI] = (0, t.useState)(null);
+          [OI, SOI] = (0, t.useState)(null),
+          [CAL, SCAL] = (0, t.useState)(!1);
         if (!e0) return null;
+        const ST = e0.ctx?.st ?? {},
+          PH = ST.perHour ?? 50,
+          CN = (ST.cancels ?? 0) + (ST.noShows ?? 0),
+          ESP = ST.espera ?? ST.leadDays ?? 0,
+          DO = CK?.days_open ?? 6,
+          EM = (T ?? []).filter((q) => !q.is_owner && !1 !== q.active && (q.hours_week ?? 0) > 0),
+          CH = EM.length ? EM.reduce((a9, q) => a9 + ((q.salary_gross ?? 1300) * (q.payments ?? 14) * (1 + (q.ss_company_pct ?? 31) / 100)) / ((q.hours_week ?? 40) * 52), 0) / EM.length : 13,
+          AMP = (() => {
+            const hDia = (ST.served ?? 0) / (4.3 * DO),
+              hSem = Math.round((Math.max(0, ESP - 7) * hDia) / 8),
+              hEq = Math.round(EM.length * 1.8),
+              hEx = Math.min(hSem, hEq),
+              bEx = Math.round(hEx * 4.3 * (0.8 * PH - 1.25 * CH)),
+              hMj = Math.min(hSem, 20),
+              cMj = Math.round(20 * 4.33 * CH),
+              bMj = Math.round(hMj * 4.3 * 0.8 * PH - cMj);
+            return { hDia, hSem, hEq, hEx, bEx, hMj, cMj, bMj, mj: hSem >= 15 };
+          })(),
+          PCT = ESP > 21 ? 5 : 3,
+          CALC = {
+            espera: () => CN * 0.5 * PH,
+            adelantado: () => CN * 0.4 * PH,
+            puntaA: () => (ST.possible ?? 0) * 0.3 * ((ST.peakLowMarginPct ?? 0) / 100) * PH * 0.4,
+            huecos: () => (ST.deadH ?? 0) * PH * 0.5,
+            ampliar: () => Math.max(AMP.bEx, AMP.mj ? AMP.bMj : 0),
+            precios: () => ((ST.served ?? 0) * PH * PCT) / 100,
+          },
+          EST = (e0.options ?? []).map((q) => {
+            const v9 = CALC[q.calc]?.();
+            return v9 > 0 ? Math.round(v9 / 10) * 10 : null;
+          }),
+          BEST = EST.reduce((bi, v9, k) => (null != v9 && (bi < 0 || v9 > EST[bi]) ? k : bi), -1),
+          DETX = { precios: `Con tanta demanda puedes subir un ${PCT} % sin perder clientas: poco, para que no se note.` };
         const e = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const O = e.action_kind ?? (e.target ? "ir" : e.message_template ? "difusion" : null),
           FV = (CK?.franjas_ventaja ?? [])[0] ?? null,
@@ -68,17 +102,19 @@ __d(
                     marginTop: 8,
                     padding: 10,
                     borderRadius: 12,
-                    backgroundColor: OI === k ? "#fff" : "rgba(255,255,255,0.55)",
+                    backgroundColor: OI === k || BEST === k ? "#fff" : "rgba(255,255,255,0.55)",
                     borderWidth: 1.5,
-                    borderColor: OI === k ? x.C.agendaInk : "transparent",
+                    borderColor: OI === k ? x.C.agendaInk : BEST === k ? x.C.up : "transparent",
                   },
                   children: [
                     (0, C.jsx)(f.T, { w: "bold", size: 14, color: x.C.agendaInk, style: { width: 22 }, children: OI === k ? "\u2713" : "\u25cb" }),
                     (0, C.jsxs)(u.default, {
                       style: { flex: 1 },
                       children: [
-                        (0, C.jsx)(f.T, { size: 14, w: OI === k ? "bold" : void 0, children: op.label }),
-                        op.detail && OI === k ? (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 3, lineHeight: 17 }, children: op.detail }) : null,
+                        BEST === k ? (0, C.jsx)(f.T, { w: "bold", size: 10, color: x.C.up, style: { letterSpacing: 0.5, marginBottom: 2 }, children: "RECOMENDADA CON TUS DATOS" }) : null,
+                        (0, C.jsx)(f.T, { size: 14, w: OI === k || BEST === k ? "bold" : void 0, children: op.label }),
+                        null != EST[k] ? (0, C.jsxs)(f.T, { size: 12, w: "bold", color: x.C.up, style: { marginTop: 2 }, children: ["+", (0, b9.eur)(EST[k]), " al mes"] }) : null,
+                        (op.detail || DETX[op.calc]) && OI === k ? (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 3, lineHeight: 17 }, children: op.detail ?? DETX[op.calc] }) : null,
                       ],
                     }),
                   ],
@@ -90,6 +126,7 @@ __d(
               ? (0, C.jsx)(o.default, {
                   onPress: () => {
                     if (((0, f.tap)(), "franja" === O)) return void openF();
+                    if ("calculo" === O) return void SCAL(!0);
                     if ("ir" === O && e.target) j.push(e.target);
                     else {
                       if ("equipo" === O) {
@@ -121,6 +158,44 @@ __d(
                 })
               : null,
             (0, C.jsx)(l.default, {
+              visible: CAL,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => SCAL(!1),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => SCAL(!1),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "85%" },
+                  children: (0, C.jsxs)(s.default, {
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Ampliar horas: el c\xe1lculo" }),
+                      ...[
+                        ["1 \xb7 Horas que necesitas", `Para bajar la espera de ${ESP} a 7 d\xedas en 2 meses necesitas ${AMP.hSem} h m\xe1s a la semana.`],
+                        ["2 \xb7 Con horas extra de tu equipo", `Tu equipo puede hacer unas ${AMP.hEq} h extra a la semana (el m\xe1ximo legal son 80 h al a\xf1o por persona). ${AMP.hEx < AMP.hSem ? `Cubre ${AMP.hEx} de las ${AMP.hSem} h.` : "Cubre todas las horas."}`],
+                        ["3 \xb7 Lo que te deja", `${AMP.hEx} h extra a la semana te dejan ${(0, b9.eur)(AMP.bEx)} al mes, pagando la hora extra a ${(0, b9.eur)(Math.round(1.25 * CH))} y descontando un 20 % de producto.`],
+                        ...(AMP.mj ? [["Comparar \xb7 Una persona a media jornada", `20 h a la semana te cuestan ${(0, b9.eur)(AMP.cMj)} al mes con Seguridad Social. Cubre ${AMP.hMj} h y te deja ${(0, b9.eur)(AMP.bMj)} al mes.`]] : []),
+                      ].map(([h9, t9], k9) =>
+                        (0, C.jsxs)(u.default, { style: { marginTop: 14, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 14, children: h9 }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 4, lineHeight: 19 }, children: t9 })] }, "c" + k9),
+                      ),
+                      (0, C.jsx)(f.T, {
+                        size: 13,
+                        w: "bold",
+                        style: { marginTop: 14 },
+                        children: AMP.mj ? (AMP.bMj > AMP.bEx ? "Te sale mejor sumar una persona a media jornada." : "Te salen mejor las horas extra del equipo.") : "Con horas extra del equipo es suficiente.",
+                      }),
+                      (0, C.jsx)(o.default, {
+                        onPress: () => (SCAL(!1), w(!0)),
+                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Entendido" }),
+                      }),
+                    ],
+                  }),
+                }),
+              }),
+            }),
+            (0, C.jsx)(l.default, {
               visible: null != _,
               transparent: !0,
               animationType: "slide",
@@ -147,7 +222,9 @@ __d(
                         color: x.C.muted,
                         style: { marginTop: 4 },
                         children:
-                          "copiar" === O
+                          e.sheet_sub
+                            ? e.sheet_sub
+                            : "copiar" === O
                             ? "Cambia lo que necesites y p\xe9galo en tu programa de agenda."
                             : "Cambia lo que necesites y env\xedalo a tu lista de difusi\xf3n, estados o redes.",
                       }),
@@ -403,8 +480,9 @@ __d(
       b = r(_d[10]),
       h = r(_d[11]),
       x = r(_d[12]),
-      C = r(_d[13]);
+      C = r(_d[13]),
+      b9 = r(_d[14]);
   },
   897,
-  [11, 457, 470, 194, 118, 289, 26, 298, 898, 296, 907, 866, 287, 6],
+  [11, 457, 470, 194, 118, 289, 26, 298, 898, 296, 907, 866, 287, 6, 896],
 );
