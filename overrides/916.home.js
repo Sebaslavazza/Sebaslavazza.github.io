@@ -613,21 +613,37 @@ __d(
               ...(U ?? []).filter((c9) => c9.campaign && c9.campaign.valor).map((c9) => ({ nombre: c9.label, ...c9.campaign })),
               ...(B?.products ?? []).filter((c9) => c9.campaign && c9.campaign.valor).map((c9) => ({ nombre: c9.name, ...c9.campaign })),
             ],
-            motivos = ["bono", "bono", "inactiva", "inactiva", "inactiva", "producto", "producto", ...camps.slice(0, 3).map(() => "campana")],
+            dia = je.getDay(),
+            lzS = Hr.find((x) => x.launch || x.novedad || (U ?? []).some((c9) => c9.launch && c9.service_key === x.key)),
+            lzP = (B?.products ?? []).find((x) => "venta" === x.kind && (x.launch || x.novedad)),
+            lzD = lzS ? { nombre: lzS.label, tipo: "trat", precio: lzS.price } : lzP ? { nombre: lzP.name, tipo: "prod" } : B?.demo && Hr[0] ? { nombre: Hr[0].label, tipo: "trat", precio: Hr[0].price } : null,
+            nVip = Math.max(1, Math.round(nombres.length * 0.1)),
+            // un motivo por d\xeda; los bonos que van justos salen cualquier d\xeda y van primero
+            motivos = [
+              ...(dia >= 2 && dia <= 6 ? ["bonojusto"] : []),
+              ...(1 === dia ? ["bono", "bono", "bono", "bono"] : 2 === dia ? ["inactiva", "inactiva", "inactiva", "inactiva", "inactiva"] : 3 === dia ? ["producto", "producto", "producto", "producto"] : 4 === dia && lzD ? Array(nVip).fill("vip") : 5 === dia ? camps.slice(0, 3).map(() => "campana") : []),
+            ],
             out = [];
           motivos.forEach((mo, k) => {
             const c = nombres[k];
             if (!c) return;
-            if ("bono" === mo) {
-              const sv = Hr[k % Math.max(1, Hr.length)]?.label ?? "tratamiento";
+            if ("bono" === mo || "bonojusto" === mo) {
+              const sv = Hr[k % Math.max(1, Hr.length)]?.label ?? "tratamiento",
+                pend = 2 + (k % 3);
               out.push({
                 name: c.name,
                 motivo: "bono",
-                note: `Bono ${sv} \xb7 caduca en ${10 + 5 * k} d\xedas`,
+                note: "bonojusto" === mo ? `Bono ${sv} \xb7 ${pend} sesiones pendientes \xb7 va justo de fecha` : `Bono ${sv} \xb7 ${pend} sesiones pendientes \xb7 caduca en ${7 * (pend + 2)} d\xedas`,
                 vars: { bono: sv, hueco: hoyHuecos[k % Math.max(1, hoyHuecos.length)] ?? "esta semana" },
               });
+            } else if ("vip" === mo) {
+              const prop =
+                "prod" === lzD.tipo
+                  ? "p\xe1sate esta semana a recoger tu muestra, no necesitas cita"
+                  : `pru\xe9balo antes que nadie a mitad de precio: ${(0, D.eur)(Math.round(lzD.precio / 2))} en vez de ${(0, D.eur)(lzD.precio)}. ${reservaTxt}`;
+              out.push({ name: c.name, motivo: "vip", note: `VIP \xb7 preestreno de ${lzD.nombre}`, vars: { lanzamiento: lzD.nombre, propuesta: prop } });
             } else if ("campana" === mo) {
-              const cp = camps[(k - 7) % Math.max(1, camps.length)];
+              const cp = camps[k % Math.max(1, camps.length)];
               out.push({
                 name: c.name,
                 motivo: "campana",
@@ -651,22 +667,23 @@ __d(
         Ck = (() => {
           const n = clAvisos.length,
             cnt = (m) => clAvisos.filter((x) => x.motivo === m).length,
-            v = (cnt("inactiva") * 0.3 * ticketMedio + cnt("producto") * 0.5 * (He.product.basket ?? 35)) * Math.round(4.3 * (B?.days_open ?? 5));
+            v = (cnt("inactiva") * 0.3 * ticketMedio + cnt("producto") * 0.5 * (He.product.basket ?? 35) + (cnt("bono") + cnt("vip")) * 0.3 * 5 * ticketMedio + cnt("campana") * 0.3 * ticketMedio) * 4.3;
           return n
             ? {
                 area: "clientas",
                 ok: !1,
                 valor: v,
-                titulo: `${n} clientas a las que avisar hoy`,
-                pasos: "Env\xeda a cada clienta su aviso. Rentia ha elegido el motivo m\xe1s importante de cada una y ha escrito el mensaje.",
+                titulo: 1 === n ? "1 clienta a la que avisar hoy" : `${n} clientas a las que avisar hoy`,
+                pasos: `Hoy toca ${["", "bonos que caducan", "visita por cambio de estaci\xf3n", "crema de tratamiento que se acaba", "lanzamientos", "campa\xf1as", "bonos que van justos de fecha"][je.getDay()]}. Env\xeda a cada clienta su aviso: Rentia ha escrito el mensaje de cada motivo.`,
                 porque: [
                   cnt("bono") ? `${cnt("bono")} con un bono a punto de caducar` : null,
                   cnt("inactiva") ? `${cnt("inactiva")} llevan m\xe1s de 3 meses sin venir` : null,
                   cnt("producto") ? `${cnt("producto")} con la crema de tratamiento a punto de acabarse` : null,
                   cnt("campana") ? `${cnt("campana")} para la campa\xf1a del mes` : null,
+                  cnt("vip") ? `${cnt("vip")} VIP para el preestreno del lanzamiento` : null,
                 ].filter(Boolean),
                 impacto: r10(v),
-                calculo: "El c\xe1lculo es que vuelvan 3 de cada 10 que llevan meses sin venir y recompren 5 de cada 10 a las que se les acaba la crema de tratamiento.",
+                calculo: "El c\xe1lculo: vuelven 3 de cada 10 que llevan meses sin venir, recompran 5 de cada 10 a las que se les acaba la crema, renuevan o compran bono 3 de cada 10 de los bonos que caducan y de los preestrenos VIP, y vienen 3 de cada 10 de las campa\xf1as.",
                 nota: "Cada clienta recibe como mucho un mensaje a la semana.",
                 accion: "clientas",
               }
@@ -685,7 +702,11 @@ __d(
             : a;
         })(),
         qr = (() => {
-          const all = [Ak, Ek, Ck].filter(Boolean),
+          const d0 = je.getDay(),
+            m0 = 60 * je.getHours() + je.getMinutes(),
+            cerrado = 0 === d0 ? "Los domingos no se env\xedan mensajes a las clientas." : 6 === d0 && m0 < 600 ? "Los s\xe1bados los mensajes se env\xedan de 10:00 a 11:00. Vuelve a las 10:00." : 6 === d0 && m0 >= 660 ? "Los s\xe1bados los mensajes se env\xedan de 10:00 a 11:00. Hoy ya no toca enviar." : null,
+            corta = (c) => (cerrado && c && !c.ok && ("agenda" === c.area || "clientas" === c.area) ? { area: c.area, ok: !0, cerrado: !0, valor: 0, titulo: 0 === d0 ? "Hoy no se env\xedan mensajes" : m0 < 600 ? "Hoy se env\xeda de 10:00 a 11:00" : "Hoy ya no se env\xedan mensajes", pasos: cerrado, porque: [] } : c),
+            all = [Ak, Ek, Ck].map(corta).filter(Boolean),
             orden = ["agenda", "equipo", "clientas"],
             pos = (e) => (e.ok ? 10 : 0) + orden.indexOf(e.area);
           return all.sort((e, r) => pos(e) - pos(r));
@@ -740,13 +761,14 @@ __d(
                   recipients: clAvisos,
                   template: "",
                   templates: {
+                    vip: ((v) => `Hola {nombre}, eres una de nuestras clientas especiales y queremos que seas de las primeras en conocer ${v?.lanzamiento ?? "nuestra novedad"}: ${v?.propuesta ?? ""}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`)(clAvisos.find((x) => "vip" === x.motivo)?.vars),
                     campana: `Hola {nombre}, este mes tenemos una campa\xf1a especial en {campana}: {beneficio}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     bono: `Hola {nombre}, tu bono de {bono} caduca pronto y a\xfan te quedan sesiones. Estos pr\xf3ximos d\xedas tenemos huecos: ${reservaTxt[0].toLowerCase() + reservaTxt.slice(1)}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     inactiva: `Hola {nombre}, \xbfhas perdido luminosidad, sientes la piel tirante o m\xe1s fr\xe1gil? Te invito a nuestro tratamiento ${tratTemp}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                     producto:
                       "Hola {nombre}, revisando tu ficha he visto que tu crema de tratamiento tiene que estar a punto de acabarse. Si vienes a reponerla antes del {fecha}, \xa1tendr\xe1s un regalito esper\xe1ndote! P\xe1sate cuando quieras, no necesitas cita. \xa1Te esperamos!\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.",
                   },
-                  labels: { campana: "Campa\xf1a", bono: "Bono que caduca", inactiva: "Visita de estaci\xf3n", producto: "Crema de tratamiento que se acaba" },
+                  labels: { vip: "Preestreno VIP", campana: "Campa\xf1a", bono: "Bono que caduca", inactiva: "Visita de estaci\xf3n", producto: "Crema de tratamiento que se acaba" },
                 })
               : "informe" === r.accion
               ? e.push({ pathname: "/detalle/[tipo]", params: { tipo: "facturacion" } })
@@ -1265,7 +1287,7 @@ __d(
                                       w: "bold",
                                       size: 15,
                                       style: { marginTop: 9, lineHeight: 19, flexGrow: 1 },
-                                      children: e.ok ? "Va bien \u2713" : e.titulo,
+                                      children: e.ok ? (e.cerrado ? e.titulo : "Va bien \u2713") : e.titulo,
                                     }),
                                     null,
                                     e.ok
@@ -1605,7 +1627,7 @@ __d(
                             (0, $.jsxs)(d.default, {
                               style: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginTop: 10 },
                               children: [
-                                (0, $.jsx)(C.T, { w: "bold", size: 22, style: { flex: 1, lineHeight: 27 }, children: r.ok ? "Va bien \u2713" : r.titulo }),
+                                (0, $.jsx)(C.T, { w: "bold", size: 22, style: { flex: 1, lineHeight: 27 }, children: r.ok ? (r.cerrado ? r.titulo : "Va bien \u2713") : r.titulo }),
                                 !r.ok && r.impacto
                                   ? (0, $.jsxs)(d.default, {
                                       style: { alignItems: "flex-end", backgroundColor: t + "1F", borderRadius: 14, paddingHorizontal: 10, paddingVertical: 6 },

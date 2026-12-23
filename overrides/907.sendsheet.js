@@ -311,7 +311,7 @@ __d(
                             children: [
                               (0, f.jsx)(u.T, { w: "bold", size: 13, children: "\xbfQuieres que se env\xeden solos? " }),
                               "Conecta ",
-                              "whatsapp" === T ? "WhatsApp Business" : "tu correo",
+                              "whatsapp" === T ? "WhatsApp Business o Telegram" : "tu correo",
                               " en Conexiones y Rentia los manda todos de una vez \u203a",
                             ],
                           }),
