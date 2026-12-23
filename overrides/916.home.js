@@ -64,7 +64,7 @@ __d(
       F = (e) => (e.equipment ? (B.find(([r]) => r.test(e.equipment))?.[1] ?? e.equipment) : null);
     function L() {
       const e = (0, c.useRouter)(),
-        { center: B, employees: L, formerEmployees: W, costs: U, fixed: N, connections: G, equipment: Y } = (0, m.useCenter)(),
+        { center: B, employees: L, formerEmployees: W, costs: U, fixed: N, connections: G, equipment: Y, updateCenter: UCh } = (0, m.useCenter)(),
         J = (0, o.useMemo)(() => (0, r.withEquipment)(N, Y), [N, Y]),
         Q = (0, z.setupSteps)({ center: B, employees: L, costs: U, fixed: N, connections: G }),
         K = (0, z.setupProgress)(Q),
@@ -476,14 +476,17 @@ __d(
             const h = parseInt(String(x.start).slice(0, 2), 10),
               t = new Date(x.date),
               txt = `${b.DAYS[t.getDay()]} ${t.getDate()} a las ${x.start}`;
-            (h < 13 ? f.m : h < 16 ? f.d : f.t).push(txt);
+            (h < 13 ? f.m : h < 16 ? f.d : f.t).push({ txt, date: x.date, start: x.start, emp: x.employee_id });
           }
           return f;
         })(),
-        horariosPara = (k) =>
+        huecosPara = (k) =>
           [franjas.m, franjas.d, franjas.t]
             .filter((a) => a.length)
-            .map((a) => a[(k * 7 + 3) % a.length])
+            .map((a) => a[(k * 7 + 3) % a.length]),
+        horariosPara = (k) =>
+          huecosPara(k)
+            .map((h) => h.txt)
             .join(", ")
             .replace(/, ([^,]*)$/, " y $1"),
         ticketMedio = He.cabin.clients ? He.cabin.revenue / He.cabin.clients : 50,
@@ -494,9 +497,9 @@ __d(
         // ---------- Agenda: oferta «Para Ti» ----------
         ptOps = (() => {
           const out = [],
-            okDto = (x) => dtoApto(x) >= 0.05 && x.price * dtoApto(x) >= 10,
+            okDto = (x) => dtoApto(x) >= 0.15 && x.price * dtoApto(x) >= 10,
             cabs = Hr.filter((x) => !eqKeys.has(x.key) && okDto(x))
-              .sort((a, r) => (r.margin ?? 0) - (a.margin ?? 0))
+              .sort((a, r) => (Math.abs((r.margin ?? 0) - (a.margin ?? 0)) < 5 ? (a.n ?? 0) - (r.n ?? 0) : (r.margin ?? 0) - (a.margin ?? 0)))
               .slice(0, 2),
             apa = Hr.filter((x) => eqKeys.has(x.key) && okDto(x)).sort((a, r) => (a.n ?? 0) - (r.n ?? 0))[0];
           for (const [x, tipo] of [
@@ -514,6 +517,7 @@ __d(
                 titulo: `${x.label}: ${(0, D.eur)(pn)} en vez de ${(0, D.eur)(x.price)}`,
                 detalle: `${tipo} \xb7 −${Math.round(d * 100)} % \xb7 te sigue dejando un ${mg} % de margen (media del centro: ${Math.round(margenMedio * 100)} %)`,
                 oferta: `${x.label} a ${(0, D.eur)(pn)} (antes ${(0, D.eur)(x.price)})`,
+                precio: (0, D.eur)(pn),
               });
             }
           return out;
@@ -642,7 +646,7 @@ __d(
               });
             }
           });
-          return out.slice(0, 15);
+          return out.slice(0, 8);
         })(),
         Ck = (() => {
           const n = clAvisos.length,
@@ -1807,8 +1811,14 @@ __d(
                             setSq({
                               area: "agenda",
                               title: "Oferta \xabPara Ti\xbb",
-                              sub: "Clientas que aceptan ofertas, sin cita esta semana y sin otro mensaje esta semana (m\xe1ximo 15). {horarios} pone a cada clienta 3 horarios distintos: uno de ma\xf1ana, uno de mediod\xeda y uno de tarde.",
-                              recipients: (0, H.sampleClients)(10).map((c, k) => ({ ...c, note: "Acepta ofertas", vars: { horarios: horariosPara(k) } })),
+                              sub: `Clientas que aceptan ofertas, sin cita esta semana y sin otro mensaje esta semana. Hoy ${15 - Math.min(8, clAvisos.length)} como m\xe1ximo: entre Agenda y Clientas no se pasa de 15 avisos al d\xeda. {horarios} pone a cada clienta 3 horarios distintos: uno de ma\xf1ana, uno de mediod\xeda y uno de tarde; en tu agenda saldr\xe1n como \xabPara Ti\xbb.`,
+                              recipients: (0, H.sampleClients)(15 - Math.min(8, clAvisos.length)).map((c, k) => ({ ...c, note: "Acepta ofertas", vars: { horarios: horariosPara(k) } })),
+                              paraTi: (() => {
+                                const n = 15 - Math.min(8, clAvisos.length),
+                                  m = new Map();
+                                for (let k = 0; k < n; k++) for (const h of huecosPara(k)) m.set(h.date + " " + h.start + " " + h.emp, { date: h.date, start: h.start, emp: h.emp, oferta: `${sel[0].nombre} a ${sel[0].precio}` });
+                                return [...m.values()];
+                              })(),
                               template: `Hola {nombre}, esta semana tenemos una oferta Para Ti: ${sel[0].oferta}. Te he guardado estos horarios: {horarios}. ${reservaTxt}.\n\nResponde BAJA si no quieres recibir m\xe1s mensajes.`,
                             });
                           } else {
@@ -1858,7 +1868,7 @@ __d(
                 }
               : null,
             onClose: () => (ur(!1), setSq(null)),
-            onSent: () => (hr(!0), Sq?.area && Ur(Sq.area)),
+            onSent: () => (hr(!0), Sq?.paraTi && UCh?.({ para_ti: Sq.paraTi }), Sq?.area && Ur(Sq.area)),
           }),
         ],
       });

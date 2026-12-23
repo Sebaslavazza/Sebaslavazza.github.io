@@ -47,6 +47,7 @@ __d(
         },
         { laborPerMin: P } = (0, c.useServices)(),
         [H, F] = (0, t.useState)(new Date()),
+        ptIn = (st, em) => (k?.para_ti ?? []).find((p) => p.date === (0, f.iso)(H) && p.start === st && (!p.emp || !em || p.emp === em)) ?? null,
         A = z.find((e) => e.is_owner),
         [I, _] = (0, t.useState)(!0),
         Y = A && I ? [A.id] : [],
@@ -779,9 +780,11 @@ __d(
                                                                             children: (0, w.jsxs)(x.T, {
                                                                               w: "semibold",
                                                                               size: 13,
-                                                                              color: fvIn(e.start) ? j.C.brand : j.C.mid,
+                                                                              color: ptIn(e.start, e.employee_id) || fvIn(e.start) ? j.C.brand : j.C.mid,
                                                                               style: { flex: 1 },
-                                                                              children: fvIn(e.start)
+                                                                              children: ptIn(e.start, e.employee_id)
+                                                                                ? ["Para Ti \xb7 ", e.start, " \xb7 ", ptIn(e.start, e.employee_id).oferta]
+                                                                                : fvIn(e.start)
                                                                                 ? ["Hueco con ventaja \xb7 ", e.start, " \xb7 ", fvIn(e.start).bono, " \u20ac"]
                                                                                 : ["Hueco libre \xb7 ", e.start],
                                                                             }),
@@ -887,7 +890,7 @@ __d(
                                                       w: "bold",
                                                       size: 15,
                                                       numberOfLines: 1,
-                                                      children: "hueco" === e.kind ? (fvIn(e.start) ? `Hueco con ventaja \xb7 ${fvIn(e.start).bono} \u20ac` : "Hueco libre") : e.label,
+                                                      children: "hueco" === e.kind ? (ptIn(e.start, e.employee_id) ? `Para Ti \xb7 ${ptIn(e.start, e.employee_id).oferta}` : fvIn(e.start) ? `Hueco con ventaja \xb7 ${fvIn(e.start).bono} \u20ac` : "Hueco libre") : e.label,
                                                     }),
                                                     (0, w.jsxs)(x.T, {
                                                       size: 13,
