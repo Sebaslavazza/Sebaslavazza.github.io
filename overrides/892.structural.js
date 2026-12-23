@@ -106,7 +106,7 @@ __d(
         trigger_key: "agenda_anulaciones",
         priority: 20,
         title: "Pierdes muchas citas por anulaciones",
-        action: "Pide confirmaci\xf3n de cada cita 24 h antes.",
+        action: "Pide confirmaci\xf3n 24 h antes como norma y, para tratamientos largos, una se\xf1al al reservar.",
         button_label: "Preparar el recordatorio de 24 h",
         action_kind: "copiar",
         message_template:
@@ -128,7 +128,7 @@ __d(
         trigger_key: "agenda_dia_vacio",
         priority: 40,
         title: "Los {dia} est\xe1n siempre flojos",
-        action: "Convi\xe9rtelo en un d\xeda con ventaja fija para tus clientas.",
+        action: "Convi\xe9rtelo en un d\xeda con ventaja fija para tus clientas, o c\xe1mbialo por otro horario m\xe1s pedido.",
         button_label: "Crear franja con ventaja",
         action_kind: "franja",
       },
@@ -147,7 +147,7 @@ __d(
         trigger_key: "cabina_estrella_poco",
         priority: 10,
         title: "{tratamiento} te deja mucho y se vende poco",
-        action: "Que el equipo lo proponga en cabina a las clientas que encajan.",
+        action: "Que el equipo lo proponga en cabina a las clientas que encajan y d\xe9jale las mejores horas de la agenda.",
         button_label: "Enviar al equipo",
         action_kind: "equipo",
         message_template:
@@ -190,11 +190,11 @@ __d(
         trigger_key: "venta_stock_parado",
         priority: 20,
         title: "Tienes {stock} de producto parado",
-        action: "Que el equipo lo recomiende esta semana en cabina a las clientas que encajen.",
+        action: "No compres m\xe1s hasta darle salida: que el equipo lo recomiende en cabina, prepare packs para la vitrina y lo use en tratamientos cuando se pueda.",
         button_label: "Enviar al equipo",
         action_kind: "equipo",
         message_template:
-          "Equipo: tenemos {stock} de producto parado. Esta semana recomendadlo en cabina a las clientas que encajen.",
+          "Equipo: tenemos {stock} de producto parado. Esta semana recomendadlo en cabina a las clientas que encajen, preparad packs para la vitrina y usadlo en tratamientos cuando se pueda.",
       },
       {
         area: "venta",
@@ -243,7 +243,7 @@ __d(
         trigger_key: "aparato_bajo_minimo",
         priority: 10,
         title: "{aparato} no llega a sus sesiones m\xednimas",
-        action: "Que el equipo lo proponga en cabina a las clientas que encajan.",
+        action: "Repasa con el equipo para qui\xe9n es y que lo propongan en cabina. Si quieres, m\xe1rcalo como lanzamiento en Mi centro.",
         button_label: "Enviar al equipo",
         action_kind: "equipo",
         message_template:
