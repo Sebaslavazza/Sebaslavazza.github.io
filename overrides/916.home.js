@@ -547,16 +547,27 @@ __d(
           if (!ls.length && B?.demo) {
             // demo: tratamientos poco conocidos como ejemplo de lanzamiento
             const poco = [...Hr].sort((a, r) => (a.n ?? 0) - (r.n ?? 0));
-            ls = [...poco.filter((x) => !eqKeys.has(x.key)).slice(0, 2), ...poco.filter((x) => eqKeys.has(x.key)).slice(0, 2)];
+            ls = [...poco.filter((x) => !eqKeys.has(x.key)).slice(0, 2), ...poco.filter((x) => eqKeys.has(x.key)).slice(1, 2)];
           }
           const lanz = ls.map((x) => ({
             id: "s-" + x.key,
-            grupo: eqKeys.has(x.key) ? "Lanzamiento de aparatolog\xeda" : "Lanzamiento de cabina",
+            grupo: eqKeys.has(x.key) ? "Aparatolog\xeda: lanzamiento o aparato parado" : "Lanzamiento de cabina",
             nombre: x.label,
             titulo: x.label,
             detalle: `${(0, D.eur)(x.price ?? 0)} \xb7 opcional: d\xe9jalo sin marcar si esta semana no hay lanzamiento`,
             lanz: !0,
           }));
+          const apP = Hr.filter((x) => eqKeys.has(x.key) && !ls.includes(x)).sort((a, r) => (a.n ?? 0) - (r.n ?? 0))[0];
+          apP &&
+            lanz.push({
+              id: "parado-" + apP.key,
+              grupo: "Aparatolog\xeda: lanzamiento o aparato parado",
+              nombre: apP.label,
+              titulo: `${apP.label} \xb7 aparato parado`,
+              detalle: `${apP.n ?? 0} sesiones al mes \xb7 opcional: el equipo lo recomienda para la pr\xf3xima cita`,
+              lanz: !0,
+              parado: !0,
+            });
           const FVh = (B?.franjas_ventaja ?? [])[0];
           if (FVh && (FVh.ventanas ?? []).length) {
             const dn = ["domingo", "lunes", "martes", "mi\xe9rcoles", "jueves", "viernes", "s\xe1bado"],
@@ -577,7 +588,7 @@ __d(
               ok: !1,
               valor: 0,
               titulo: "La recomendaci\xf3n de la semana",
-              pasos: `Elige el producto que tu equipo recomendar\xe1 esta semana${eqOps.lanz.length ? " y, si lo hay, el lanzamiento de cabina o de aparatolog\xeda" : ""}. Lo ver\xe1n en su inicio cada vez que entren y lo aplicar\xe1n seg\xfan la clienta que tengan delante.`,
+              pasos: `Elige el producto que tu equipo recomendar\xe1 esta semana${eqOps.lanz.length ? " y, si quieres, uno de cabina y uno de aparatolog\xeda" : ""}. Lo ver\xe1n en su inicio cada vez que entren y lo aplicar\xe1n seg\xfan la clienta que tengan delante.`,
               porque: [],
               impacto: r10(Math.max(...eqOps.venta.map((x) => x.valor))),
               calculo: "El c\xe1lculo es que 1 de cada 10 clientas del mes compre el producto elegido.",
@@ -705,7 +716,8 @@ __d(
           const d0 = je.getDay(),
             m0 = 60 * je.getHours() + je.getMinutes(),
             cerrado = 0 === d0 ? "Los domingos no se env\xedan mensajes a las clientas." : 6 === d0 && m0 < 600 ? "Los s\xe1bados los mensajes se env\xedan de 10:00 a 11:00. Vuelve a las 10:00." : 6 === d0 && m0 >= 660 ? "Los s\xe1bados los mensajes se env\xedan de 10:00 a 11:00. Hoy ya no toca enviar." : null,
-            corta = (c) => (cerrado && c && !c.ok && ("agenda" === c.area || "clientas" === c.area) ? { area: c.area, ok: !0, cerrado: !0, valor: 0, titulo: 0 === d0 ? "Hoy no se env\xedan mensajes" : m0 < 600 ? "Hoy se env\xeda de 10:00 a 11:00" : "Hoy ya no se env\xedan mensajes", pasos: cerrado, porque: [] } : c),
+            cierraHoy = 0 === d0 ? (B?.days_open ?? 6) < 7 : 6 === d0 && (B?.days_open ?? 6) < 6,
+            corta = (c) => (cierraHoy && c && !c.ok && "equipo" === c.area ? { area: c.area, ok: !0, cerrado: !0, valor: 0, titulo: "Hoy el centro est\xe1 cerrado", pasos: "Los d\xedas que no abre el centro no hay recomendaci\xf3n para el equipo.", porque: [] } : cerrado && c && ("agenda" === c.area || "clientas" === c.area) ? { area: c.area, ok: !0, cerrado: !0, valor: 0, titulo: 0 === d0 ? "Hoy no se env\xedan mensajes" : m0 < 600 ? "Hoy se env\xeda de 10:00 a 11:00" : "Hoy ya no se env\xedan mensajes", pasos: cerrado, porque: [] } : c),
             all = [Ak, Ek, Ck].map(corta).filter(Boolean),
             orden = ["agenda", "equipo", "clientas"],
             pos = (e) => (e.ok ? 10 : 0) + orden.indexOf(e.area);
@@ -738,7 +750,7 @@ __d(
                 setCh({
                   area: "equipo",
                   title: "Objetivo del equipo esta semana",
-                  sub: "Elige un producto de venta" + (eqOps.lanz.length ? " y, si quieres, un lanzamiento de cabina y uno de aparatolog\xeda." : "."),
+                  sub: "Elige un producto de venta" + (eqOps.lanz.length ? " y, si quieres, uno de cabina (lanzamiento o franja con ventaja) y uno de aparatolog\xeda (lanzamiento o aparato parado)." : "."),
                   options: [...eqOps.venta, ...eqOps.lanz],
                   grouped: !0,
                   cta: "Preparar el mensaje",
@@ -1846,14 +1858,17 @@ __d(
                           } else {
                             const pv = sel.find((x) => !x.lanz),
                               frq = sel.find((x) => x.fr),
-                              lz = sel.filter((x) => x.lanz && !x.fr);
+                              lz = sel.filter((x) => x.lanz && !x.fr && !x.parado),
+                              pdo = sel.filter((x) => x.parado),
+                              ptHoy = (B?.para_ti ?? []).filter((p9) => p9.date >= (0, b.iso)(je)),
+                              ptOf = ptHoy[0]?.oferta;
                             if (!pv) return;
-                            setWt(`Recomienda ${pv.nombre}${lz.length || frq ? ` y ${[...lz.map((x) => x.nombre), ...(frq ? ["la franja con ventaja"] : [])].join(" y ")}` : ""}`);
+                            setWt(`Recomienda ${pv.nombre}${lz.length || frq || pdo.length ? ` y ${[...lz.map((x) => x.nombre), ...pdo.map((x) => x.nombre), ...(frq ? ["la franja con ventaja"] : [])].join(" y ")}` : ""}`);
                             setCh(null);
                             setWo(
                               (() => {
                                 const fp = (B?.products ?? []).find((x) => x.name === pv.nombre) ?? {};
-                                return `Equipo, esta semana nuestro objetivo de venta es ${pv.nombre}.\n\n\xbfPara qui\xe9n? ${fp.para_quien || "[escribe aqu\xed los signos de piel y/o la edad]"}\n\xbfPara qu\xe9? ${fp.para_que || "[escribe aqu\xed el resultado esperado]"}\nModo de empleo: ${fp.modo_empleo || "[escribe aqu\xed c\xf3mo se usa]"}${fp.formula ? `\nF\xf3rmula: ${fp.formula}` : ""}\n\nMirad la piel de la clienta durante el tratamiento. Si veis alguno de esos signos, preguntadle si se ha dado cuenta y hacedle la recomendaci\xf3n hablando de resultados en su piel. No olvid\xe9is explicarle el modo de empleo cuando haya dicho que s\xed.${lz.length ? `\n\nAdem\xe1s, esta semana tenemos lanzamiento: ${lz.map((x) => x.nombre).join(" y ")}. Si encaja con la clienta, cont\xe1dselo y ofrec\xe9dselo para su pr\xf3xima cita.` : ""}${frq ? `\n\nEsta semana promocionad tambi\xe9n nuestra franja con ventaja: ${frq.fr}. Ofrec\xe9dsela al cobrar a las clientas que puedan venir en ese horario para su pr\xf3xima cita.` : ""}`;
+                                return `Equipo, esta semana nuestro objetivo de venta es ${pv.nombre}.\n\n\xbfPara qui\xe9n? ${fp.para_quien || "[escribe aqu\xed los signos de piel y/o la edad]"}\n\xbfPara qu\xe9? ${fp.para_que || "[escribe aqu\xed el resultado esperado]"}\nModo de empleo: ${fp.modo_empleo || "[escribe aqu\xed c\xf3mo se usa]"}${fp.formula ? `\nF\xf3rmula: ${fp.formula}` : ""}\n\nMirad la piel de la clienta durante el tratamiento. Si veis alguno de esos signos, preguntadle si se ha dado cuenta y hacedle la recomendaci\xf3n hablando de resultados en su piel. No olvid\xe9is explicarle el modo de empleo cuando haya dicho que s\xed.${lz.length ? `\n\nAdem\xe1s, esta semana tenemos lanzamiento: ${lz.map((x) => x.nombre).join(" y ")}. Si encaja con la clienta, cont\xe1dselo y ofrec\xe9dselo para su pr\xf3xima cita.` : ""}${lz.length ? `\n\nLas clientas VIP vienen a probarlo en preestreno a mitad de precio: al terminar el tratamiento, presentadles el bono.` : ""}${pdo.length ? `\n\nEsta semana impulsamos tambi\xe9n ${pdo.map((x) => x.nombre).join(" y ")}, que tiene poca agenda. Si encaja con la clienta, recomend\xe1dselo para su pr\xf3xima cita.` : ""}${frq ? `\n\nEsta semana promocionad tambi\xe9n nuestra franja con ventaja: ${frq.fr}. Ofrec\xe9dsela al cobrar a las clientas que puedan venir en ese horario para su pr\xf3xima cita.` : ""}${ptOf ? `\n\nEsta semana tenemos en Para Ti ${ptOf}. Los huecos est\xe1n marcados en la agenda: si una clienta llama por la oferta, es para esos horarios.` : ""}`;
                               })(),
                             );
                           }
