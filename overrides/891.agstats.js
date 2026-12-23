@@ -85,7 +85,7 @@ __d(
       (e.agendaFacts = function (t, a) {
         return {
           ok: {
-            agenda_saturada: t.served >= 10 && ((t.fillPct >= 85 && null != t.perHour && t.perHour >= t.hourGoal) || (null != t.leadDays && t.leadDays > 14)),
+            agenda_saturada: t.served >= 10 && ((t.fillPct >= 85 && null != t.perHour && t.perHour >= t.hourGoal) || (null != t.leadDays && t.leadDays > 7)),
             agenda_punta_margen: t.served >= 10 && t.peakLowMarginPct >= 30,
             agenda_anulaciones: t.served >= 10 && t.cancelPct > 8,
             agenda_antelacion: t.served >= 10 && null != t.leadDays && t.leadDays < 3,

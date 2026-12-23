@@ -13,7 +13,9 @@ __d(
                 title: MU9.title.replace("{espera}", "18"),
                 stx: { espera: 18, excesoSem: 4 },
               }
-            : l0;
+            : l0 && "agenda_saturada" === l0.trigger_key && !(e.fillPct >= 85 && e.perHour >= e.hourGoal) && (e.leadDays ?? 0) <= 7 * (UCX.center?.espera_max_semanas ?? 1)
+              ? null
+              : l0;
         const j = null != e.perHour && e.perHour >= e.hourGoal,
           _y = [
             ["Clientas atendidas", `${e.served}/${e.possible}`],

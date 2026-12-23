@@ -196,6 +196,9 @@ __d(
           PH = ST.perHour ?? 50,
           CN = (ST.cancels ?? 0) + (ST.noShows ?? 0),
           ESP = ST.espera ?? ST.leadDays ?? 0,
+          EMS = CK?.espera_max_semanas ?? 1,
+          EMX = 7 * EMS,
+          EMT = 1 === EMS ? "una semana" : `${EMS} semanas`,
           DO = CK?.days_open ?? 6,
           EM = (T ?? []).filter((q) => !q.is_owner && !1 !== q.active && (q.hours_week ?? 0) > 0),
           CH = EM.length ? EM.reduce((a9, q) => a9 + ((q.salary_gross ?? 1300) * (q.payments ?? 14) * (1 + (q.ss_company_pct ?? 31) / 100)) / ((q.hours_week ?? 40) * 52), 0) / EM.length : 13,
@@ -206,7 +209,7 @@ __d(
           })(),
           AMP = (() => {
             const hDia = (ST.served ?? 0) / (4.3 * DO),
-              acu = Math.round(Math.max(0, ESP - 7) * hDia),
+              acu = Math.round(Math.max(0, ESP - EMX) * hDia),
               exc = Math.round(ST.excesoSem ?? 0),
               mg = (1 - PRD9 / 100) * PH,
               hEq = Math.round(EM.length * 1.8),
@@ -450,10 +453,10 @@ __d(
                     children: [
                       (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Ampliar horas: el c\xe1lculo" }),
                       ...[
-                        ["1 \xb7 D\xf3nde est\xe1s", `Tus clientas esperan ${ESP} d\xedas: ${Math.max(0, ESP - 7)} d\xedas m\xe1s de la semana que como mucho deber\xedan esperar. Son unas ${AMP.acu} h de citas acumuladas${AMP.exc ? `, y cada semana entran unas ${AMP.exc} h m\xe1s de las que pod\xe9is atender, as\xed que la espera sigue creciendo` : ""}.`],
-                        ["2 \xb7 Lo que necesitas", AMP.exc ? `Para que la espera no pase nunca de una semana necesitas siempre ${AMP.exc} h m\xe1s a la semana, y alguna m\xe1s mientras se quitan las ${AMP.acu} h acumuladas.` : `Tus horas ya cubren lo que entra cada semana: solo hay que quitar las ${AMP.acu} h acumuladas. Despu\xe9s la espera se queda en una semana.`],
-                        ["3 \xb7 Con horas extra de tu equipo", `Tu equipo puede hacer unas ${AMP.hEq} h extra a la semana (m\xe1ximo legal: 80 h al a\xf1o por persona). ${AMP.wEx ? `La espera baja a una semana en ${AMP.wEx} semanas. Te deja ${(0, b9.eur)(AMP.bEx)} al mes mientras baja y ${(0, b9.eur)(AMP.bExD)} al mes despu\xe9s, pagando la hora extra a ${(0, b9.eur)(Math.round(1.25 * CH))}.` : "No alcanza: no cubre ni lo que entra de m\xe1s cada semana."}`],
-                        ...(AMP.mj ? [["4 \xb7 Con una persona a media jornada", `20 h a la semana te cuestan ${(0, b9.eur)(AMP.cMj)} al mes con Seguridad Social. Junto con las horas extra, la espera baja a una semana en ${AMP.wMj ?? "\u2014"} semanas. Te deja ${(0, b9.eur)(AMP.bMj)} al mes mientras baja y ${(0, b9.eur)(AMP.bMjD)} al mes despu\xe9s.`]] : []),
+                        ["1 \xb7 D\xf3nde est\xe1s", `Tus clientas esperan ${ESP} d\xedas: ${Math.max(0, ESP - EMX)} d\xedas m\xe1s de ${EMT}, lo m\xe1ximo que quieres que esperen. Son unas ${AMP.acu} h de citas acumuladas${AMP.exc ? `, y cada semana entran unas ${AMP.exc} h m\xe1s de las que pod\xe9is atender, as\xed que la espera sigue creciendo` : ""}.`],
+                        ["2 \xb7 Lo que necesitas", AMP.exc ? `Para que la espera no pase nunca de ${EMT} necesitas siempre ${AMP.exc} h m\xe1s a la semana, y alguna m\xe1s mientras se quitan las ${AMP.acu} h acumuladas.` : `Tus horas ya cubren lo que entra cada semana: solo hay que quitar las ${AMP.acu} h acumuladas. Despu\xe9s la espera se queda en ${EMT}.`],
+                        ["3 \xb7 Con horas extra de tu equipo", `Tu equipo puede hacer unas ${AMP.hEq} h extra a la semana (m\xe1ximo legal: 80 h al a\xf1o por persona). ${AMP.wEx ? `La espera baja a ${EMT} en ${AMP.wEx} semanas. Te deja ${(0, b9.eur)(AMP.bEx)} al mes mientras baja y ${(0, b9.eur)(AMP.bExD)} al mes despu\xe9s, pagando la hora extra a ${(0, b9.eur)(Math.round(1.25 * CH))}.` : "No alcanza: no cubre ni lo que entra de m\xe1s cada semana."}`],
+                        ...(AMP.mj ? [["4 \xb7 Con una persona a media jornada", `20 h a la semana te cuestan ${(0, b9.eur)(AMP.cMj)} al mes con Seguridad Social. Junto con las horas extra, la espera baja a ${EMT} en ${AMP.wMj ?? "\u2014"} semanas. Te deja ${(0, b9.eur)(AMP.bMj)} al mes mientras baja y ${(0, b9.eur)(AMP.bMjD)} al mes despu\xe9s.`]] : []),
                       ].map(([h9, t9], k9) =>
                         (0, C.jsxs)(u.default, { style: { marginTop: 14, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 14, children: h9 }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 4, lineHeight: 19 }, children: t9 })] }, "c" + k9),
                       ),

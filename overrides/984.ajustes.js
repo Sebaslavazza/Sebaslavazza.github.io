@@ -133,6 +133,12 @@ __d(
                   value: z.seats ?? 1,
                   onChange: (e) => A({ seats: e }),
                 }),
+                (0, b.jsx)(u.NumField, {
+                  label: "Semanas que, como mucho, quieres que tus clientas esperen para una cita",
+                  value: z.espera_max_semanas ?? 1,
+                  onChange: (e) => A({ espera_max_semanas: Math.max(1, e || 1) }),
+                }),
+                (0, b.jsx)(u.T, { size: 12, color: f.C.muted, style: { marginTop: -4, marginBottom: 8 }, children: "Te recomendamos no m\xe1s de 2: si esperan m\xe1s, muchas se van a otro centro. T\xfa decides." }),
                 (0, b.jsx)(n.default, {
                   style: { paddingVertical: 12 },
                   children: (0, b.jsxs)(u.T, { w: "medium", size: 15, children: ["Tus precios llevan ", k.name, " (", k.pct, " %)"] }),
@@ -291,6 +297,7 @@ __d(
                         city: z.city,
                         phone: z.phone ?? null,
                         booking_url: z.booking_url ?? null,
+                        espera_max_semanas: z.espera_max_semanas ?? 1,
                         season_treatments: z.season_treatments ?? null,
                         seats: z.seats,
                         hours: z.hours,
