@@ -45,7 +45,8 @@ __d(
       D = _r(_d[30]),
       I = _r(_d[31]),
       $ = _r(_d[32]),
-      TI = _r(_d[33]);
+      TI = _r(_d[33]),
+      SL9 = _r(_d[34]);
     const _ = {
         koibox: "https://app.koibox.cloud",
         booksy: "https://booksy.com/biz",
@@ -79,6 +80,7 @@ __d(
         ue = (0, b.title)(re, oe),
         pe = (0, v.params)(B),
         he = (0, f.useAppointments)(ce.from, ce.to).rows,
+        GNR = (0, SL9.ganadoRentia)(B, he, ce.from, ce.to, 1),
         me = (0, f.useAppointments)(ce.prevFrom, ce.prevTo).rows,
         [ge, fe] = (0, o.useState)("prev"),
         be = v.yearBack,
@@ -1184,6 +1186,14 @@ __d(
                             style: { marginTop: 2 },
                             children: "Acciones clave de hoy para aumentar tu rentabilidad",
                           }),
+                          GNR.total > 0
+                            ? (0, $.jsxs)(C.T, {
+                                size: 13,
+                                w: "bold",
+                                style: { marginTop: 4 },
+                                children: ["Este mes Rentia te ha ayudado a ganar +", (0, D.eur)(GNR.total)],
+                              })
+                            : null,
                           !1
                             ? (0, $.jsxs)(d.default, {
                                 style: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10 },
@@ -1905,7 +1915,16 @@ __d(
                 }
               : null,
             onClose: () => (ur(!1), setSq(null)),
-            onSent: () => (hr(!0), Sq?.paraTi && UCh?.({ para_ti: Sq.paraTi }), Sq?.area && Ur(Sq.area)),
+            onSent: (n9, rc9) => (
+              hr(!0),
+              Sq?.paraTi &&
+                UCh?.({
+                  para_ti: Sq.paraTi,
+                  para_ti_hist: [...(B?.para_ti_hist ?? []).filter((p9) => !Sq.paraTi.some((q9) => q9.date === p9.date && q9.start === p9.start && q9.emp === p9.emp)), ...Sq.paraTi],
+                }),
+              rc9?.phone && "clientas" === Sq?.area && UCh?.({ envios: [...(B?.envios ?? []), { fecha: (0, b.iso)(je), phone: rc9.phone, nombre: rc9.name, motivo: rc9.motivo ?? null }] }),
+              Sq?.area && Ur(Sq.area)
+            ),
           }),
         ],
       });
@@ -1937,6 +1956,6 @@ __d(
   916,
   [
     868, 867, 11, 209, 457, 470, 194, 118, 26, 298, 290, 263, 866, 885, 887, 870, 886, 296, 914, 261, 869, 917, 907, 877, 876, 918, 909,
-    908, 287, 883, 896, 919, 6, 289,
+    908, 287, 883, 896, 919, 6, 289, 892,
   ],
 );

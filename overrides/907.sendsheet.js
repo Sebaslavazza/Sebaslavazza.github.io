@@ -27,7 +27,7 @@ __d(
           Sel = e.recipients.map((r, i) => i).filter((i) => !Xo[i]),
           B = Sel.filter((i) => R[i]).length,
           V = async (n) => {
-            ((0, u.tap)(), await (0, c.openOne)(T, e.recipients[n], e.templates ? Tm[e.recipients[n].motivo] ?? "" : z, H), k((e) => ({ ...e, [n]: !0 })), x?.(1));
+            ((0, u.tap)(), await (0, c.openOne)(T, e.recipients[n], e.templates ? Tm[e.recipients[n].motivo] ?? "" : z, H), k((e) => ({ ...e, [n]: !0 })), x?.(1, e.recipients[n]));
           };
         return (0, f.jsxs)(t.default, {
           visible: !0,
