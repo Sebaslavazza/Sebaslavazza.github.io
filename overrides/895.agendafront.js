@@ -9,12 +9,13 @@ __d(
           l = MU9
             ? {
                 ...MU9,
-                muestra: `MUESTRA PARA REVISAR \xb7 AGENDA ${"agenda_saturada" === MU9.trigger_key ? 1 : 2} DE 17 \xb7 DATOS DE EJEMPLO`,
-                title: MU9.title.replace("{espera}", "18").replace("{perHour}", "38 \u20ac").replace("{hourGoal}", "50 \u20ac"),
+                muestra: `MUESTRA PARA REVISAR \xb7 AGENDA ${{ agenda_saturada: 1, agenda_llena_poco: 2, agenda_punta_margen: 3 }[MU9.trigger_key] ?? ""} DE 17 \xb7 DATOS DE EJEMPLO`,
+                title: MU9.title.replace("{espera}", "18").replace("{perHour}", "38 \u20ac").replace("{hourGoal}", "50 \u20ac").replace("{pct}", "45 %"),
                 stx: {
                   espera: 18,
                   excesoSem: 4,
                   hourGoal: 50,
+                  peakLowMarginPct: 45,
                   durRes: { "limpieza facial profunda": { n: 70, min: 70 * 75 }, "facial antiedad con radiofrecuencia": { n: 32, min: 32 * 75 }, "pedicura completa": { n: 45, min: 45 * 70 }, "manicura semipermanente": { n: 120, min: 120 * 45 } },
                 },
               }

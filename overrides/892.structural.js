@@ -83,7 +83,7 @@ __d(
         }
         return { ok: n, vars: s };
       }),
-      (_e.MUESTRA_AGENDA = "agenda_llena_poco"),
+      (_e.MUESTRA_AGENDA = "agenda_punta_margen"),
       // Lo que ha ganado el centro gracias a Rentia: solo con datos que se pueden rastrear.
       (_e.ganadoRentia = function (ce, ap, desde, hasta, meses) {
         const out = { agenda: 0, cabina: 0, venta: 0, aparatologia: 0, equipo: 0, facturacion: 0 };
@@ -212,10 +212,30 @@ __d(
         area: "agenda",
         trigger_key: "agenda_punta_margen",
         priority: 10,
-        title: "Tus horas m\xe1s llenas se van en tratamientos que dejan poco",
-        action: "Lleva los tratamientos que dejan poco a una franja en tus horas flojas.",
-        button_label: "Crear franja con ventaja",
-        action_kind: "franja",
+        title: "En tus horas punta, el {pct} del tiempo se va en tratamientos que dejan poco",
+        why: "Las clientas reservan cuando quieren y nadie ordena qu\xe9 va a cada hora. Adem\xe1s, hay tratamientos de poco margen en el centro.",
+        action: "Elige c\xf3mo arreglarlo:",
+        options: [
+          {
+            calc: "puntaA",
+            label: "Horas de m\xe1s demanda solo para los tratamientos que m\xe1s dejan",
+            action_kind: "reglas",
+            button_label: "Ver horas y tratamientos",
+          },
+          {
+            calc: "flojasC",
+            label: "Llevar los de poco margen a las horas flojas",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: los tratamientos de poco margen ({tipoC}) los ofrecemos en las horas m\xe1s tranquilas ({horasBD}). Si una clienta los pide en otra hora, proponedle primero esas.",
+          },
+          {
+            calc: "rehacer",
+            label: "Ajustar costes o subir precios de los de poco margen",
+            action_kind: "rehacer",
+            button_label: "Ver precios para llegar al objetivo",
+          },
+        ],
       },
       {
         area: "agenda",

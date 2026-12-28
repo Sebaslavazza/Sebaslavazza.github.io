@@ -275,6 +275,7 @@ __d(
             ampliar: () => Math.max(AMP.bExD, AMP.mj ? AMP.bMjD : 0, 0),
             precios: () => ((ST.served ?? 0) * PH * PCT) / 100,
             rehacer: () => ((ST.served ?? 0) / 3) * PH * 0.1,
+            flojasC: () => CALC.puntaA() * 0.6,
             complemento: () => (CMP.length ? (ST.served ?? 0) * 0.08 * (CMP.reduce((a9, q) => a9 + (q.price ?? 0), 0) / CMP.length) : 0),
             duraciones: () => (DRL.reduce((a9, x9) => a9 + x9.gana, 0) / 60) * PH * 0.5,
             fidelidad: () => (ST.served ?? 0) * 0.05 * 35,
@@ -301,7 +302,11 @@ __d(
             return out.map(([a9, b9]) => `de ${a9} a ${b9} h`).join(", ") || "ninguna";
           },
           DUR = (() => {
-            const l9 = (CS2 ?? []).filter((q) => q.duration_min);
+            // duraci\xf3n media ponderada por las citas reales: pesa m\xe1s lo que m\xe1s se reserva
+            const l9 = (CS2 ?? []).filter((q) => q.duration_min && !q.archived),
+              dr = ST.durRes ?? {},
+              w9 = l9.reduce((a9, q) => a9 + (dr[q.service_key]?.n ?? 0), 0);
+            if (w9 > 0) return Math.round(l9.reduce((a9, q) => a9 + q.duration_min * (dr[q.service_key]?.n ?? 0), 0) / w9 / 5) * 5;
             return l9.length ? Math.round(l9.reduce((a9, q) => a9 + q.duration_min, 0) / l9.length / 5) * 5 : 45;
           })(),
           PRD = (() => {
@@ -315,7 +320,9 @@ __d(
                 message_template: e1.message_template
                   .replace("{duracion}", String(DUR))
                   .replace("{horasAD}", hTxt(HRS.ad))
-                  .replace("{tipoA}", TRS.a.map((q) => q.label).join(", ").toLowerCase() || "los de m\xe1s margen"),
+                  .replace("{tipoA}", TRS.a.map((q) => q.label).join(", ").toLowerCase() || "los de m\xe1s margen")
+                  .replace("{tipoC}", TRS.c.map((q) => q.label).join(", ").toLowerCase() || "los de menos margen")
+                  .replace("{horasBD}", hTxt(HRS.bd.length ? HRS.bd : [...(e0.ctx?.slots ?? [])].sort((a9, b9) => a9.pct - b9.pct).slice(0, 2).sort((a9, b9) => a9.h - b9.h))),
               }
             : e1,
           DETX = {
