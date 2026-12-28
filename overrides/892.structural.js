@@ -193,11 +193,11 @@ __d(
             button_label: "Ver complementos",
           },
           {
-            calc: "duraciones",
-            label: "Ajustar las duraciones de los tratamientos",
-            detail: "Si un tratamiento se reserva m\xe1s largo de lo que dura de verdad, pierdes ese tiempo en cada cita.",
-            action_kind: "duraciones",
-            button_label: "Ver duraciones",
+            calc: "huecos",
+            label: "Ajustar el uso de la agenda: eliminar huecos vac\xedos entre citas",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: al dar la cita, recordad que en los horarios ya tenemos calculado el tiempo de entrada y el de salida, as\xed que no dej\xe9is huecos de menos de {duracion} minutos entre una cita y otra.",
           },
           {
             calc: "puntaA",

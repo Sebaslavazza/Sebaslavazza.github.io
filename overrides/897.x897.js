@@ -180,7 +180,7 @@ __d(
       }),
       (_e.StructuralCard = function ({ idea: e0, style: y }) {
         const j = (0, c.useRouter)(),
-          { employees: T, center: CK, updateCenter: UC, costs: CS2, saveService: SVS, setServiceArchived: ARC } = (0, h.useCenter)(),
+          { employees: T, center: CK, updateCenter: UC, costs: CS2, saveService: SVS, setServiceArchived: ARC, equipment: EQ9 } = (0, h.useCenter)(),
           [ED, SED] = (0, t.useState)(null),
           [FS, SFS] = (0, t.useState)(null),
           [_, S] = (0, t.useState)(null),
@@ -194,7 +194,8 @@ __d(
           [RH, SRH] = (0, t.useState)(!1),
           [NP, SNP] = (0, t.useState)({}),
           [CPM, SCPM] = (0, t.useState)(!1),
-          [DUS, SDUS] = (0, t.useState)(!1);
+          [DUS, SDUS] = (0, t.useState)(!1),
+          [CPS, SCPS] = (0, t.useState)(null);
         if (!e0) return null;
         const e1 = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const ST = e0.ctx?.st ?? {},
@@ -241,15 +242,17 @@ __d(
               n9 = Math.ceil(l9.length / 3);
             return { a: l9.slice(0, n9), b: l9.slice(n9, l9.length - n9), c: l9.slice(l9.length - n9) };
           })(),
-          CMP =
-            (CS2 ?? []).filter((q) => q.complemento && !q.archived).length
-              ? (CS2 ?? []).filter((q) => q.complemento && !q.archived).map((q) => ({ label: q.label, min: q.duration_min, price: q.price, objetivo: q.complemento.objetivo ?? "" }))
-              : CK?.demo
-                ? [
-                    { label: "Presoterapia express", min: 15, price: 18, objetivo: "piernas cansadas, inflamaci\xf3n, celulitis acuosa" },
-                    { label: "Radiofrecuencia contorno de ojos", min: 10, price: 20, objetivo: "bolsas, ojeras y flacidez del p\xe1rpado" },
-                  ]
-                : [],
+          CMP0 = (EQ9 ?? []).flatMap((e9) => (e9.minis ?? []).map((q) => ({ label: `${e9.name} \xb7 ${q.objetivo}`, aparato: e9.name, min: q.min, price: q.precio, objetivo: q.objetivo }))),
+          CMP = CMP0.length
+            ? CMP0
+            : CK?.demo
+              ? [
+                  { label: "Presoterapia \xb7 piernas cansadas", aparato: "Presoterapia", min: 15, price: 18, objetivo: "piernas cansadas, inflamaci\xf3n, celulitis acuosa" },
+                  { label: "Radiofrecuencia \xb7 contorno de ojos", aparato: "Radiofrecuencia", min: 10, price: 20, objetivo: "bolsas, ojeras y flacidez del p\xe1rpado" },
+                  { label: "L\xe1ser de diodo \xb7 zona peque\xf1a", aparato: "L\xe1ser de diodo", min: 10, price: 20, objetivo: "bozo, axilas o l\xednea alba" },
+                ]
+              : [],
+          CSEL = CPS ?? CMP.map((q, k9) => k9),
           DRL = (CS2 ?? [])
             .filter((q) => q.duration_min && ST.durRes?.[q.service_key])
             .map((q) => {
@@ -443,26 +446,44 @@ __d(
                     children: [
                       (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Complementos de 10\u201315 min" }),
                       (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Mini-servicios con aparato para algo concreto que a la clienta le interese. El equipo los ofrece al terminar su tratamiento, sin insistir y solo si la agenda deja ese tiempo libre." }),
+                      (0, C.jsx)(f.T, { size: 13, w: "bold", style: { marginTop: 10 }, children: "Marca los que quieres que ofrezca el equipo:" }),
                       ...CMP.map((q, k9) =>
-                        (0, C.jsxs)(u.default, { style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 15, children: `${q.label} \xb7 ${q.min} min \xb7 ${(0, b9.eur)(q.price ?? 0)}` }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3 }, children: `Para: ${q.objetivo}` })] }, "cp" + k9),
+                        (0, C.jsxs)(
+                          o.default,
+                          {
+                            onPress: () => ((0, f.tap)(), SCPS(CSEL.includes(k9) ? CSEL.filter((z9) => z9 !== k9) : [...CSEL, k9])),
+                            style: { marginTop: 8, backgroundColor: CSEL.includes(k9) ? "#fff" : x.C.surface, borderRadius: 14, padding: 12, borderWidth: 1.5, borderColor: CSEL.includes(k9) ? x.C.agendaInk : "transparent", flexDirection: "row", gap: 10 },
+                            children: [
+                              (0, C.jsx)(f.T, { w: "bold", size: 14, color: x.C.agendaInk, children: CSEL.includes(k9) ? "\u2713" : "\u25cb" }),
+                              (0, C.jsxs)(u.default, {
+                                style: { flex: 1 },
+                                children: [
+                                  (0, C.jsx)(f.T, { w: "bold", size: 15, children: `${q.aparato} \xb7 ${q.min} min \xb7 ${(0, b9.eur)(q.price ?? 0)} extra` }),
+                                  (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3 }, children: `Para: ${q.objetivo}` }),
+                                ],
+                              }),
+                            ],
+                          },
+                          "cp" + k9,
+                        ),
                       ),
-                      CMP.length ? null : (0, C.jsx)(f.T, { size: 14, style: { marginTop: 14, lineHeight: 20 }, children: "A\xfan no tienes complementos. Cr\xe9alos en Tratamientos marcando \xabComplemento de 10\u201315 min\xbb y su objetivo." }),
+                      CMP.length ? null : (0, C.jsx)(f.T, { size: 14, style: { marginTop: 14, lineHeight: 20 }, children: "A\xfan no tienes mini-servicios. Cr\xe9alos en Mi centro \u203a Aparatolog\xeda, en cada aparato: \xabMini-servicios de 10\u201315 min\xbb." }),
                       (0, C.jsx)(o.default, {
                         onPress: () => {
                           (0, f.tap)();
-                          if (!CMP.length) return void (SCPM(!1), j.push("/servicios"));
+                          if (!CMP.length) return void (SCPM(!1), j.push("/aparatos"));
                           SCPM(!1);
                           const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
                           P({
                             title: "Mensaje al equipo",
                             sub: "Puedes cambiar el texto antes de enviarlo.",
                             recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })),
-                            template: `Equipo: tenemos complementos de aparatolog\xeda para ofrecer al terminar el tratamiento, solo si a la clienta le interesa y la agenda deja ese tiempo:\n${CMP.map((q) => `- ${q.label} (${q.min} min, ${(0, b9.eur)(q.price ?? 0)}): ${q.objetivo}.`).join("\n")}\nSi la clienta os comenta algo de esto, contadle que lo tenemos. Sin insistir.`,
+                            template: `Equipo: tenemos complementos de aparatolog\xeda para ofrecer al terminar el tratamiento, solo si a la clienta le interesa y la agenda deja ese tiempo:\n${CMP.filter((q, k9) => CSEL.includes(k9)).map((q) => `- ${q.aparato} (${q.min} min, ${(0, b9.eur)(q.price ?? 0)} extra): ${q.objetivo}.`).join("\n")}\nSi la clienta os comenta algo de esto, contadle que lo tenemos. Sin insistir.`,
                           });
                           w(!0);
                         },
                         style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
-                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: CMP.length ? "Enviar al equipo" : "Ir a Tratamientos" }),
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: CMP.length ? "Enviar al equipo" : "Ir a Aparatolog\xeda" }),
                       }),
                     ],
                   }),
