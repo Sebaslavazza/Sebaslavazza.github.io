@@ -90,9 +90,8 @@ __d(
               ? (0, u.jsxs)(n.default, {
                   style: { marginBottom: 12 },
                   children: [
-                    (0, u.jsx)(l.T, { w: "bold", size: 15, children: `Gracias a Rentia has ganado +${eur9(GN9.total)} ${TXT9}` }),
                     (0, u.jsx)(n.default, {
-                      style: { flexDirection: "row", gap: 6, marginTop: 8 },
+                      style: { flexDirection: "row", gap: 6 },
                       children: [["mes", "Mes"], ["trim", "Trim."], ["ano", "A\xf1o"]].map(([k9, t9]) =>
                         (0, u.jsx)(
                           o.default,
@@ -145,8 +144,8 @@ __d(
                       children: [
                         (0, u.jsx)(l.T, { w: "bold", size: 15, children: i }),
                         (0, u.jsx)(l.T, { size: 13, color: c.C.muted, style: { marginTop: 2 }, children: s }),
-                        GN9[t] > 0
-                          ? (0, u.jsx)(l.T, { size: 13, w: "bold", color: c.C.up, style: { marginTop: 3 }, children: `${"facturacion" === t ? "Total gracias a Rentia" : "Gracias a Rentia"}: +${eur9(GN9[t])} ${TXT9}` })
+                        "facturacion" !== t && GN9[t] > 0
+                          ? (0, u.jsx)(l.T, { size: 13, w: "bold", color: c.C.up, style: { marginTop: 3 }, children: `+${eur9(GN9[t])} ${TXT9} gracias a Rentia` })
                           : null,
                       ],
                     }),
