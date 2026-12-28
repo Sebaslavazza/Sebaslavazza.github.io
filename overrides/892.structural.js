@@ -188,9 +188,8 @@ __d(
           {
             calc: "rehacer",
             label: "Rehacer los tratamientos de poco margen",
-            action_kind: "ir",
-            button_label: "Revisar tratamientos",
-            target: "/servicios",
+            action_kind: "rehacer",
+            button_label: "Ver precios para llegar al objetivo",
           },
           {
             calc: "puntaA",

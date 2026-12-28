@@ -180,7 +180,7 @@ __d(
       }),
       (_e.StructuralCard = function ({ idea: e0, style: y }) {
         const j = (0, c.useRouter)(),
-          { employees: T, center: CK, updateCenter: UC, costs: CS2 } = (0, h.useCenter)(),
+          { employees: T, center: CK, updateCenter: UC, costs: CS2, saveService: SVS, setServiceArchived: ARC } = (0, h.useCenter)(),
           [ED, SED] = (0, t.useState)(null),
           [FS, SFS] = (0, t.useState)(null),
           [_, S] = (0, t.useState)(null),
@@ -189,7 +189,10 @@ __d(
           [z, P] = (0, t.useState)(null),
           [OI, SOI] = (0, t.useState)(null),
           [CAL, SCAL] = (0, t.useState)(!1),
-          [RG, SRG] = (0, t.useState)(!1);
+          [RG, SRG] = (0, t.useState)(!1),
+          [PM0, SPM] = (0, t.useState)(null),
+          [RH, SRH] = (0, t.useState)(!1),
+          [NP, SNP] = (0, t.useState)({});
         if (!e0) return null;
         const e1 = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const ST = e0.ctx?.st ?? {},
@@ -256,6 +259,14 @@ __d(
             return v9 > 0 ? Math.round(v9 / 10) * 10 : null;
           }),
           BEST = EST.reduce((bi, v9, k) => (null != v9 && (bi < 0 || v9 > EST[bi]) ? k : bi), -1),
+          PM = PM0 ?? CK?.reglas_horario?.permitidos ?? TRS.a.map((q) => q.key),
+          GOAL = ST.hourGoal ?? 50,
+          RHL = (CS2 ?? [])
+            .filter((q) => q.price && q.duration_min && TRS.c.some((c9) => c9.key === q.service_key))
+            .map((q) => {
+              const mh = ((q.price - (q.material_cost ?? 0) - (q.disposables_cost ?? 0)) / q.duration_min) * 60;
+              return { q, mh, np: Math.ceil(q.price + (Math.max(0, GOAL - mh) * q.duration_min) / 60) };
+            }),
           hTxt = (arr) => {
             const out = [];
             for (const q of arr) {
@@ -362,6 +373,7 @@ __d(
                     if (((0, f.tap)(), "franja" === O)) return void openF();
                     if ("calculo" === O) return void SCAL(!0);
                     if ("reglas" === O) return void SRG(!0);
+                    if ("rehacer" === O) return void SRH(!0);
                     if ("ir" === O && e.target) j.push(e.target);
                     else {
                       if ("equipo" === O) {
@@ -393,6 +405,72 @@ __d(
                 })
               : null,
             (0, C.jsx)(l.default, {
+              visible: RH,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => SRH(!1),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => SRH(!1),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
+                  children: (0, C.jsxs)(s.default, {
+                    keyboardShouldPersistTaps: "handled",
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Tus tratamientos de poco margen" }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: `Tu objetivo es que cada hora te deje ${(0, b9.eur)(GOAL)}. Este es el precio que necesitar\xeda cada uno para llegar. Si lo subes, c\xe1mbiale tambi\xe9n el nombre y los pasos para que la clienta lo vea como un tratamiento nuevo.` }),
+                      ...RHL.map(({ q, mh, np }) =>
+                        (0, C.jsxs)(
+                          u.default,
+                          {
+                            style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 },
+                            children: [
+                              (0, C.jsx)(f.T, { w: "bold", size: 15, children: q.label }),
+                              (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 2 }, children: `Ahora ${(0, b9.eur)(q.price)} \xb7 te deja ${(0, b9.eur)(Math.round(mh))}/h \xb7 para llegar: ${(0, b9.eur)(np)}` }),
+                              (0, C.jsxs)(u.default, {
+                                style: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 8 },
+                                children: [
+                                  (0, C.jsx)(d.default, {
+                                    value: String(NP[q.service_key] ?? np),
+                                    onChangeText: (v9) => SNP({ ...NP, [q.service_key]: v9.replace(/[^0-9.,]/g, "") }),
+                                    keyboardType: "decimal-pad",
+                                    style: { width: 80, backgroundColor: "#fff", borderRadius: 10, padding: 8, fontSize: 15, color: x.C.text },
+                                  }),
+                                  (0, C.jsx)(f.T, { size: 14, children: "\u20ac" }),
+                                  (0, C.jsx)(o.default, {
+                                    onPress: async () => {
+                                      (0, f.tap)();
+                                      const pr9 = Number(String(NP[q.service_key] ?? np).replace(",", "."));
+                                      pr9 > 0 && (await SVS({ ...q, price: pr9 }), SNP({ ...NP, [q.service_key]: "\u2713" }));
+                                    },
+                                    style: { backgroundColor: x.C.agendaInk, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
+                                    children: (0, C.jsx)(f.T, { w: "bold", size: 13, color: "#fff", children: "Guardar precio" }),
+                                  }),
+                                  (0, C.jsx)(o.default, {
+                                    onPress: async () => ((0, f.tap)(), await ARC(q.service_key, !0)),
+                                    style: { paddingHorizontal: 8, paddingVertical: 7 },
+                                    children: (0, C.jsx)(f.T, { size: 13, color: x.C.low, children: "Quitar" }),
+                                  }),
+                                ],
+                              }),
+                            ],
+                          },
+                          q.service_key,
+                        ),
+                      ),
+                      RHL.length ? null : (0, C.jsx)(f.T, { size: 14, style: { marginTop: 14 }, children: "Todos tus tratamientos llegan ya al objetivo por hora." }),
+                      (0, C.jsx)(o.default, {
+                        onPress: () => (SRH(!1), w(!0)),
+                        style: { marginTop: 16, borderWidth: 1.5, borderColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 11, alignItems: "center" },
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: x.C.agendaInk, children: "Hecho" }),
+                      }),
+                    ],
+                  }),
+                }),
+              }),
+            }),
+            (0, C.jsx)(l.default, {
               visible: RG,
               transparent: !0,
               animationType: "slide",
@@ -405,29 +483,58 @@ __d(
                   style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
                   children: (0, C.jsxs)(s.default, {
                     children: [
-                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Horas de alta demanda para los tratamientos A" }),
-                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Rentia divide tu horario por lo que se llena y tus tratamientos por lo que te dejan por hora." }),
-                      ...[
-                        ["AD \xb7 Alta demanda (m\xe1s del 85 %)", hTxt(HRS.ad)],
-                        ["MD \xb7 Media demanda (65\u201385 %)", hTxt(HRS.md)],
-                        ["BD \xb7 Baja demanda (menos del 65 %)", hTxt(HRS.bd)],
-                        ["A \xb7 Alto margen", TRS.a.map((q) => `${q.label} (${(0, b9.eur)(Math.round(q.mh))}/h)`).join(", ") || "\u2014"],
-                        ["B \xb7 Margen medio", TRS.b.map((q) => q.label).join(", ") || "\u2014"],
-                        ["C \xb7 Bajo margen", TRS.c.map((q) => `${q.label} (${(0, b9.eur)(Math.round(q.mh))}/h)`).join(", ") || "\u2014"],
-                      ].map(([h9, t9], k9) =>
-                        (0, C.jsxs)(u.default, { style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 13, children: h9 }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3, lineHeight: 19 }, children: t9 })] }, "rg" + k9),
-                      ),
-                      (0, C.jsx)(f.T, { size: 13, w: "bold", style: { marginTop: 14, lineHeight: 19 }, children: "La regla: en las horas AD solo se reservan tratamientos A." }),
-                      (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 6, lineHeight: 17 }, children: "Rentia queda preparada para bloquear las reservas que no cumplan la regla y te avisa en la agenda si alguna se cuela. Para que el bloqueo funcione, tu programa de reservas tiene que permitir limitar tratamientos por horario; si no lo permite, esta mejora no se podr\xe1 aplicar en tus reservas." }),
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Tus horas de alta demanda" }),
+                      (0, C.jsx)(f.T, { w: "bold", size: 15, color: x.C.agendaInk, style: { marginTop: 6 }, children: hTxt(HRS.ad) }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Se llenan por encima del 85 %. Marca qu\xe9 tratamientos se pueden reservar en esas horas." }),
+                      (0, C.jsx)(u.default, {
+                        style: { flexDirection: "row", gap: 6, marginTop: 12 },
+                        children: [
+                          ["+++", "Alto margen", "Recomendado", TRS.a],
+                          ["++", "Margen medio", "Si hay hueco", TRS.b],
+                          ["\u2013", "Bajo margen", "Mejor en otras horas", TRS.c],
+                        ].map(([m9, t9, s9, l9], k9) =>
+                          (0, C.jsxs)(
+                            u.default,
+                            {
+                              style: { flex: 1, backgroundColor: x.C.surface, borderRadius: 14, padding: 8 },
+                              children: [
+                                (0, C.jsx)(f.T, { w: "bold", size: 16, color: 0 === k9 ? x.C.up : 1 === k9 ? x.C.agendaInk : x.C.low, children: m9 }),
+                                (0, C.jsx)(f.T, { w: "bold", size: 12, style: { marginTop: 2 }, children: t9 }),
+                                (0, C.jsx)(f.T, { size: 11, color: x.C.muted, style: { marginBottom: 6 }, children: s9 }),
+                                ...l9.map((q) => {
+                                  const on9 = PM.includes(q.key);
+                                  return (0, C.jsx)(
+                                    o.default,
+                                    {
+                                      onPress: () => ((0, f.tap)(), SPM(on9 ? PM.filter((z9) => z9 !== q.key) : [...PM, q.key])),
+                                      style: { marginTop: 4, borderRadius: 10, padding: 6, backgroundColor: on9 ? "#fff" : "transparent", borderWidth: 1.5, borderColor: on9 ? x.C.agendaInk : "rgba(0,0,0,0.08)" },
+                                      children: (0, C.jsx)(f.T, { size: 11, w: on9 ? "bold" : void 0, children: (on9 ? "\u2713 " : "") + q.label }),
+                                    },
+                                    q.key,
+                                  );
+                                }),
+                              ],
+                            },
+                            "col" + k9,
+                          ),
+                        ),
+                      }),
+                      (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 12, lineHeight: 17 }, children: "Rentia queda preparada para bloquear las reservas de los tratamientos no marcados en esas horas y te avisa en la agenda si alguna se cuela. Para que el bloqueo funcione, tu programa de reservas tiene que permitir limitar tratamientos por horario; si no lo permite, esta mejora no se podr\xe1 aplicar en tus reservas." }),
                       (0, C.jsx)(o.default, {
                         onPress: async () => {
                           (0, f.tap)();
-                          await UC({ reglas_horario: { ad: HRS.ad.map((q) => q.h), md: HRS.md.map((q) => q.h), bd: HRS.bd.map((q) => q.h), a: TRS.a.map((q) => q.key), b: TRS.b.map((q) => q.key), c: TRS.c.map((q) => q.key) } });
+                          const all9 = [...TRS.a, ...TRS.b, ...TRS.c];
+                          await UC({ reglas_horario: { ad: HRS.ad.map((q) => q.h), permitidos: PM, c: all9.filter((q) => !PM.includes(q.key)).map((q) => q.key) } });
                           SRG(!1);
                           const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
-                          P({ title: "Mensaje al equipo", sub: "Puedes cambiar el texto antes de enviarlo.", recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })), template: e.message_template ?? "" });
+                          P({
+                            title: "Mensaje al equipo",
+                            sub: "Puedes cambiar el texto antes de enviarlo.",
+                            recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })),
+                            template: `Equipo: las horas con m\xe1s demanda (${hTxt(HRS.ad)}) se reservan solo para: ${all9.filter((q) => PM.includes(q.key)).map((q) => q.label).join(", ").toLowerCase()}. El resto de tratamientos, en las dem\xe1s horas.`,
+                          });
                         },
-                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center", opacity: PM.length ? 1 : 0.5 },
                         children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Aplicar y avisar al equipo" }),
                       }),
                       CK?.reglas_horario
