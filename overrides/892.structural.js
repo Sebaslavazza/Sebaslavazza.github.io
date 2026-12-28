@@ -198,14 +198,6 @@ __d(
             button_label: "Ver horas y tratamientos",
             message_template: "Equipo: las horas con m\xe1s demanda ({horasAD}) se reservan a los tratamientos tipo A: {tipoA}. El resto de tratamientos, en las dem\xe1s horas.",
           },
-          {
-            calc: "fidelidad",
-            label: "Potenciar la venta de producto con una tarjeta de fidelidad",
-            detail: "Cada compra de producto suma un sello; con 10 sellos, un regalo. La clienta vuelve a comprar en el centro y no fuera.",
-            action_kind: "equipo",
-            button_label: "Enviar al equipo",
-            message_template: "Equipo: desde hoy, en cada compra de producto damos un sello en la tarjeta de fidelidad. Con 10 sellos, la clienta se lleva un regalo. Al cobrar, preguntad siempre si tiene su tarjeta y, si no, d\xe1dsela.",
-          },
         ],
       },
       {
