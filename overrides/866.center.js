@@ -372,6 +372,7 @@ __d(
                   escandallo: e.escandallo ?? null,
                   launch: e.launch ?? null,
                   campaign: e.campaign ?? null,
+                  complemento: e.complemento ?? null,
                   archived: !1,
                   suggested_by: "manual",
                 },

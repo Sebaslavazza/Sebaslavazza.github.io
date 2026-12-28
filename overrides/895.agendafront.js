@@ -11,7 +11,12 @@ __d(
                 ...MU9,
                 muestra: `MUESTRA PARA REVISAR \xb7 AGENDA ${"agenda_saturada" === MU9.trigger_key ? 1 : 2} DE 17 \xb7 DATOS DE EJEMPLO`,
                 title: MU9.title.replace("{espera}", "18").replace("{perHour}", "38 \u20ac").replace("{hourGoal}", "50 \u20ac"),
-                stx: { espera: 18, excesoSem: 4, hourGoal: 50 },
+                stx: {
+                  espera: 18,
+                  excesoSem: 4,
+                  hourGoal: 50,
+                  durRes: { "limpieza facial profunda": { n: 70, min: 70 * 75 }, "facial antiedad con radiofrecuencia": { n: 32, min: 32 * 75 }, "pedicura completa": { n: 45, min: 45 * 70 }, "manicura semipermanente": { n: 120, min: 120 * 45 } },
+                },
               }
             : l0 && "agenda_saturada" === l0.trigger_key && !(e.fillPct >= 85 && e.perHour >= e.hourGoal) && (e.leadDays ?? 0) <= 7 * (UCX.center?.espera_max_semanas ?? 1)
               ? null

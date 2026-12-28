@@ -67,6 +67,11 @@ __d(
           slotsAll: O.map((t) => ({ h: t.k, pct: t.pct })),
           daysAll: H.map((t) => ({ d: t.k, pct: t.pct })),
           leadDays: $.length ? $.reduce((t, a) => t + a, 0) / $.length : null,
+          durRes: (() => {
+            const m = {};
+            for (const t of _) t.service_key && ((m[t.service_key] = m[t.service_key] ?? { n: 0, min: 0 }), m[t.service_key].n++, (m[t.service_key].min += t.minutes));
+            return m;
+          })(),
           excesoSem: (() => {
             const h0 = new Date(h).getTime(),
               rc = l.filter((t) => "servicio" === t.kind && t.booked_at && "cancelada" !== t.status && h0 - new Date(t.booked_at).getTime() >= 0 && h0 - new Date(t.booked_at).getTime() <= 28 * 864e5),

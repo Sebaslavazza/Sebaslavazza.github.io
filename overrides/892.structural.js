@@ -186,10 +186,18 @@ __d(
         action: "Elige c\xf3mo arreglarlo:",
         options: [
           {
-            calc: "rehacer",
-            label: "Rehacer los tratamientos de poco margen",
-            action_kind: "rehacer",
-            button_label: "Ver precios para llegar al objetivo",
+            calc: "complemento",
+            label: "Ofrecer un complemento de aparatolog\xeda de 10\u201315 min",
+            detail: "Un mini-servicio con aparato para algo que a la clienta le interese, al terminar su tratamiento. Sin vender producto y sin presi\xf3n: solo si le interesa.",
+            action_kind: "complemento",
+            button_label: "Ver complementos",
+          },
+          {
+            calc: "duraciones",
+            label: "Ajustar las duraciones de los tratamientos",
+            detail: "Si un tratamiento se reserva m\xe1s largo de lo que dura de verdad, pierdes ese tiempo en cada cita.",
+            action_kind: "duraciones",
+            button_label: "Ver duraciones",
           },
           {
             calc: "puntaA",

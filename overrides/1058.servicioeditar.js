@@ -44,6 +44,7 @@ __d(
           disposables: q?.disposables_cost ?? 0,
           launch: q?.launch ?? !1,
           campaign: q?.campaign ?? null,
+          complemento: q?.complemento ?? null,
         }),
         [H, M] = (0, a.useState)(
           () =>
@@ -267,6 +268,36 @@ __d(
 (0, v.jsxs)(t.default, {
                   style: { marginTop: 18 },
                   children: [
+                    (0, v.jsx)(l.default, {
+                      onPress: () => F((o9) => o9 && { ...o9, complemento: o9.complemento ? null : { objetivo: "" } }),
+                      style: { flexDirection: "row", alignItems: "center", gap: 10 },
+                      children: [
+                        (0, v.jsx)(t.default, {
+                          style: { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: B.complemento ? b.C.brand : b.C.line, backgroundColor: B.complemento ? b.C.brand : "transparent", alignItems: "center", justifyContent: "center" },
+                          children: B.complemento ? (0, v.jsx)(x.T, { w: "bold", size: 13, color: "#fff", children: "\u2713" }) : null,
+                        }),
+                        (0, v.jsx)(x.T, { w: "bold", size: 15, children: "Complemento de 10\u201315 min" }),
+                      ],
+                    }),
+                    (0, v.jsx)(x.T, {
+                      size: 12,
+                      color: b.C.muted,
+                      style: { marginTop: 4, lineHeight: 17 },
+                      children: "Mini-servicio con aparato que el equipo ofrece al terminar otro tratamiento, solo si a la clienta le interesa. Pon para qu\xe9 sirve.",
+                    }),
+                    B.complemento
+                      ? (0, v.jsx)(s.default, {
+                          value: B.complemento.objetivo ?? "",
+                          onChangeText: (t9) => F((o9) => o9 && { ...o9, complemento: { objetivo: t9 } }),
+                          placeholder: "Ej.: piernas cansadas, inflamaci\xf3n, celulitis acuosa",
+                          style: { marginTop: 8, backgroundColor: b.C.surface2, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 15, color: b.C.text },
+                        })
+                      : null,
+                  ],
+                }),
+(0, v.jsxs)(t.default, {
+                  style: { marginTop: 18 },
+                  children: [
                     (0, v.jsx)(x.T, { w: "bold", size: 15, children: "Lanzamiento y campa\xf1a" }),
                     (0, v.jsx)(x.T, {
                       size: 12,
@@ -366,6 +397,7 @@ __d(
                       escandallo: H,
                       launch: !!B.launch,
                       campaign: B.campaign ?? null,
+                      complemento: B.complemento ?? null,
                     }),
                       (0, y.saved)("Tratamiento guardado"),
                       w.canGoBack() ? w.back() : w.replace("/servicios"));

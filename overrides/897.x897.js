@@ -192,7 +192,9 @@ __d(
           [RG, SRG] = (0, t.useState)(!1),
           [PM0, SPM] = (0, t.useState)(null),
           [RH, SRH] = (0, t.useState)(!1),
-          [NP, SNP] = (0, t.useState)({});
+          [NP, SNP] = (0, t.useState)({}),
+          [CPM, SCPM] = (0, t.useState)(!1),
+          [DUS, SDUS] = (0, t.useState)(!1);
         if (!e0) return null;
         const e1 = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const ST = e0.ctx?.st ?? {},
@@ -239,6 +241,24 @@ __d(
               n9 = Math.ceil(l9.length / 3);
             return { a: l9.slice(0, n9), b: l9.slice(n9, l9.length - n9), c: l9.slice(l9.length - n9) };
           })(),
+          CMP =
+            (CS2 ?? []).filter((q) => q.complemento && !q.archived).length
+              ? (CS2 ?? []).filter((q) => q.complemento && !q.archived).map((q) => ({ label: q.label, min: q.duration_min, price: q.price, objetivo: q.complemento.objetivo ?? "" }))
+              : CK?.demo
+                ? [
+                    { label: "Presoterapia express", min: 15, price: 18, objetivo: "piernas cansadas, inflamaci\xf3n, celulitis acuosa" },
+                    { label: "Radiofrecuencia contorno de ojos", min: 10, price: 20, objetivo: "bolsas, ojeras y flacidez del p\xe1rpado" },
+                  ]
+                : [],
+          DRL = (CS2 ?? [])
+            .filter((q) => q.duration_min && ST.durRes?.[q.service_key])
+            .map((q) => {
+              const d9 = ST.durRes[q.service_key],
+                res = Math.round(d9.min / d9.n / 5) * 5;
+              return { q, res, n: d9.n, gana: (res - q.duration_min) * d9.n };
+            })
+            .filter((x9) => x9.res - x9.q.duration_min >= 5)
+            .sort((a9, b9) => b9.gana - a9.gana),
           CALC = {
             espera: () => CN * 0.5 * PH,
             adelantado: () => CN * 0.4 * PH,
@@ -252,6 +272,8 @@ __d(
             ampliar: () => Math.max(AMP.bExD, AMP.mj ? AMP.bMjD : 0, 0),
             precios: () => ((ST.served ?? 0) * PH * PCT) / 100,
             rehacer: () => ((ST.served ?? 0) / 3) * PH * 0.1,
+            complemento: () => (CMP.length ? (ST.served ?? 0) * 0.08 * (CMP.reduce((a9, q) => a9 + (q.price ?? 0), 0) / CMP.length) : 0),
+            duraciones: () => (DRL.reduce((a9, x9) => a9 + x9.gana, 0) / 60) * PH * 0.5,
             fidelidad: () => (ST.served ?? 0) * 0.05 * 35,
           },
           EST = (e0.options ?? []).map((q) => {
@@ -374,6 +396,8 @@ __d(
                     if ("calculo" === O) return void SCAL(!0);
                     if ("reglas" === O) return void SRG(!0);
                     if ("rehacer" === O) return void SRH(!0);
+                    if ("complemento" === O) return void SCPM(!0);
+                    if ("duraciones" === O) return void SDUS(!0);
                     if ("ir" === O && e.target) j.push(e.target);
                     else {
                       if ("equipo" === O) {
@@ -404,6 +428,97 @@ __d(
                   }),
                 })
               : null,
+            (0, C.jsx)(l.default, {
+              visible: CPM,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => SCPM(!1),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => SCPM(!1),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
+                  children: (0, C.jsxs)(s.default, {
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Complementos de 10\u201315 min" }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Mini-servicios con aparato para algo concreto que a la clienta le interese. El equipo los ofrece al terminar su tratamiento, sin insistir y solo si la agenda deja ese tiempo libre." }),
+                      ...CMP.map((q, k9) =>
+                        (0, C.jsxs)(u.default, { style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 15, children: `${q.label} \xb7 ${q.min} min \xb7 ${(0, b9.eur)(q.price ?? 0)}` }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3 }, children: `Para: ${q.objetivo}` })] }, "cp" + k9),
+                      ),
+                      CMP.length ? null : (0, C.jsx)(f.T, { size: 14, style: { marginTop: 14, lineHeight: 20 }, children: "A\xfan no tienes complementos. Cr\xe9alos en Tratamientos marcando \xabComplemento de 10\u201315 min\xbb y su objetivo." }),
+                      (0, C.jsx)(o.default, {
+                        onPress: () => {
+                          (0, f.tap)();
+                          if (!CMP.length) return void (SCPM(!1), j.push("/servicios"));
+                          SCPM(!1);
+                          const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
+                          P({
+                            title: "Mensaje al equipo",
+                            sub: "Puedes cambiar el texto antes de enviarlo.",
+                            recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })),
+                            template: `Equipo: tenemos complementos de aparatolog\xeda para ofrecer al terminar el tratamiento, solo si a la clienta le interesa y la agenda deja ese tiempo:\n${CMP.map((q) => `- ${q.label} (${q.min} min, ${(0, b9.eur)(q.price ?? 0)}): ${q.objetivo}.`).join("\n")}\nSi la clienta os comenta algo de esto, contadle que lo tenemos. Sin insistir.`,
+                          });
+                          w(!0);
+                        },
+                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: CMP.length ? "Enviar al equipo" : "Ir a Tratamientos" }),
+                      }),
+                    ],
+                  }),
+                }),
+              }),
+            }),
+            (0, C.jsx)(l.default, {
+              visible: DUS,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => SDUS(!1),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => SDUS(!1),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
+                  children: (0, C.jsxs)(s.default, {
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Duraciones de tus tratamientos" }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Comparamos lo que se reserva en la agenda con lo que dura en tu escandallo (que ya incluye entrada y salida)." }),
+                      ...DRL.map((x9, k9) =>
+                        (0, C.jsxs)(u.default, {
+                          style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 },
+                          children: [
+                            (0, C.jsx)(f.T, { w: "bold", size: 15, children: x9.q.label }),
+                            (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3 }, children: `Se reserva en ${x9.res} min y dura ${x9.q.duration_min} min` }),
+                            (0, C.jsx)(f.T, { size: 13, w: "bold", color: x.C.up, style: { marginTop: 2 }, children: `Recuperas ${x9.res - x9.q.duration_min} min por cita: ${Math.round(x9.gana / 60)} h al mes` }),
+                          ],
+                        }, "du" + k9),
+                      ),
+                      DRL.length ? null : (0, C.jsx)(f.T, { size: 14, style: { marginTop: 14 }, children: "Tus tratamientos se reservan con su duraci\xf3n real." }),
+                      DRL.length ? (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 12, lineHeight: 17 }, children: "Cambia tambi\xe9n la duraci\xf3n en tu programa de reservas para que las nuevas citas se den con el tiempo justo." }) : null,
+                      DRL.length
+                        ? (0, C.jsx)(o.default, {
+                            onPress: () => {
+                              (0, f.tap)();
+                              SDUS(!1);
+                              const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
+                              P({
+                                title: "Mensaje al equipo",
+                                sub: "Puedes cambiar el texto antes de enviarlo.",
+                                recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })),
+                                template: `Equipo: a partir de hoy reservamos estos tratamientos con su duraci\xf3n real (ya incluye entrada y salida):\n${DRL.map((x9) => `- ${x9.q.label}: ${x9.q.duration_min} min`).join("\n")}\nAs\xed cabe alguna cita m\xe1s cada d\xeda.`,
+                              });
+                              w(!0);
+                            },
+                            style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                            children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Enviar al equipo" }),
+                          })
+                        : null,
+                    ],
+                  }),
+                }),
+              }),
+            }),
             (0, C.jsx)(l.default, {
               visible: RH,
               transparent: !0,
