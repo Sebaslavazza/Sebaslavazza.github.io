@@ -248,6 +248,8 @@ __d(
             huecos: () => (ST.deadH ?? 0) * PH * 0.5,
             ampliar: () => Math.max(AMP.bExD, AMP.mj ? AMP.bMjD : 0, 0),
             precios: () => ((ST.served ?? 0) * PH * PCT) / 100,
+            rehacer: () => ((ST.served ?? 0) / 3) * PH * 0.1,
+            fidelidad: () => (ST.served ?? 0) * 0.05 * 35,
           },
           EST = (e0.options ?? []).map((q) => {
             const v9 = CALC[q.calc]?.();
@@ -280,7 +282,9 @@ __d(
                   .replace("{tipoA}", TRS.a.map((q) => q.label).join(", ").toLowerCase() || "los de m\xe1s margen"),
               }
             : e1,
-          DETX = { precios: `Te recomendamos un ${PCT} %: con tanta demanda, una subida peque\xf1a no te hace perder clientas. T\xfa decides cu\xe1nto.` };
+          DETX = {
+            rehacer: `Tus tratamientos C (${TRS.c.map((q) => q.label).join(", ").toLowerCase() || "los de menos margen"}): c\xe1mbiales el nombre y los pasos y s\xfabeles el precio, recalcula sus costes o quita el que no deje nada.`,
+            precios: `Te recomendamos un ${PCT} %: con tanta demanda, una subida peque\xf1a no te hace perder clientas. T\xfa decides cu\xe1nto.` };
         const O = e.action_kind ?? (e.target ? "ir" : e.message_template ? "difusion" : null),
           FV = (CK?.franjas_ventaja ?? [])[0] ?? null,
           DN = ["domingo", "lunes", "martes", "mi\xe9rcoles", "jueves", "viernes", "s\xe1bado"],

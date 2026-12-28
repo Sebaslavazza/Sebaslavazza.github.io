@@ -83,7 +83,7 @@ __d(
         }
         return { ok: n, vars: s };
       }),
-      (_e.MUESTRA_AGENDA = "agenda_saturada"),
+      (_e.MUESTRA_AGENDA = "agenda_llena_poco"),
       // Lo que ha ganado el centro gracias a Rentia: solo con datos que se pueden rastrear.
       (_e.ganadoRentia = function (ce, ap, desde, hasta, meses) {
         const out = { agenda: 0, cabina: 0, venta: 0, aparatologia: 0, equipo: 0, facturacion: 0 };
@@ -174,6 +174,38 @@ __d(
             action_kind: "equipo",
             button_label: "Enviar al equipo",
             message_template: "Equipo: al vender el bono, reservamos ya todas las citas para asegurarnos esas fechas. Recordad a la clienta que si no avisa con 48 h de antelaci\xf3n, pierde el 50 % de esa sesi\xf3n.",
+          },
+        ],
+      },
+      {
+        area: "agenda",
+        trigger_key: "agenda_llena_poco",
+        priority: 6,
+        title: "Tu agenda est\xe1 llena, pero cada hora te deja {perHour} y tu objetivo es {hourGoal}",
+        why: "Precios bajos o mucho tratamiento de poco margen: trabaj\xe1is a tope y no se nota en la cuenta.",
+        action: "Elige c\xf3mo arreglarlo:",
+        options: [
+          {
+            calc: "rehacer",
+            label: "Rehacer los tratamientos de poco margen",
+            action_kind: "ir",
+            button_label: "Revisar tratamientos",
+            target: "/servicios",
+          },
+          {
+            calc: "puntaA",
+            label: "Horas de m\xe1s demanda solo para los tratamientos que m\xe1s dejan",
+            action_kind: "reglas",
+            button_label: "Ver horas y tratamientos",
+            message_template: "Equipo: las horas con m\xe1s demanda ({horasAD}) se reservan a los tratamientos tipo A: {tipoA}. El resto de tratamientos, en las dem\xe1s horas.",
+          },
+          {
+            calc: "fidelidad",
+            label: "Potenciar la venta de producto con una tarjeta de fidelidad",
+            detail: "Cada compra de producto suma un sello; con 10 sellos, un regalo. La clienta vuelve a comprar en el centro y no fuera.",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: desde hoy, en cada compra de producto damos un sello en la tarjeta de fidelidad. Con 10 sellos, la clienta se lleva un regalo. Al cobrar, preguntad siempre si tiene su tarjeta y, si no, d\xe1dsela.",
           },
         ],
       },
