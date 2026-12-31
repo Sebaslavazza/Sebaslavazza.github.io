@@ -45,6 +45,7 @@ __d(
           launch: q?.launch ?? !1,
           campaign: q?.campaign ?? null,
           complemento: q?.complemento ?? null,
+          foto_ad: q?.foto_ad ?? null,
         }),
         [H, M] = (0, a.useState)(
           () =>
@@ -301,6 +302,20 @@ __d(
                         );
                       }),
                     }),
+                    (() => {
+                      const fo9 = B.foto_ad ?? !!B.launch;
+                      return (0, v.jsxs)(l.default, {
+                        onPress: () => F((o9) => o9 && { ...o9, foto_ad: !(o9.foto_ad ?? !!o9.launch) }),
+                        style: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 12 },
+                        children: [
+                          (0, v.jsx)(t.default, {
+                            style: { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, borderColor: fo9 ? b.C.brand : b.C.line, backgroundColor: fo9 ? b.C.brand : "transparent", alignItems: "center", justifyContent: "center" },
+                            children: fo9 ? (0, v.jsx)(x.T, { w: "bold", size: 13, color: "#fff", children: "\u2713" }) : null,
+                          }),
+                          (0, v.jsx)(x.T, { size: 14, style: { flex: 1 }, children: "Foto antes y despu\xe9s en cada cita" + (null == B.foto_ad && B.launch ? " (marcada por lanzamiento)" : "") }),
+                        ],
+                      });
+                    })(),
                     B.campaign
                       ? (0, v.jsxs)(t.default, {
                           style: { marginTop: 10 },
@@ -368,6 +383,7 @@ __d(
                       launch: !!B.launch,
                       campaign: B.campaign ?? null,
                       complemento: B.complemento ?? null,
+                      foto_ad: B.foto_ad ?? null,
                     }),
                       (0, y.saved)("Tratamiento guardado"),
                       w.canGoBack() ? w.back() : w.replace("/servicios"));

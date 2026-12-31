@@ -460,6 +460,21 @@ __d(
         paddingVertical: 12,
       },
       D = { agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" };
+    const TCAT9 = [
+        { id: "seguimiento", titulo: "Llamadas de seguimiento", texto: "Llamar a cada clienta 5\u20137 d\xedas despu\xe9s de su tratamiento para ver c\xf3mo va su piel." },
+        { id: "fotos", titulo: "Fotos antes y despu\xe9s", texto: "En los tratamientos marcados, foto antes y despu\xe9s con permiso de la clienta." },
+        { id: "estanterias", titulo: "Estanter\xedas", texto: "Reponer, limpiar y actualizar las estanter\xedas seg\xfan la temporada." },
+        { id: "formacion", titulo: "Formaci\xf3n de la semana", texto: "Reuni\xf3n de formaci\xf3n semanal de 30 minutos." },
+        { id: "redes", titulo: "Contenido para redes", texto: "Lo que la due\xf1a necesita grabar o fotografiar esta semana." },
+      ],
+      EST9 = {
+        invierno: "manchas, envejecimiento y nutrici\xf3n facial y corporal",
+        primavera: "sensibilidad, impurezas, preparaci\xf3n al sol y corporales adelgazantes",
+        verano: "solares, hidratantes faciales y corporales y embellecedores",
+        otono: "hidratantes faciales y corporales, manchas, envejecimiento y reafirmantes corporales",
+      },
+      estDe9 = (d9 = new Date()) => ["invierno", "invierno", "primavera", "primavera", "primavera", "verano", "verano", "verano", "otono", "otono", "otono", "invierno"][d9.getMonth()];
+    ((_e.TAREAS_CAT = TCAT9), (_e.ESTANT_BASE = EST9), (_e.estacionDe = estDe9));
     function TAR9({ me: e }) {
       const { center: y, costs: w, updateCenter: UC9 } = (0, h.useCenter)(),
         dd = (k9) => {
@@ -472,7 +487,12 @@ __d(
         nm = (q, k9) => q.client ?? S[(7 * k9 + q.start.charCodeAt(1)) % S.length],
         SG = E9.filter((q) => q.employee_id === e.id && "servicio" === q.kind && "cancelada" !== q.status).filter((q) => q.date === dd(5) || !(y?.seguimientos ?? []).some((h9) => h9.id === `${q.date}|${q.start}|${q.employee_id}`)).sort((a9, b9) => (b9.date === dd(5)) - (a9.date === dd(5)) || (a9.date + a9.start).localeCompare(b9.date + b9.start)),
         idOf = (q) => `${q.date}|${q.start}|${q.employee_id}`,
-        LZ = new Set((w ?? []).filter((q) => q.launch && !q.archived).map((q) => q.label)),
+        LZ = new Set((w ?? []).filter((q) => (q.foto_ad ?? q.launch) && !q.archived).map((q) => q.label)),
+        OFF = y?.tareas_off ?? [],
+        TH = y?.tareas_hechas ?? [],
+        es9 = estDe9(),
+        estTx = (y?.estanterias ?? {})[es9] || EST9[es9],
+        estHecha = TH.some((h9) => "estanterias" === h9.tipo && h9.emp === e.id && (new Date() - new Date(h9.fecha)) / 864e5 < 7),
         FT = H9.filter((q) => q.employee_id === e.id && "servicio" === q.kind && "cancelada" !== q.status && LZ.has(q.label)),
         card = (ti, su, ch) =>
           (0, z.jsxs)(n.default, {
@@ -486,7 +506,7 @@ __d(
         fd = (d9) => new Date(d9).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
       return (0, z.jsxs)(n.default, {
         children: [
-          card(
+          OFF.includes("seguimiento") ? null : card(
             "Llamadas de seguimiento",
             "Llama a cada clienta 5\u20137 d\xedas despu\xe9s de su tratamiento para ver c\xf3mo va su piel. No es una llamada de venta.",
             SG.length
@@ -521,17 +541,31 @@ __d(
                 })
               : [(0, z.jsx)(b.T, { size: 14, color: C.C.muted, style: { marginTop: 10 }, children: "Hoy no tienes llamadas pendientes." }, "v")],
           ),
-          card(
+          OFF.includes("fotos") ? null : card(
             "Fotos antes y despu\xe9s",
-            "En los tratamientos en lanzamiento, haz foto antes y despu\xe9s a cada clienta, con su permiso. Es parte del tratamiento.",
+            "En los tratamientos marcados, haz foto antes y despu\xe9s a cada clienta, con su permiso. Es parte del tratamiento.",
             FT.length
               ? FT.map((q, k9) => (0, z.jsx)(b.T, { size: 14, style: { marginTop: 10 }, children: `${q.start} \xb7 ${nm(q, k9)} \xb7 ${q.label}` }, idOf(q)))
-              : [(0, z.jsx)(b.T, { size: 14, color: C.C.muted, style: { marginTop: 10 }, children: "Hoy no tienes citas de tratamientos en lanzamiento." }, "v")],
+              : [(0, z.jsx)(b.T, { size: 14, color: C.C.muted, style: { marginTop: 10 }, children: "Hoy no tienes citas con foto." }, "v")],
           ),
-          card("Formaci\xf3n de la semana", "Una formaci\xf3n corta en v\xeddeo cada semana. Obligatoria.", [
-            (0, z.jsx)(b.T, { size: 13, color: C.C.muted, style: { marginTop: 10 }, children: "Pendiente de decidir qui\xe9n la prepara y d\xf3nde se cuelga." }, "p"),
+          OFF.includes("estanterias") ? null : card("Estanter\xedas", "Una vez a la semana: reponer, limpiar y actualizar seg\xfan la temporada.", [
+            (0, z.jsx)(b.T, { size: 14, style: { marginTop: 10, lineHeight: 20 }, children: `Esta temporada (${"otono" === es9 ? "oto\xf1o" : es9}), lo m\xe1s visible: ${estTx}.` }, "t"),
+            estHecha
+              ? (0, z.jsx)(b.T, { w: "semibold", size: 13, color: C.C.up, style: { marginTop: 10 }, children: "Hecho esta semana \u2713" }, "h")
+              : (0, z.jsx)(
+                  i.default,
+                  {
+                    onPress: async () => ((0, b.tap)(), await UC9({ tareas_hechas: [...TH, { id: `est|${(0, x.iso)(new Date())}|${e.id}`, tipo: "estanterias", emp: e.id, fecha: (0, x.iso)(new Date()) }] })),
+                    style: { marginTop: 10, alignSelf: "flex-start", backgroundColor: C.C.brand, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+                    children: (0, z.jsx)(b.T, { w: "bold", size: 13, color: "#fff", children: "Hecho" }),
+                  },
+                  "b",
+                ),
           ]),
-          card("Contenido para redes", "Lo que la due\xf1a necesita grabar o fotografiar esta semana para las redes del centro.", [
+          OFF.includes("formacion") ? null : card("Formaci\xf3n de la semana", "Reuni\xf3n de formaci\xf3n de 30 minutos cada semana.", [
+            (0, z.jsx)(b.T, { size: 13, color: C.C.muted, style: { marginTop: 10 }, children: "Pendiente de montar." }, "p"),
+          ]),
+          OFF.includes("redes") ? null : card("Contenido para redes", "Lo que la due\xf1a necesita grabar o fotografiar esta semana para las redes del centro.", [
             (0, z.jsx)(b.T, { size: 13, color: C.C.muted, style: { marginTop: 10 }, children: "Pendiente de dar forma." }, "p"),
           ]),
         ],

@@ -373,6 +373,7 @@ __d(
                   launch: e.launch ?? null,
                   campaign: e.campaign ?? null,
                   complemento: e.complemento ?? null,
+                  foto_ad: e.foto_ad ?? null,
                   archived: !1,
                   suggested_by: "manual",
                 },
