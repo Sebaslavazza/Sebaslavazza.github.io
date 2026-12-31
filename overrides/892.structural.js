@@ -212,8 +212,8 @@ __d(
         area: "agenda",
         trigger_key: "agenda_punta_margen",
         priority: 10,
-        title: "En tus horas punta, el {pct} del tiempo se va en tratamientos que dejan poco",
-        why: "Las clientas reservan cuando quieren y nadie ordena qu\xe9 va a cada hora. Adem\xe1s, hay tratamientos de poco margen en el centro.",
+        title: "En tus horas punta, el {pct} del tiempo se va en los tratamientos que menos te dejan",
+        why: "Las clientas reservan cuando quieren y nadie ordena qu\xe9 va a cada hora.",
         action: "Elige c\xf3mo arreglarlo:",
         options: [
           {
@@ -224,16 +224,11 @@ __d(
           },
           {
             calc: "flojasC",
-            label: "Llevar los de poco margen a las horas flojas",
-            action_kind: "equipo",
-            button_label: "Enviar al equipo",
-            message_template: "Equipo: los tratamientos de poco margen ({tipoC}) los ofrecemos en las horas m\xe1s tranquilas ({horasBD}). Si una clienta los pide en otra hora, proponedle primero esas.",
-          },
-          {
-            calc: "rehacer",
-            label: "Ajustar costes o subir precios de los de poco margen",
-            action_kind: "rehacer",
-            button_label: "Ver precios para llegar al objetivo",
+            label: "Ordenar la agenda: horas para los que m\xe1s dejan y horas para los que menos",
+            detail: "Las horas punta, para los tratamientos que m\xe1s dejan; las m\xe1s tranquilas, para los que menos. El resto del horario queda libre para cualquier tratamiento.",
+            action_kind: "franjasMargen",
+            button_label: "Ordenar y avisar al equipo",
+            message_template: "Equipo: ordenamos la agenda as\xed. En las horas con m\xe1s demanda ({horasAD}) damos cita a los tratamientos que m\xe1s nos dejan: {tipoA}. Los que menos nos dejan ({tipoC}) los ofrecemos en las horas m\xe1s tranquilas ({horasBD}). El resto del horario, libre. En la agenda ver\xe9is cada hueco marcado con su color.",
           },
         ],
       },

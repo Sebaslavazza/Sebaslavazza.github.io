@@ -16,6 +16,7 @@ __d(
                   excesoSem: 4,
                   hourGoal: 50,
                   peakLowMarginPct: 45,
+                  peakCPct: 45,
                   durRes: { "limpieza facial profunda": { n: 70, min: 70 * 75 }, "facial antiedad con radiofrecuencia": { n: 32, min: 32 * 75 }, "pedicura completa": { n: 45, min: 45 * 70 }, "manicura semipermanente": { n: 120, min: 120 * 45 } },
                 },
               }

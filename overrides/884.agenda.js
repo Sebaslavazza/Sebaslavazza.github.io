@@ -49,6 +49,10 @@ __d(
         { laborPerMin: P } = (0, c.useServices)(),
         [H, F] = (0, t.useState)(new Date()),
         RGH = k?.reglas_horario ?? null,
+        hClase = (st) => {
+          const h9 = +String(st).split(":")[0];
+          return RGH?.bd && (RGH.ad ?? []).includes(h9) ? "ad" : RGH?.bd && RGH.bd.includes(h9) ? "bd" : null;
+        },
         tipoC = (q) => !!RGH && "servicio" === q.kind && (RGH.ad ?? []).includes(+String(q.start).split(":")[0]) && (RGH.c ?? []).includes(q.service_key),
         ptIn = (st, em) => (k?.para_ti ?? []).find((p) => p.date === (0, f.iso)(H) && p.start === st && (!p.emp || !em || p.emp === em)) ?? null,
         A = z.find((e) => e.is_owner),
@@ -785,12 +789,16 @@ __d(
                                                                             children: (0, w.jsxs)(x.T, {
                                                                               w: "semibold",
                                                                               size: 13,
-                                                                              color: ptIn(e.start, e.employee_id) || fvIn(e.start) ? j.C.brand : j.C.mid,
+                                                                              color: ptIn(e.start, e.employee_id) || fvIn(e.start) ? j.C.brand : "ad" === hClase(e.start) ? j.C.up : "bd" === hClase(e.start) ? "#B7791F" : j.C.mid,
                                                                               style: { flex: 1 },
                                                                               children: ptIn(e.start, e.employee_id)
                                                                                 ? ["Para Ti \xb7 ", e.start, " \xb7 ", ptIn(e.start, e.employee_id).oferta]
                                                                                 : fvIn(e.start)
                                                                                 ? ["Hueco con ventaja \xb7 ", e.start, " \xb7 ", fvIn(e.start).bono, " \u20ac"]
+                                                                                : "ad" === hClase(e.start)
+                                                                                ? ["Hueco \xb7 ", e.start, " \xb7 para los que m\xe1s dejan"]
+                                                                                : "bd" === hClase(e.start)
+                                                                                ? ["Hueco \xb7 ", e.start, " \xb7 para los que menos dejan"]
                                                                                 : ["Hueco libre \xb7 ", e.start],
                                                                             }),
                                                                           }),
@@ -895,7 +903,7 @@ __d(
                                                       w: "bold",
                                                       size: 15,
                                                       numberOfLines: 1,
-                                                      children: "hueco" === e.kind ? (ptIn(e.start, e.employee_id) ? `Para Ti \xb7 ${ptIn(e.start, e.employee_id).oferta}` : fvIn(e.start) ? `Hueco con ventaja \xb7 ${fvIn(e.start).bono} \u20ac` : "Hueco libre") : e.label,
+                                                      children: "hueco" === e.kind ? (ptIn(e.start, e.employee_id) ? `Para Ti \xb7 ${ptIn(e.start, e.employee_id).oferta}` : fvIn(e.start) ? `Hueco con ventaja \xb7 ${fvIn(e.start).bono} \u20ac` : "ad" === hClase(e.start) ? "Hueco \xb7 para los que m\xe1s dejan" : "bd" === hClase(e.start) ? "Hueco \xb7 para los que menos dejan" : "Hueco libre") : e.label,
                                                     }),
                                                     (0, w.jsxs)(x.T, {
                                                       size: 13,

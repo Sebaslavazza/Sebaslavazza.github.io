@@ -47,10 +47,16 @@ __d(
           F = _.reduce((t, a) => t + (a.price ?? 0), 0),
           G = O.slice(0, 2).map((t) => t.k);
         let N = 0,
-          Y = 0;
+          Y = 0,
+          YC = 0;
+        // tratamientos que menos dejan: el tercio con menos \u20ac por hora entre los que se hacen
+        const RT = {};
+        for (const t of _) t.service_key && ((RT[t.service_key] = RT[t.service_key] ?? { m: 0, p: 0 }), (RT[t.service_key].m += t.minutes), (RT[t.service_key].p += t.price ?? 0));
+        const RK = Object.keys(RT).sort((x, y) => RT[x].p / RT[x].m - RT[y].p / RT[y].m),
+          CK = new Set(RK.slice(0, Math.ceil(RK.length / 3)));
         for (const t of _) {
           const n = Math.floor(a(t.start) / 60);
-          G.includes(n) && ((N += t.minutes), ((t.price ?? 0) / t.minutes) * 60 < u && (Y += t.minutes));
+          G.includes(n) && ((N += t.minutes), ((t.price ?? 0) / t.minutes) * 60 < u && (Y += t.minutes), CK.has(t.service_key) && (YC += t.minutes));
         }
         return {
           served: _.length,
@@ -84,6 +90,7 @@ __d(
           perHour: v ? (F / v) * 60 : null,
           hourGoal: u,
           peakLowMarginPct: N ? (Y / N) * 100 : 0,
+          peakCPct: N ? (YC / N) * 100 : 0,
           peakSlots: G.map(s),
         };
       }),
@@ -92,13 +99,13 @@ __d(
           ok: {
             agenda_saturada: t.served >= 10 && ((t.fillPct >= 85 && null != t.perHour && t.perHour >= t.hourGoal) || (null != t.leadDays && t.leadDays > 7)),
             agenda_llena_poco: t.served >= 10 && t.fillPct >= 85 && null != t.perHour && t.perHour < t.hourGoal,
-            agenda_punta_margen: t.served >= 10 && t.peakLowMarginPct >= 30,
+            agenda_punta_margen: t.served >= 10 && t.peakCPct >= 40,
             agenda_anulaciones: t.served >= 10 && t.cancelPct > 8,
             agenda_antelacion: t.served >= 10 && null != t.leadDays && t.leadDays < 3,
             agenda_dia_vacio: !!t.worstDay && t.avgDayPct - t.worstDay.pct >= 15,
             agenda_tiempo_muerto: t.deadH > 3 * Math.max(1, a),
           },
-          vars: { espera: null != t.leadDays ? String(Math.round(t.leadDays)) : "muchos", franja: t.peakSlots.join(" y ") || "tus horas m\xe1s llenas", dia: t.worstDay?.day ?? "d\xedas flojos" },
+          vars: { pct: `${Math.round(t.peakCPct ?? 0)} %`, espera: null != t.leadDays ? String(Math.round(t.leadDays)) : "muchos", franja: t.peakSlots.join(" y ") || "tus horas m\xe1s llenas", dia: t.worstDay?.day ?? "d\xedas flojos" },
         };
       }));
     var t = r(d[0]);

@@ -293,6 +293,7 @@ __d(
               const mh = ((q.price - (q.material_cost ?? 0) - (q.disposables_cost ?? 0)) / q.duration_min) * 60;
               return { q, mh, np: Math.ceil(q.price + (Math.max(0, GOAL - mh) * q.duration_min) / 60) };
             }),
+          BDH = HRS.bd.length ? HRS.bd : [...(e0.ctx?.slots ?? [])].sort((a9, b9) => a9.pct - b9.pct).slice(0, 2).sort((a9, b9) => a9.h - b9.h),
           hTxt = (arr) => {
             const out = [];
             for (const q of arr) {
@@ -322,7 +323,7 @@ __d(
                   .replace("{horasAD}", hTxt(HRS.ad))
                   .replace("{tipoA}", TRS.a.map((q) => q.label).join(", ").toLowerCase() || "los de m\xe1s margen")
                   .replace("{tipoC}", TRS.c.map((q) => q.label).join(", ").toLowerCase() || "los de menos margen")
-                  .replace("{horasBD}", hTxt(HRS.bd.length ? HRS.bd : [...(e0.ctx?.slots ?? [])].sort((a9, b9) => a9.pct - b9.pct).slice(0, 2).sort((a9, b9) => a9.h - b9.h))),
+                  .replace("{horasBD}", hTxt(BDH)),
               }
             : e1,
           DETX = {
@@ -401,11 +402,25 @@ __d(
             ),
             O && e.button_label
               ? (0, C.jsx)(o.default, {
-                  onPress: () => {
+                  onPress: async () => {
                     if (((0, f.tap)(), "franja" === O)) return void openF();
                     if ("calculo" === O) return void SCAL(!0);
                     if ("reglas" === O) return void SRG(!0);
                     if ("rehacer" === O) return void SRH(!0);
+                    if ("franjasMargen" === O) {
+                      await UC({
+                        reglas_horario: {
+                          ...(CK?.reglas_horario ?? {}),
+                          ad: HRS.ad.map((q) => q.h),
+                          bd: BDH.map((q) => q.h),
+                          permitidos: CK?.reglas_horario?.permitidos ?? TRS.a.map((q) => q.key),
+                          c: CK?.reglas_horario?.c ?? [...TRS.b, ...TRS.c].map((q) => q.key),
+                          paraBD: TRS.c.map((q) => q.key),
+                        },
+                      });
+                      const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
+                      return void (P({ title: "Mensaje al equipo", sub: "Puedes cambiar el texto antes de enviarlo.", recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })), template: e.message_template }), w(!0));
+                    }
                     if ("complemento" === O) return void SCPM(!0);
                     if ("duraciones" === O) return void SDUS(!0);
                     if ("ir" === O && e.target) j.push(e.target);
