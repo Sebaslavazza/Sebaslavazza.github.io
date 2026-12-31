@@ -181,7 +181,7 @@ __d(
         area: "agenda",
         trigger_key: "agenda_llena_poco",
         priority: 6,
-        title: "Tu agenda est\xe1 llena, pero cada hora te deja {perHour} y tu objetivo es {hourGoal}",
+        title: "Tu agenda est\xe1 llena, pero cada hora facturas {perHour} y tu objetivo es {hourGoal}",
         why: "Precios bajos o mucho tratamiento de poco margen: trabaj\xe1is a tope y no se nota en la cuenta.",
         action: "Elige c\xf3mo arreglarlo:",
         options: [
