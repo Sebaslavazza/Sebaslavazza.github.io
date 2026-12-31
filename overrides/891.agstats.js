@@ -2,7 +2,7 @@ __d(
   function (g, r, i, _a, _m, e, d) {
     "use strict";
     (Object.defineProperty(e, "__esModule", { value: !0 }),
-      (e.agendaStats = function (l, o, c, u, h) {
+      (e.agendaStats = function (l, o, c, u, h, CS) {
         const m = l.filter((t) => t.date >= o && t.date <= c && t.date <= h),
           p = m.filter((t) => "servicio" === t.kind),
           f = p.filter((t) => "cancelada" === t.status).length,
@@ -49,9 +49,11 @@ __d(
         let N = 0,
           Y = 0,
           YC = 0;
-        // tratamientos que menos dejan: el tercio con menos \u20ac por hora entre los que se hacen
-        const RT = {};
-        for (const t of _) t.service_key && ((RT[t.service_key] = RT[t.service_key] ?? { m: 0, p: 0 }), (RT[t.service_key].m += t.minutes), (RT[t.service_key].p += t.price ?? 0));
+        // tratamientos que menos dejan: el tercio con menos margen por hora (precio menos producto del escandallo)
+        const RT = {},
+          MC = {};
+        for (const c of CS ?? []) MC[c.service_key] = (c.material_cost ?? 0) + (c.disposables_cost ?? 0);
+        for (const t of _) t.service_key && ((RT[t.service_key] = RT[t.service_key] ?? { m: 0, p: 0 }), (RT[t.service_key].m += t.minutes), (RT[t.service_key].p += (t.price ?? 0) - (MC[t.service_key] ?? 0)));
         const RK = Object.keys(RT).sort((x, y) => RT[x].p / RT[x].m - RT[y].p / RT[y].m),
           CK = new Set(RK.slice(0, Math.ceil(RK.length / 3)));
         for (const t of _) {

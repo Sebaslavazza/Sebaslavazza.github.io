@@ -51,11 +51,31 @@ __d(
         $ = Math.ceil(V.perUse * (1 + D.tax.pct / 100)),
         K = _.filter((e) => !1 !== e.owned),
         [MQ, SMQ] = (0, n.useState)(null),
+        [EID, SEID] = (0, n.useState)(null),
+        SV9 = (0, n.useRef)(null),
+        editar = (e9) => {
+          const ren = (e9.monthly_payment ?? 0) > 0,
+            Hm = (ren ? e9.monthly_payment : (e9.purchase_price ?? 0) / Math.max(1, e9.months ?? 24)) + (e9.maintenance_monthly ?? 0);
+          (P(ren ? "renting" : "contado"),
+            A({
+              name: e9.name,
+              price: e9.purchase_price ?? 0,
+              payment: e9.monthly_payment ?? 0,
+              cuotas: e9.months ?? 48,
+              maintenance: e9.maintenance_monthly ?? 0,
+              months: e9.months ?? 24,
+              perUse: Math.max(1, Math.round(Hm / Math.max(1, e9.uses_per_month ?? 1))),
+            }),
+            L((0, u.eqKeys)(e9)),
+            SEID(e9.id),
+            setTimeout(() => SV9.current?.scrollToEnd?.({ animated: !0 }), 50));
+        },
         [ML, SML] = (0, n.useState)([]),
         minPrecio = (e9, m9) => Math.ceil(m9 * (D.costTax ?? 0.3));
       return (0, b.jsx)(c.SafeAreaView, {
         style: { flex: 1, backgroundColor: x.C.bg },
         children: (0, b.jsxs)(i.default, {
+          ref: SV9,
           contentContainerStyle: { padding: 16, paddingBottom: 40 },
           children: [
             (0, b.jsx)(f.GuideTop, { g: e }),
@@ -104,10 +124,20 @@ __d(
                               }),
                             ],
                           }),
-                          (0, b.jsx)(t.default, {
-                            onPress: () => M(e.id),
-                            hitSlop: 8,
-                            children: (0, b.jsx)(g.T, { size: 13, color: x.C.low, children: "Quitar" }),
+                          (0, b.jsxs)(o.default, {
+                            style: { alignItems: "flex-end", gap: 10 },
+                            children: [
+                              (0, b.jsx)(t.default, {
+                                onPress: () => editar(e),
+                                hitSlop: 8,
+                                children: (0, b.jsx)(g.T, { w: "semibold", size: 13, color: x.C.brand, children: EID === e.id ? "Editando \u2193" : "Editar" }),
+                              }),
+                              (0, b.jsx)(t.default, {
+                                onPress: () => M(e.id),
+                                hitSlop: 8,
+                                children: (0, b.jsx)(g.T, { size: 13, color: x.C.low, children: "Quitar" }),
+                              }),
+                            ],
                           }),
                         ],
                       },
@@ -212,7 +242,7 @@ __d(
               w: "bold",
               size: 17,
               style: { marginTop: 20, marginBottom: 8, marginLeft: 4 },
-              children: "Calcular y/o a\xf1adir nueva aparatolog\xeda",
+              children: EID ? `Editar ${V.name || "aparato"}` : "Calcular y/o a\xf1adir nueva aparatolog\xeda",
             }),
             (0, b.jsxs)(g.Card, {
               style: { paddingHorizontal: 16, paddingVertical: 10 },
@@ -399,11 +429,12 @@ __d(
             (0, b.jsx)(o.default, {
               style: { marginTop: 16 },
               children: (0, b.jsx)(g.Button, {
-                label: "A\xf1adir a mis aparatos",
+                label: EID ? "Guardar cambios" : "A\xf1adir a mis aparatos",
                 onPress: async () => {
                   if (!V.name.trim()) return (0, l.alert)("Falta el nombre", "Ponle un nombre al aparato.");
                   try {
                     (await w({
+                      ...(EID ? { id: EID } : {}),
                       name: V.name.trim(),
                       service_key: S[0] ?? null,
                       service_keys: S,
@@ -414,9 +445,10 @@ __d(
                       uses_per_month: Math.max(1, H / Math.max(1, V.perUse)),
                       owned: !0,
                     }),
-                      (0, y.saved)("A\xf1adido: su coste ya va en sus tratamientos"),
+                      (0, y.saved)(EID ? "Cambios guardados" : "A\xf1adido: su coste ya va en sus tratamientos"),
                       A((e) => ({ ...e, name: "" })),
-                      L([]));
+                      L([]),
+                      SEID(null));
                   } catch (e) {
                     (0, l.alert)("No se pudo guardar", e?.message ?? "");
                   }
