@@ -182,6 +182,7 @@ __d(
         const j = (0, c.useRouter)(),
           { employees: T, center: CK, updateCenter: UC, costs: CS2, saveService: SVS, setServiceArchived: ARC, equipment: EQ9 } = (0, h.useCenter)(),
           [ED, SED] = (0, t.useState)(null),
+          [NV, SNV] = (0, t.useState)(!1),
           [FS, SFS] = (0, t.useState)(null),
           [_, S] = (0, t.useState)(null),
           [k, R] = (0, t.useState)(!1),
@@ -199,6 +200,7 @@ __d(
           [BS, SBS] = (0, t.useState)(!1),
           [HE, SHE] = (0, t.useState)(!1);
         if (!e0) return null;
+        const openNov = (tx) => (SNV(!0), R(!1), S(String(tx ?? "").replace(/^Equipo:\s*/, "")));
         const e1 = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const ST = e0.ctx?.st ?? {},
           PH = ST.perHour ?? 50,
@@ -276,7 +278,7 @@ __d(
                 sob = Math.max(0, Math.round(tot - bus / 0.75));
               return { q, tot: Math.round(tot), bus: Math.round(bus), occ, sob, semana: Math.round(sob / 4.33) };
             }),
-          VIS = 0.7,
+          VIS = 4.33 / 12,
           ACT = Math.round((ST.served ?? 0) * KF / VIS),
           NEC = Math.round(((ST.possible ?? 0) * 0.75) / VIS),
           FAL = Math.max(0, NEC - ACT),
@@ -295,10 +297,15 @@ __d(
             rehacer: () => ((ST.served ?? 0) / 3) * PH * 0.1,
             // complemento: el precio extra menos el tiempo de la profesional (el aparato ya est\xe1 pagado)
             flojasC: () => CALC.puntaA() * 0.6,
+            recordatorio: () => (ST.served ?? 0) * 0.02 * PH * MR9,
             proxima: () => (ST.served ?? 0) * 0.3 * (0.25 * PH * MR9 - 0.05 * PH),
             bonos: () => (ST.served ?? 0) * 0.05 * PH * MR9,
             base: () => Math.min(FAL * VIS, (ST.served ?? 0) * 0.2) * 0.3 * PH * MR9,
             horasEq: () => EMH.reduce((a9, x9) => a9 + x9.sob, 0) * CH,
+            amiga: () => Math.min(FAL, (ST.served ?? 0) * 0.02) * 2 * PH * MR9,
+            negocios: () => Math.min(FAL, (ST.served ?? 0) * 0.01) * 2 * PH * MR9,
+            comHoras: () => EMH.reduce((a9, x9) => a9 + x9.sob, 0) * 0.3 * PH * MR9 * 0.85,
+            ventaCruzada: () => (ST.served ?? 0) * 0.04 * PH * MR9,
             complemento: () => (CMP.length ? (ST.served ?? 0) * 0.08 * Math.max(0, CMP.reduce((a9, q) => a9 + (q.price ?? 0) - (q.min ?? 15) * (CH / 60), 0) / CMP.length) : 0),
             duraciones: () => (DRL.reduce((a9, x9) => a9 + x9.gana, 0) / 60) * PH * 0.5,
             fidelidad: () => (ST.served ?? 0) * 0.05 * 35,
@@ -393,7 +400,11 @@ __d(
             (0, C.jsx)(f.T, { w: "bold", size: 16, style: { marginTop: 6 }, children: e.title }),
             e0.why ? (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: e0.why }) : null,
             (0, C.jsx)(f.T, { size: 14, w: e0.options ? "bold" : void 0, style: { marginTop: e0.options ? 10 : 4, lineHeight: 20 }, children: e0.action }),
-            ...(e0.options ?? []).map((op, k) =>
+            ...(e0.options ?? [])
+              .map((op, k) => [op, k])
+              .sort((a9, b9) => (EST[b9[1]] ?? 0) - (EST[a9[1]] ?? 0))
+              .slice(0, 3)
+              .map(([op, k]) =>
               (0, C.jsxs)(
                 o.default,
                 {
@@ -423,6 +434,7 @@ __d(
                 "op" + k,
               ),
             ),
+            e0.after_note ? (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 10, lineHeight: 17 }, children: e0.after_note }) : null,
             O && e.button_label
               ? (0, C.jsx)(o.default, {
                   onPress: async () => {
@@ -444,21 +456,13 @@ __d(
                         },
                       });
                       const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
-                      return void (P({ title: "Mensaje al equipo", sub: "Puedes cambiar el texto antes de enviarlo.", recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })), template: e.message_template }), w(!0));
+                      return void (openNov(e.message_template), w(!0));
                     }
                     if ("complemento" === O) return void SCPM(!0);
                     if ("duraciones" === O) return void SDUS(!0);
                     if ("ir" === O && e.target) j.push(e.target);
                     else {
-                      if ("equipo" === O) {
-                        const t = T.filter((e) => !e.is_owner && !1 !== e.active);
-                        return void P({
-                          title: e.button_label || "Mensaje al equipo",
-                          sub: "Puedes cambiar el texto antes de enviarlo.",
-                          recipients: t.map((e) => ({ name: e.name, phone: e.phone, email: e.email })),
-                          template: e.message_template ?? "",
-                        });
-                      }
+                      if ("equipo" === O) return void openNov(ED ?? e.message_template ?? "");
                       (R(!1), S(ED ?? e.message_template ?? ""));
                     }
                   },
@@ -521,16 +525,11 @@ __d(
                           if (!CMP.length) return void (SCPM(!1), j.push("/aparatos"));
                           SCPM(!1);
                           const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
-                          P({
-                            title: "Mensaje al equipo",
-                            sub: "Puedes cambiar el texto antes de enviarlo.",
-                            recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })),
-                            template: `Equipo: tenemos complementos de aparatolog\xeda para ofrecer al terminar el tratamiento, solo si a la clienta le interesa y la agenda deja ese tiempo:\n${CMP.filter((q, k9) => CSEL.includes(k9)).map((q) => `- ${q.aparato} (${q.min} min, ${(0, b9.eur)(q.price ?? 0)} extra): ${q.objetivo}.`).join("\n")}\nSi la clienta os comenta algo de esto, contadle que lo tenemos. Sin insistir.`,
-                          });
+                          openNov(`Equipo: tenemos complementos de aparatolog\xeda para ofrecer al terminar el tratamiento, solo si a la clienta le interesa y la agenda deja ese tiempo:\n${CMP.filter((q, k9) => CSEL.includes(k9)).map((q) => `- ${q.aparato} (${q.min} min, ${(0, b9.eur)(q.price ?? 0)} extra): ${q.objetivo}.`).join("\n")}\nSi la clienta os comenta algo de esto, contadle que lo tenemos. Sin insistir.`);
                           w(!0);
                         },
                         style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
-                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: CMP.length ? "Enviar al equipo" : "Ir a Aparatolog\xeda" }),
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: CMP.length ? "Activar" : "Ir a Aparatolog\xeda" }),
                       }),
                     ],
                   }),
@@ -570,16 +569,11 @@ __d(
                               (0, f.tap)();
                               SDUS(!1);
                               const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
-                              P({
-                                title: "Mensaje al equipo",
-                                sub: "Puedes cambiar el texto antes de enviarlo.",
-                                recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })),
-                                template: `Equipo: a partir de hoy reservamos estos tratamientos con su duraci\xf3n real (ya incluye entrada y salida):\n${DRL.map((x9) => `- ${x9.q.label}: ${x9.q.duration_min} min`).join("\n")}\nAs\xed cabe alguna cita m\xe1s cada d\xeda.`,
-                              });
+                              openNov(`Equipo: a partir de hoy reservamos estos tratamientos con su duraci\xf3n real (ya incluye entrada y salida):\n${DRL.map((x9) => `- ${x9.q.label}: ${x9.q.duration_min} min`).join("\n")}\nAs\xed cabe alguna cita m\xe1s cada d\xeda.`);
                               w(!0);
                             },
                             style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
-                            children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Enviar al equipo" }),
+                            children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Activar" }),
                           })
                         : null,
                     ],
@@ -643,11 +637,27 @@ __d(
                           ],
                         }, "he" + k9),
                       ),
-                      (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 12, lineHeight: 17 }, children: "Antes de reducir horas, mira en qu\xe9 franjas trabaja cada una: si varias coinciden solo en las horas m\xe1s pedidas y nadie cubre las flojas, el problema es de reparto de horarios, no de horas." }),
+                      (() => {
+                        const hs9 = EMH.reduce((a9, x9) => a9 + x9.semana, 0),
+                          pj = Math.round((hs9 / 40) * 10) / 10;
+                        return (0, C.jsxs)(u.default, {
+                          style: { marginTop: 12, backgroundColor: "#fff", borderRadius: 14, padding: 12, borderWidth: 1.5, borderColor: x.C.agendaInk },
+                          children: [
+                            (0, C.jsx)(f.T, { w: "bold", size: 14, children: "\xbfSobra una persona?" }),
+                            (0, C.jsx)(f.T, {
+                              size: 13,
+                              style: { marginTop: 3, lineHeight: 19 },
+                              children: `Las horas libres de tu equipo suman unas ${hs9} h a la semana: ${pj >= 1 ? pj < 1.5 ? "equivalen a una persona a jornada completa" : `equivalen a ${String(pj).replace(".", ",")} personas a jornada completa` : pj >= 0.5 ? "equivalen a una persona a media jornada" : "no llegan a media jornada"}. Antes de decidir nada, prueba a llenarlas con la comisi\xf3n extra.`,
+                            }),
+                          ],
+                        });
+                      })(),
+                      (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 12, lineHeight: 17 }, children: "Si varias trabajan solo en las horas m\xe1s pedidas y nadie cubre las flojas, el problema es de reparto de horarios, no de horas." }),
+                      (0, C.jsx)(f.T, { w: "bold", size: 14, style: { marginTop: 14 }, children: `Comisi\xf3n propuesta: ${(0, b9.eur)(Math.max(3, Math.round(PH * 0.1)))} por cada hora libre que llene ella misma` }),
                       (0, C.jsx)(o.default, {
-                        onPress: () => (SHE(!1), w(!0)),
-                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
-                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Entendido" }),
+                        onPress: () => (SHE(!1), openNov(`Desde este mes, por cada hora libre de vuestra agenda que llen\xe9is vosotras (pr\xf3xima cita, bono o una clienta que traig\xe1is) cobr\xe1is ${(0, b9.eur)(Math.max(3, Math.round(PH * 0.1)))} extra.`)),
+                        style: { marginTop: 12, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Activar la comisi\xf3n" }),
                       }),
                     ],
                   }),
@@ -777,15 +787,10 @@ __d(
                           await UC({ reglas_horario: { ad: HRS.ad.map((q) => q.h), permitidos: PM, c: all9.filter((q) => !PM.includes(q.key)).map((q) => q.key) } });
                           SRG(!1);
                           const t9 = T.filter((q) => !q.is_owner && !1 !== q.active);
-                          P({
-                            title: "Mensaje al equipo",
-                            sub: "Puedes cambiar el texto antes de enviarlo.",
-                            recipients: t9.map((q) => ({ name: q.name, phone: q.phone, email: q.email })),
-                            template: `Equipo: las horas con m\xe1s demanda (${hTxt(HRS.ad)}) se reservan solo para: ${all9.filter((q) => PM.includes(q.key)).map((q) => q.label).join(", ").toLowerCase()}. El resto de tratamientos, en las dem\xe1s horas.`,
-                          });
+                          openNov(`Equipo: las horas con m\xe1s demanda (${hTxt(HRS.ad)}) se reservan solo para: ${all9.filter((q) => PM.includes(q.key)).map((q) => q.label).join(", ").toLowerCase()}. El resto de tratamientos, en las dem\xe1s horas.`);
                         },
                         style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center", opacity: PM.length ? 1 : 0.5 },
-                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Aplicar y avisar al equipo" }),
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Aplicar" }),
                       }),
                       CK?.reglas_horario
                         ? (0, C.jsx)(o.default, {
@@ -845,9 +850,9 @@ __d(
               visible: null != _,
               transparent: !0,
               animationType: "slide",
-              onRequestClose: () => (SED(_), S(null)),
+              onRequestClose: () => (NV || SED(_), SNV(!1), S(null)),
               children: (0, C.jsx)(o.default, {
-                onPress: () => (SED(_), S(null)),
+                onPress: () => (NV || SED(_), SNV(!1), S(null)),
                 style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
                 children: (0, C.jsx)(o.default, {
                   onPress: () => {},
@@ -862,13 +867,15 @@ __d(
                   children: (0, C.jsxs)(s.default, {
                     keyboardShouldPersistTaps: "handled",
                     children: [
-                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: e.button_label }),
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: NV ? "Novedad para tu equipo" : e.button_label }),
                       (0, C.jsx)(f.T, {
                         size: 13,
                         color: x.C.muted,
                         style: { marginTop: 4 },
                         children:
-                          e.sheet_sub
+                          NV
+                            ? "Al activarla, entra en las \xabNovedades del centro\xbb del pr\xf3ximo mensaje semanal a tu equipo. Cambia lo que necesites."
+                            : e.sheet_sub
                             ? e.sheet_sub
                             : "copiar" === O
                             ? "Cambia lo que necesites y p\xe9galo en tu programa de agenda."
@@ -892,7 +899,19 @@ __d(
                       (0, C.jsxs)(u.default, {
                         style: { flexDirection: "row", gap: 8, marginTop: 14 },
                         children: [
-                          "copiar" !== O
+                          NV
+                            ? (0, C.jsx)(o.default, {
+                                onPress: async () => {
+                                  (0, f.tap)();
+                                  const d9 = new Date(),
+                                    iso9 = `${d9.getFullYear()}-${String(d9.getMonth() + 1).padStart(2, "0")}-${String(d9.getDate()).padStart(2, "0")}`;
+                                  await UC({ novedades: [...(CK?.novedades ?? []), { fecha: iso9, texto: (_ ?? "").trim() }] });
+                                  w(!0), SNV(!1), S(null);
+                                },
+                                style: { flex: 1, backgroundColor: x.C.brand, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                                children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Activar" }),
+                              })
+                            : "copiar" !== O
                             ? (0, C.jsx)(o.default, {
                                 onPress: () => {
                                   ((0, f.tap)(), n.default.openURL("https://wa.me/?text=" + encodeURIComponent(_ ?? "")), w(!0), SED(_), S(null));
@@ -907,7 +926,7 @@ __d(
                                 children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Enviar por WhatsApp" }),
                               })
                             : null,
-                          (0, C.jsx)(o.default, {
+                          NV ? null : (0, C.jsx)(o.default, {
                             onPress: async () => {
                               (0, f.tap)();
                               try {

@@ -237,7 +237,7 @@ __d(
           );
           var r;
         },
-        Z = (e) => (e.duration_min ? (0, u.proposedPrice)(Q, U.tax.pct, e.duration_min, X(e)) : null),
+        Z = (e) => (e.duration_min ? Math.ceil((0, u.proposedPrice)(Q, U.tax.pct, e.duration_min, X(e)) / 0.95) : null),
         ee = Y.filter((e) => !e.duration_min || null == e.material_cost || !e.price).length,
         re = Y.filter((e) => {
           const r = Z(e);
@@ -317,7 +317,7 @@ __d(
                   color: j.C.muted,
                   style: { marginTop: 2, lineHeight: 18 },
                   children: v?.minute_rate
-                    ? "Sale de lo que quieres ganar y de c\xf3mo repartes cabina y venta (Objetivos del centro). Cada tratamiento se compara con esta cifra."
+                    ? "Sale de lo que quieres ganar y de c\xf3mo repartes cabina y venta (Objetivos del centro). El precio m\xednimo de cada tratamiento ya cubre el 5 % de descuento por pagar la pr\xf3xima cita por adelantado."
                     : "Se calcula al poner en Objetivos del centro cu\xe1nto quieres ganar.",
                 }),
                 (0, C.jsxs)(g.T, {
