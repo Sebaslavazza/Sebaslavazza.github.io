@@ -80,7 +80,7 @@ __d(
         ue = (0, b.title)(re, oe),
         pe = (0, v.params)(B),
         he = (0, f.useAppointments)(ce.from, ce.to).rows,
-        GNR = (0, SL9.ganadoRentia)(B, he, ce.from, ce.to, 1),
+        GNR = (0, SL9.ganadoRentia)(B, he, ce.from, ce.to, 1, U),
         me = (0, f.useAppointments)(ce.prevFrom, ce.prevTo).rows,
         [ge, fe] = (0, o.useState)("prev"),
         be = v.yearBack,
@@ -1191,7 +1191,7 @@ __d(
                                 size: 13,
                                 w: "bold",
                                 style: { marginTop: 4 },
-                                children: ["Este mes Rentia te ha ayudado a ganar +", (0, D.eur)(GNR.total)],
+                                children: ["Este mes Rentia te ha ayudado a ganar +", (0, D.eur)(GNR.total), " de margen"],
                               })
                             : null,
                           !1

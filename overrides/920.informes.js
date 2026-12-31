@@ -59,14 +59,14 @@ __d(
         });
     function b() {
       const e = (0, i.useRouter)(),
-        { center: CK9 } = (0, CE9.useCenter)(),
+        { center: CK9, costs: CS9 } = (0, CE9.useCenter)(),
         [PR9, SPR9] = (0, t9.useState)("mes"),
         HOY9 = new Date(),
         iso9 = (d9) => `${d9.getFullYear()}-${String(d9.getMonth() + 1).padStart(2, "0")}-${String(d9.getDate()).padStart(2, "0")}`,
         MS9 = { mes: 1, trim: 3, ano: 12 }[PR9],
         DE9 = iso9("mes" === PR9 ? new Date(HOY9.getFullYear(), HOY9.getMonth(), 1) : "trim" === PR9 ? new Date(HOY9.getFullYear(), 3 * Math.floor(HOY9.getMonth() / 3), 1) : new Date(HOY9.getFullYear(), 0, 1)),
         AP = (0, AP9.useAppointments)(DE9, iso9(HOY9)).rows,
-        GN9 = (0, SL9.ganadoRentia)(CK9, AP, DE9, iso9(HOY9), MS9),
+        GN9 = (0, SL9.ganadoRentia)(CK9, AP, DE9, iso9(HOY9), MS9, CS9),
         eur9 = (v9) => String(Math.round(v9)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " \u20ac",
         TXT9 = { mes: "este mes", trim: "este trimestre", ano: "este a\xf1o" }[PR9];
       return (0, u.jsx)(s.SafeAreaView, {
@@ -145,7 +145,7 @@ __d(
                         (0, u.jsx)(l.T, { w: "bold", size: 15, children: i }),
                         (0, u.jsx)(l.T, { size: 13, color: c.C.muted, style: { marginTop: 2 }, children: s }),
                         "facturacion" !== t && GN9[t] > 0
-                          ? (0, u.jsx)(l.T, { size: 13, w: "bold", color: c.C.up, style: { marginTop: 3 }, children: `+${eur9(GN9[t])} ${TXT9} gracias a Rentia` })
+                          ? (0, u.jsx)(l.T, { size: 13, w: "bold", color: c.C.up, style: { marginTop: 3 }, children: `+${eur9(GN9[t])} de margen ${TXT9} gracias a Rentia` })
                           : null,
                       ],
                     }),

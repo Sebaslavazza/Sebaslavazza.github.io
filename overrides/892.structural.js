@@ -85,24 +85,27 @@ __d(
       }),
       (_e.MUESTRA_AGENDA = "agenda_punta_margen"),
       // Lo que ha ganado el centro gracias a Rentia: solo con datos que se pueden rastrear.
-      (_e.ganadoRentia = function (ce, ap, desde, hasta, meses) {
+      (_e.ganadoRentia = function (ce, ap, desde, hasta, meses, cs) {
         const out = { agenda: 0, cabina: 0, venta: 0, aparatologia: 0, equipo: 0, facturacion: 0 };
         if (!ce) return { ...out, total: 0 };
-        const ok = (a) => "servicio" === a.kind && "cancelada" !== a.status && "no_show" !== a.status && a.date >= desde && a.date <= hasta;
+        const MCg = {};
+        for (const c of cs ?? []) MCg[c.service_key] = (c.material_cost ?? 0) + (c.disposables_cost ?? 0);
+        const mg = (a) => Math.max(0, (a.price ?? 0) - (MCg[a.service_key] ?? 0)),
+          ok = (a) => "servicio" === a.kind && "cancelada" !== a.status && "no_show" !== a.status && a.date >= desde && a.date <= hasta;
         // Agenda: citas reservadas en huecos ofrecidos como «Para Ti»
         const pt = new Set((ce.para_ti_hist ?? ce.para_ti ?? []).map((p) => p.date + " " + p.start + " " + (p.emp ?? "")));
-        for (const a of ap ?? []) if (ok(a) && (pt.has(a.date + " " + a.start + " " + (a.employee_id ?? "")) || pt.has(a.date + " " + a.start + " "))) out.agenda += a.price ?? 0;
+        for (const a of ap ?? []) if (ok(a) && (pt.has(a.date + " " + a.start + " " + (a.employee_id ?? "")) || pt.has(a.date + " " + a.start + " "))) out.agenda += mg(a);
         // Clientas: lo que factura una clienta avisada en los 30 d\xedas siguientes al aviso
         const env = (ce.envios ?? []).filter((e) => e.phone);
         for (const a of ap ?? []) {
           if (!ok(a) || !a.client_phone) continue;
           const e = env.find((e) => e.phone === a.client_phone && a.date >= e.fecha && (new Date(a.date) - new Date(e.fecha)) / 864e5 <= 30);
-          e && ("producto" === e.motivo ? (out.venta += a.product_sale ?? 0) : (out.cabina += a.price ?? 0));
+          e && ("producto" === e.motivo ? (out.venta += (a.product_sale ?? 0) * 0.5) : (out.cabina += mg(a)));
         }
         // Demo: cifras de ejemplo mientras no haya datos conectados
         if (ce.demo && !Object.values(out).some((v) => v > 0)) {
           const m = meses ?? 1;
-          Object.assign(out, { agenda: 640 * m, cabina: 410 * m, venta: 180 * m, aparatologia: 120 * m, equipo: 0, facturacion: 0 });
+          Object.assign(out, { agenda: 520 * m, cabina: 330 * m, venta: 90 * m, aparatologia: 100 * m, equipo: 0, facturacion: 0 });
         }
         out.total = out.agenda + out.cabina + out.venta + out.aparatologia + out.equipo;
         out.facturacion = out.total;
@@ -181,7 +184,7 @@ __d(
         area: "agenda",
         trigger_key: "agenda_llena_poco",
         priority: 6,
-        title: "Tu agenda est\xe1 llena, pero cada hora te deja {perHour} y tu objetivo es {hourGoal}",
+        title: "Tu agenda est\xe1 llena, pero cada hora te deja {mh} de margen y necesitas {mg}",
         why: "Precios bajos o mucho tratamiento de poco margen: trabaj\xe1is a tope y no se nota en la cuenta.",
         action: "Elige c\xf3mo arreglarlo:",
         options: [

@@ -262,21 +262,23 @@ __d(
             })
             .filter((x9) => x9.res - x9.q.duration_min >= 5)
             .sort((a9, b9) => b9.gana - a9.gana),
+          MR9 = 1 - PRD9 / 100,
           CALC = {
-            espera: () => CN * 0.5 * PH,
-            adelantado: () => CN * 0.4 * PH,
+            espera: () => CN * 0.5 * PH * MR9,
+            adelantado: () => CN * 0.4 * PH * MR9,
             puntaA: () => {
               const sl = e0.ctx?.slots ?? [],
                 adH = sl.length ? ((ST.possible ?? 0) * sl.filter((q) => q.pct >= 85).length) / sl.length : 0,
                 avg = (l9) => (l9.length ? l9.reduce((a9, q) => a9 + q.mh, 0) / l9.length : 0);
               return adH * ((ST.peakLowMarginPct ?? 0) / 100) * Math.max(0, avg(TRS.a) - avg(TRS.c)) * 0.25;
             },
-            huecos: () => (ST.deadH ?? 0) * PH * 0.5,
+            huecos: () => (ST.deadH ?? 0) * PH * 0.5 * MR9,
             ampliar: () => Math.max(AMP.bExD, AMP.mj ? AMP.bMjD : 0, 0),
             precios: () => ((ST.served ?? 0) * PH * PCT) / 100,
             rehacer: () => ((ST.served ?? 0) / 3) * PH * 0.1,
+            // complemento: el precio extra menos el tiempo de la profesional (el aparato ya est\xe1 pagado)
             flojasC: () => CALC.puntaA() * 0.6,
-            complemento: () => (CMP.length ? (ST.served ?? 0) * 0.08 * (CMP.reduce((a9, q) => a9 + (q.price ?? 0), 0) / CMP.length) : 0),
+            complemento: () => (CMP.length ? (ST.served ?? 0) * 0.08 * Math.max(0, CMP.reduce((a9, q) => a9 + (q.price ?? 0) - (q.min ?? 15) * (CH / 60), 0) / CMP.length) : 0),
             duraciones: () => (DRL.reduce((a9, x9) => a9 + x9.gana, 0) / 60) * PH * 0.5,
             fidelidad: () => (ST.served ?? 0) * 0.05 * 35,
           },
@@ -391,7 +393,7 @@ __d(
                       children: [
                         BEST === k ? (0, C.jsx)(f.T, { w: "bold", size: 10, color: x.C.up, style: { letterSpacing: 0.5, marginBottom: 2 }, children: "RECOMENDADA CON TUS DATOS" }) : null,
                         (0, C.jsx)(f.T, { size: 14, w: OI === k || BEST === k ? "bold" : void 0, children: op.label }),
-                        null != EST[k] ? (0, C.jsxs)(f.T, { size: 12, w: "bold", color: x.C.up, style: { marginTop: 2 }, children: ["+", (0, b9.eur)(EST[k]), " al mes"] }) : null,
+                        null != EST[k] ? (0, C.jsxs)(f.T, { size: 12, w: "bold", color: x.C.up, style: { marginTop: 2 }, children: ["+", (0, b9.eur)(EST[k]), " de margen al mes"] }) : null,
                         (op.detail || DETX[op.calc]) && OI === k ? (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 3, lineHeight: 17 }, children: op.detail ?? DETX[op.calc] }) : null,
                       ],
                     }),

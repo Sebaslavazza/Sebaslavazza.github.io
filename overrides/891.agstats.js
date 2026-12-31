@@ -91,6 +91,10 @@ __d(
           deadH: A / 60,
           perHour: v ? (F / v) * 60 : null,
           hourGoal: u,
+          // margen por hora: facturaci\xf3n menos producto del escandallo; el necesario aplica el mismo % de producto al m\xednimo por hora
+          prodPct: F ? _.reduce((t, a) => t + (MC[a.service_key] ?? 0), 0) / F : 0.2,
+          marginHour: v ? ((F - _.reduce((t, a) => t + (MC[a.service_key] ?? 0), 0)) / v) * 60 : null,
+          marginGoal: u * (1 - (F ? _.reduce((t, a) => t + (MC[a.service_key] ?? 0), 0) / F : 0.2)),
           peakLowMarginPct: N ? (Y / N) * 100 : 0,
           peakCPct: N ? (YC / N) * 100 : 0,
           peakSlots: G.map(s),
@@ -100,14 +104,14 @@ __d(
         return {
           ok: {
             agenda_saturada: t.served >= 10 && ((t.fillPct >= 85 && null != t.perHour && t.perHour >= t.hourGoal) || (null != t.leadDays && t.leadDays > 7)),
-            agenda_llena_poco: t.served >= 10 && t.fillPct >= 85 && null != t.perHour && t.perHour < t.hourGoal,
+            agenda_llena_poco: t.served >= 10 && t.fillPct >= 85 && null != t.marginHour && t.marginHour < t.marginGoal,
             agenda_punta_margen: t.served >= 10 && t.peakCPct >= 40,
             agenda_anulaciones: t.served >= 10 && t.cancelPct > 8,
             agenda_antelacion: t.served >= 10 && null != t.leadDays && t.leadDays < 3,
             agenda_dia_vacio: !!t.worstDay && t.avgDayPct - t.worstDay.pct >= 15,
             agenda_tiempo_muerto: t.deadH > 3 * Math.max(1, a),
           },
-          vars: { pct: `${Math.round(t.peakCPct ?? 0)} %`, espera: null != t.leadDays ? String(Math.round(t.leadDays)) : "muchos", franja: t.peakSlots.join(" y ") || "tus horas m\xe1s llenas", dia: t.worstDay?.day ?? "d\xedas flojos" },
+          vars: { mh: null != t.marginHour ? `${Math.round(t.marginHour)} \u20ac` : "\u2014", mg: `${Math.round(t.marginGoal ?? 0)} \u20ac`, pct: `${Math.round(t.peakCPct ?? 0)} %`, espera: null != t.leadDays ? String(Math.round(t.leadDays)) : "muchos", franja: t.peakSlots.join(" y ") || "tus horas m\xe1s llenas", dia: t.worstDay?.day ?? "d\xedas flojos" },
         };
       }));
     var t = r(d[0]);
