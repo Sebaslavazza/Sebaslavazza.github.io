@@ -26,6 +26,14 @@ __d(
               left: o(u, e.PROVIDERS) ? void 0 : "Falta conectar tu agenda",
             },
             {
+              key: "equipo",
+              title: "Tu equipo",
+              why: "Sueldo y horario de cada persona: con sus horas se calcula tu coste por minuto.",
+              href: "/equipo",
+              done: c.includes("equipo") && n.length > 0 && !h.length,
+              left: h.length ? `Falta el sueldo de ${h.length} de ${n.length}` : void 0,
+            },
+            {
               key: "gastos",
               title: "Tus gastos fijos",
               why: "Alquiler, luz, gestor\xeda\u2026 para calcular el beneficio real.",
@@ -34,12 +42,11 @@ __d(
               left: v.length && l.length ? `Falta: ${v.join(", ")}` : void 0,
             },
             {
-              key: "equipo",
-              title: "Tu equipo",
-              why: "Sueldo y horario de cada persona: con sus horas se calcula tu coste por minuto.",
-              href: "/equipo",
-              done: c.includes("equipo") && n.length > 0 && !h.length,
-              left: h.length ? `Falta el sueldo de ${h.length} de ${n.length}` : void 0,
+              key: "objetivo",
+              title: "Tus objetivos",
+              why: "Cu\xe1nto quieres ganar y c\xf3mo repartes cabina y venta: de ah\xed sale lo que tiene que facturar el centro y cada persona.",
+              href: "/objetivos",
+              done: (c.includes("objetivo") || c.includes("objetivos")) && !(!t?.target_revenue && !t?.target_profit),
             },
             {
               key: "productos",
@@ -63,13 +70,6 @@ __d(
               why: "Los aparatos que tienes, para repartir su coste en cada tratamiento.",
               href: "/aparatos",
               done: c.includes("aparatos"),
-            },
-            {
-              key: "objetivo",
-              title: "Tus objetivos",
-              why: "Lo m\xednimo para cubrir gastos, lo que quieres ganar y las comisiones del equipo.",
-              href: "/objetivos",
-              done: (c.includes("objetivo") || c.includes("objetivos")) && !(!t?.target_revenue && !t?.target_profit),
             },
           ],
           b = {
