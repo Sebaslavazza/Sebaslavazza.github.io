@@ -15,6 +15,7 @@ __d(
           R = k.filter((o) => o.employee_id === e.id),
           B = w.filter((e) => !e.archived),
           [_, M] = (0, o.useState)(null),
+          [TB9, STB9] = (0, o.useState)("hoy"),
           [q, H] = (0, o.useState)(0),
           N = (() => {
             const e = new Date();
@@ -71,6 +72,21 @@ __d(
                 (0, z.jsx)(b.T, { size: 13, color: C.C.muted, children: y?.name }),
                 (0, z.jsxs)(b.T, { w: "bold", size: 26, children: ["Hola, ", (0, j.firstName)(e.name)] }),
                 (0, z.jsx)(c.AccessChoice, { me: e }),
+                (0, z.jsx)(n.default, {
+                  style: { flexDirection: "row", gap: 8, marginTop: 14 },
+                  children: [["hoy", "Hoy"], ["tareas", "Tareas"]].map(([k9, l9]) =>
+                    (0, z.jsx)(
+                      i.default,
+                      {
+                        onPress: () => ((0, b.tap)(), STB9(k9)),
+                        style: { flex: 1, paddingVertical: 10, borderRadius: 999, alignItems: "center", backgroundColor: TB9 === k9 ? C.C.text : C.C.surface2 },
+                        children: (0, z.jsx)(b.T, { w: "bold", size: 14, color: TB9 === k9 ? "#fff" : C.C.text, children: l9 }),
+                      },
+                      k9,
+                    ),
+                  ),
+                }),
+                ...("tareas" === TB9 ? [(0, z.jsx)(TAR9, { me: e }, "tar9")] : [
                 r.facturacion && t
                   ? (0, z.jsxs)(n.default, {
                       style: { marginTop: 16, borderRadius: 26, padding: 16, backgroundColor: "#fff", ...C.shadow },
@@ -345,6 +361,7 @@ __d(
                   style: { marginTop: 18, textAlign: "center" },
                   children: "Solo ves y puedes cambiar tus propios cobros.",
                 }),
+                ]),
               ],
             }),
             (0, z.jsx)(L, { empId: e.id, edit: _, setEdit: M }),
@@ -443,6 +460,83 @@ __d(
         paddingVertical: 12,
       },
       D = { agenda: "Agenda", cabina: "Cabina", venta: "Venta", equipo: "Equipo", aparatologia: "Aparatolog\xeda" };
+    function TAR9({ me: e }) {
+      const { center: y, costs: w, updateCenter: UC9 } = (0, h.useCenter)(),
+        dd = (k9) => {
+          const t9 = new Date();
+          return (t9.setDate(t9.getDate() - k9), (0, x.iso)(t9));
+        },
+        { rows: E9 } = (0, u.useAppointments)(dd(7), dd(5), !0),
+        { rows: H9 } = (0, u.useAppointments)(dd(0), dd(0), !0),
+        HC = y?.seguimientos ?? [],
+        nm = (q, k9) => q.client ?? S[(7 * k9 + q.start.charCodeAt(1)) % S.length],
+        SG = E9.filter((q) => q.employee_id === e.id && "servicio" === q.kind && "cancelada" !== q.status).filter((q) => q.date === dd(5) || !(y?.seguimientos ?? []).some((h9) => h9.id === `${q.date}|${q.start}|${q.employee_id}`)).sort((a9, b9) => (b9.date === dd(5)) - (a9.date === dd(5)) || (a9.date + a9.start).localeCompare(b9.date + b9.start)),
+        idOf = (q) => `${q.date}|${q.start}|${q.employee_id}`,
+        LZ = new Set((w ?? []).filter((q) => q.launch && !q.archived).map((q) => q.label)),
+        FT = H9.filter((q) => q.employee_id === e.id && "servicio" === q.kind && "cancelada" !== q.status && LZ.has(q.label)),
+        card = (ti, su, ch) =>
+          (0, z.jsxs)(n.default, {
+            style: { marginTop: 14, borderRadius: 22, padding: 16, backgroundColor: "#fff", ...C.shadow },
+            children: [
+              (0, z.jsx)(b.T, { w: "bold", size: 17, children: ti }),
+              (0, z.jsx)(b.T, { size: 13, color: C.C.muted, style: { marginTop: 3, lineHeight: 18 }, children: su }),
+              ...ch,
+            ],
+          }),
+        fd = (d9) => new Date(d9).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
+      return (0, z.jsxs)(n.default, {
+        children: [
+          card(
+            "Llamadas de seguimiento",
+            "Llama a cada clienta 5\u20137 d\xedas despu\xe9s de su tratamiento para ver c\xf3mo va su piel. No es una llamada de venta.",
+            SG.length
+              ? SG.map((q, k9) => {
+                  const dn = HC.some((h9) => h9.id === idOf(q));
+                  return (0, z.jsxs)(
+                    n.default,
+                    {
+                      style: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 12, opacity: dn ? 0.5 : 1 },
+                      children: [
+                        (0, z.jsxs)(n.default, {
+                          style: { flex: 1 },
+                          children: [
+                            (0, z.jsx)(b.T, { w: "semibold", size: 14, children: nm(q, k9) }),
+                            (0, z.jsx)(b.T, { size: 12, color: q.date === dd(5) ? C.C.muted : C.C.low, children: `${q.label} \xb7 ${fd(q.date)}${q.date === dd(5) ? "" : " \xb7 atrasada"}` }),
+                          ],
+                        }),
+                        dn
+                          ? (0, z.jsx)(b.T, { w: "semibold", size: 13, color: C.C.up, children: "Hecha \u2713" })
+                          : (0, z.jsx)(i.default, {
+                              onPress: async () => {
+                                (0, b.tap)();
+                                await UC9({ seguimientos: [...HC, { id: idOf(q), fecha: (0, x.iso)(new Date()), emp: e.id }] });
+                              },
+                              style: { backgroundColor: C.C.brand, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+                              children: (0, z.jsx)(b.T, { w: "bold", size: 13, color: "#fff", children: "Llamada hecha" }),
+                            }),
+                      ],
+                    },
+                    idOf(q),
+                  );
+                })
+              : [(0, z.jsx)(b.T, { size: 14, color: C.C.muted, style: { marginTop: 10 }, children: "Hoy no tienes llamadas pendientes." }, "v")],
+          ),
+          card(
+            "Fotos antes y despu\xe9s",
+            "En los tratamientos en lanzamiento, haz foto antes y despu\xe9s a cada clienta, con su permiso. Es parte del tratamiento.",
+            FT.length
+              ? FT.map((q, k9) => (0, z.jsx)(b.T, { size: 14, style: { marginTop: 10 }, children: `${q.start} \xb7 ${nm(q, k9)} \xb7 ${q.label}` }, idOf(q)))
+              : [(0, z.jsx)(b.T, { size: 14, color: C.C.muted, style: { marginTop: 10 }, children: "Hoy no tienes citas de tratamientos en lanzamiento." }, "v")],
+          ),
+          card("Formaci\xf3n de la semana", "Una formaci\xf3n corta en v\xeddeo cada semana. Obligatoria.", [
+            (0, z.jsx)(b.T, { size: 13, color: C.C.muted, style: { marginTop: 10 }, children: "Pendiente de decidir qui\xe9n la prepara y d\xf3nde se cuelga." }, "p"),
+          ]),
+          card("Contenido para redes", "Lo que la due\xf1a necesita grabar o fotografiar esta semana para las redes del centro.", [
+            (0, z.jsx)(b.T, { size: 13, color: C.C.muted, style: { marginTop: 10 }, children: "Pendiente de dar forma." }, "p"),
+          ]),
+        ],
+      });
+    }
     function L({ empId: e, edit: d, setEdit: a }) {
       const c = d,
         { center: u, updateCenter: p } = (0, h.useCenter)(),
