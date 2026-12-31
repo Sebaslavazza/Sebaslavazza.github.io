@@ -89,6 +89,12 @@ __d(
             return rc.length ? Math.max(0, (dem - cap) / 60) : 0;
           })(),
           deadH: A / 60,
+          byEmp: (() => {
+            const m9 = {};
+            for (const t of _) t.employee_id && ((m9[t.employee_id] = m9[t.employee_id] ?? { busy: 0, free: 0 }), (m9[t.employee_id].busy += t.minutes));
+            for (const t of D) t.employee_id && ((m9[t.employee_id] = m9[t.employee_id] ?? { busy: 0, free: 0 }), (m9[t.employee_id].free += t.minutes));
+            return m9;
+          })(),
           perHour: v ? (F / v) * 60 : null,
           hourGoal: u,
           // margen por hora: facturaci\xf3n menos producto del escandallo; el necesario aplica el mismo % de producto al m\xednimo por hora
@@ -103,6 +109,7 @@ __d(
       (e.agendaFacts = function (t, a) {
         return {
           ok: {
+            agenda_floja: t.served >= 10 && t.fillPct < 60,
             agenda_saturada: t.served >= 10 && ((t.fillPct >= 85 && null != t.perHour && t.perHour >= t.hourGoal) || (null != t.leadDays && t.leadDays > 7)),
             agenda_llena_poco: t.served >= 10 && t.fillPct >= 85 && null != t.marginHour && t.marginHour < t.marginGoal,
             agenda_punta_margen: t.served >= 10 && t.peakCPct >= 40,
@@ -111,7 +118,7 @@ __d(
             agenda_dia_vacio: !!t.worstDay && t.avgDayPct - t.worstDay.pct >= 15,
             agenda_tiempo_muerto: t.deadH > 3 * Math.max(1, a),
           },
-          vars: { mh: null != t.marginHour ? `${Math.round(t.marginHour)} \u20ac` : "\u2014", mg: `${Math.round(t.marginGoal ?? 0)} \u20ac`, pct: `${Math.round(t.peakCPct ?? 0)} %`, espera: null != t.leadDays ? String(Math.round(t.leadDays)) : "muchos", franja: t.peakSlots.join(" y ") || "tus horas m\xe1s llenas", dia: t.worstDay?.day ?? "d\xedas flojos" },
+          vars: { fill: `${Math.round(t.fillPct ?? 0)} %`, mh: null != t.marginHour ? `${Math.round(t.marginHour)} \u20ac` : "\u2014", mg: `${Math.round(t.marginGoal ?? 0)} \u20ac`, pct: `${Math.round(t.peakCPct ?? 0)} %`, espera: null != t.leadDays ? String(Math.round(t.leadDays)) : "muchos", franja: t.peakSlots.join(" y ") || "tus horas m\xe1s llenas", dia: t.worstDay?.day ?? "d\xedas flojos" },
         };
       }));
     var t = r(d[0]);

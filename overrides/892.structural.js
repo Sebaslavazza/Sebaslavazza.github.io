@@ -83,7 +83,7 @@ __d(
         }
         return { ok: n, vars: s };
       }),
-      (_e.MUESTRA_AGENDA = "agenda_punta_margen"),
+      (_e.MUESTRA_AGENDA = "agenda_floja"),
       // Lo que ha ganado el centro gracias a Rentia: solo con datos que se pueden rastrear.
       (_e.ganadoRentia = function (ce, ap, desde, hasta, meses, cs) {
         const out = { agenda: 0, cabina: 0, venta: 0, aparatologia: 0, equipo: 0, facturacion: 0 };
@@ -208,6 +208,42 @@ __d(
             action_kind: "reglas",
             button_label: "Ver horas y tratamientos",
             message_template: "Equipo: las horas con m\xe1s demanda ({horasAD}) se reservan a los tratamientos tipo A: {tipoA}. El resto de tratamientos, en las dem\xe1s horas.",
+          },
+        ],
+      },
+      {
+        area: "agenda",
+        trigger_key: "agenda_floja",
+        priority: 7,
+        title: "Tu agenda solo se llena al {fill}: sobran horas cada semana",
+        why: "Poca captaci\xf3n, poca repetici\xf3n o m\xe1s horas de equipo de las que se usan.",
+        action: "Elige c\xf3mo arreglarlo:",
+        options: [
+          {
+            calc: "proxima",
+            label: "Proponer la pr\xf3xima cita al cobrar, con un 5 % menos si la paga ya",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: al cobrar, proponed siempre la pr\xf3xima cita seg\xfan el ritmo de su tratamiento. Si la paga en ese momento, tiene un 5 % de descuento en esa cita. As\xed se va con su hueco reservado y no se nos olvida.",
+          },
+          {
+            calc: "bonos",
+            label: "Promover los bonos",
+            action_kind: "equipo",
+            button_label: "Enviar al equipo",
+            message_template: "Equipo: a las clientas que vienen a sesiones sueltas de un tratamiento que necesita continuidad, al terminar proponedles el bono. Explicadles el resultado que conseguir\xe1n con todas las sesiones y dejad ya reservadas las fechas.",
+          },
+          {
+            calc: "base",
+            label: "Dinamizar tu base de clientas",
+            action_kind: "base",
+            button_label: "Ver el c\xe1lculo",
+          },
+          {
+            calc: "horasEq",
+            label: "Ajustar las horas del equipo a la agenda real",
+            action_kind: "horasEq",
+            button_label: "Ver horas por persona",
           },
         ],
       },

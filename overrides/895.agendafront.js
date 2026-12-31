@@ -9,14 +9,16 @@ __d(
           l = MU9
             ? {
                 ...MU9,
-                muestra: `MUESTRA PARA REVISAR \xb7 AGENDA ${{ agenda_saturada: 1, agenda_llena_poco: 2, agenda_punta_margen: 3 }[MU9.trigger_key] ?? ""} DE 17 \xb7 DATOS DE EJEMPLO`,
-                title: MU9.title.replace("{espera}", "18").replace("{perHour}", "38 \u20ac").replace("{hourGoal}", "50 \u20ac").replace("{pct}", "45 %").replace("{mh}", "22 \u20ac").replace("{mg}", "30 \u20ac"),
+                muestra: `MUESTRA PARA REVISAR \xb7 AGENDA ${{ agenda_saturada: 1, agenda_llena_poco: 2, agenda_punta_margen: 3, agenda_floja: 4 }[MU9.trigger_key] ?? ""} DE 17 \xb7 DATOS DE EJEMPLO`,
+                title: MU9.title.replace("{espera}", "18").replace("{perHour}", "38 \u20ac").replace("{hourGoal}", "50 \u20ac").replace("{pct}", "45 %").replace("{mh}", "22 \u20ac").replace("{fill}", "55 %").replace("{mg}", "30 \u20ac"),
                 stx: {
                   espera: 18,
                   excesoSem: 4,
                   hourGoal: 50,
                   peakLowMarginPct: 45,
                   peakCPct: 45,
+                  fillPct: 55,
+                  fillReal: e.fillPct,
                   durRes: { "limpieza facial profunda": { n: 70, min: 70 * 75 }, "facial antiedad con radiofrecuencia": { n: 32, min: 32 * 75 }, "pedicura completa": { n: 45, min: 45 * 70 }, "manicura semipermanente": { n: 120, min: 120 * 45 } },
                 },
               }

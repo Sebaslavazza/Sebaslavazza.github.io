@@ -195,7 +195,9 @@ __d(
           [NP, SNP] = (0, t.useState)({}),
           [CPM, SCPM] = (0, t.useState)(!1),
           [DUS, SDUS] = (0, t.useState)(!1),
-          [CPS, SCPS] = (0, t.useState)(null);
+          [CPS, SCPS] = (0, t.useState)(null),
+          [BS, SBS] = (0, t.useState)(!1),
+          [HE, SHE] = (0, t.useState)(!1);
         if (!e0) return null;
         const e1 = e0.options && null != OI && e0.options[OI] ? { ...e0, ...e0.options[OI], title: e0.title } : e0;
         const ST = e0.ctx?.st ?? {},
@@ -263,6 +265,21 @@ __d(
             .filter((x9) => x9.res - x9.q.duration_min >= 5)
             .sort((a9, b9) => b9.gana - a9.gana),
           MR9 = 1 - PRD9 / 100,
+          KF = e0.muestra && ST.fillReal ? ST.fillPct / ST.fillReal : 1,
+          EMH = (T ?? [])
+            .filter((q) => !1 !== q.active && ST.byEmp?.[q.id])
+            .map((q) => {
+              const b9 = ST.byEmp[q.id],
+                tot = (q.hours_week ?? 40) * 4.33,
+                bus = (b9.busy + b9.free ? b9.busy / (b9.busy + b9.free) : 0) * KF * tot,
+                occ = tot ? Math.round((bus / tot) * 100) : 0,
+                sob = Math.max(0, Math.round(tot - bus / 0.75));
+              return { q, tot: Math.round(tot), bus: Math.round(bus), occ, sob, semana: Math.round(sob / 4.33) };
+            }),
+          VIS = 0.7,
+          ACT = Math.round((ST.served ?? 0) * KF / VIS),
+          NEC = Math.round(((ST.possible ?? 0) * 0.75) / VIS),
+          FAL = Math.max(0, NEC - ACT),
           CALC = {
             espera: () => CN * 0.5 * PH * MR9,
             adelantado: () => CN * 0.4 * PH * MR9,
@@ -278,6 +295,10 @@ __d(
             rehacer: () => ((ST.served ?? 0) / 3) * PH * 0.1,
             // complemento: el precio extra menos el tiempo de la profesional (el aparato ya est\xe1 pagado)
             flojasC: () => CALC.puntaA() * 0.6,
+            proxima: () => (ST.served ?? 0) * 0.3 * (0.25 * PH * MR9 - 0.05 * PH),
+            bonos: () => (ST.served ?? 0) * 0.05 * PH * MR9,
+            base: () => Math.min(FAL * VIS, (ST.served ?? 0) * 0.2) * 0.3 * PH * MR9,
+            horasEq: () => EMH.reduce((a9, x9) => a9 + x9.sob, 0) * CH,
             complemento: () => (CMP.length ? (ST.served ?? 0) * 0.08 * Math.max(0, CMP.reduce((a9, q) => a9 + (q.price ?? 0) - (q.min ?? 15) * (CH / 60), 0) / CMP.length) : 0),
             duraciones: () => (DRL.reduce((a9, x9) => a9 + x9.gana, 0) / 60) * PH * 0.5,
             fidelidad: () => (ST.served ?? 0) * 0.05 * 35,
@@ -409,6 +430,8 @@ __d(
                     if ("calculo" === O) return void SCAL(!0);
                     if ("reglas" === O) return void SRG(!0);
                     if ("rehacer" === O) return void SRH(!0);
+                    if ("base" === O) return void SBS(!0);
+                    if ("horasEq" === O) return void SHE(!0);
                     if ("franjasMargen" === O) {
                       await UC({
                         reglas_horario: {
@@ -559,6 +582,73 @@ __d(
                             children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Enviar al equipo" }),
                           })
                         : null,
+                    ],
+                  }),
+                }),
+              }),
+            }),
+            (0, C.jsx)(l.default, {
+              visible: BS,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => SBS(!1),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => SBS(!1),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
+                  children: (0, C.jsxs)(s.default, {
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Tu base de clientas" }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Rentia no capta clientas nuevas: lo que hace es mover tu base. Este c\xe1lculo te dice si con tu base te basta o necesitas captaci\xf3n." }),
+                      (0, C.jsxs)(u.default, { style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 14, children: "Clientas activas" }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3, lineHeight: 19 }, children: `Unas ${ACT} clientas vienen de media una vez cada 6 semanas.` })] }),
+                      (0, C.jsxs)(u.default, { style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 14, children: "Las que necesitas" }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3, lineHeight: 19 }, children: `Para llenar tu agenda al 75 % necesitas unas ${NEC} clientas activas.` })] }),
+                      (0, C.jsxs)(u.default, { style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 }, children: [(0, C.jsx)(f.T, { w: "bold", size: 14, children: FAL > 0 ? "Te faltan clientas" : "Tu base te alcanza" }), (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3, lineHeight: 19 }, children: FAL > 0 ? `Te faltan unas ${FAL}. Primero recupera a las que no vienen: Rentia te las propone cada martes en Clientas. Si aun as\xed no llegas, necesitas una campa\xf1a de captaci\xf3n, y eso ya es trabajo de un CRM.` : "Con tu base puedes llenar la agenda: el problema es que no vuelven. Refuerza la pr\xf3xima cita y los bonos." })] }),
+                      (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 10, lineHeight: 17 }, children: "Con tus clientas reales (programa de reservas conectado) el c\xe1lculo usa cu\xe1ntas vienen de verdad y cada cu\xe1nto." }),
+                      (0, C.jsx)(o.default, {
+                        onPress: () => (SBS(!1), w(!0)),
+                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Entendido" }),
+                      }),
+                    ],
+                  }),
+                }),
+              }),
+            }),
+            (0, C.jsx)(l.default, {
+              visible: HE,
+              transparent: !0,
+              animationType: "slide",
+              onRequestClose: () => SHE(!1),
+              children: (0, C.jsx)(o.default, {
+                onPress: () => SHE(!1),
+                style: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "flex-end" },
+                children: (0, C.jsx)(o.default, {
+                  onPress: () => {},
+                  style: { backgroundColor: x.C.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 34, maxHeight: "88%" },
+                  children: (0, C.jsxs)(s.default, {
+                    children: [
+                      (0, C.jsx)(f.T, { w: "bold", size: 18, children: "Horas del equipo y agenda real" }),
+                      (0, C.jsx)(f.T, { size: 13, color: x.C.muted, style: { marginTop: 4, lineHeight: 18 }, children: "Horas de trabajo de cada persona este mes frente a las horas con citas. Lo sano es estar ocupada al 75 %." }),
+                      ...EMH.map((x9, k9) =>
+                        (0, C.jsxs)(u.default, {
+                          style: { marginTop: 10, backgroundColor: x.C.surface, borderRadius: 14, padding: 12 },
+                          children: [
+                            (0, C.jsx)(f.T, { w: "bold", size: 15, children: x9.q.name }),
+                            (0, C.jsx)(f.T, { size: 13, style: { marginTop: 3 }, children: `${x9.tot} h de trabajo \xb7 ${x9.bus} h con citas \xb7 ocupada al ${x9.occ} %` }),
+                            x9.semana > 0
+                              ? (0, C.jsx)(f.T, { size: 13, w: "bold", color: x.C.agendaInk, style: { marginTop: 2 }, children: `Le sobran unas ${x9.semana} h a la semana: ${(0, b9.eur)(Math.round(x9.sob * CH))} al mes` })
+                              : (0, C.jsx)(f.T, { size: 13, color: x.C.up, style: { marginTop: 2 }, children: "Sus horas se ajustan a la agenda." }),
+                          ],
+                        }, "he" + k9),
+                      ),
+                      (0, C.jsx)(f.T, { size: 12, color: x.C.muted, style: { marginTop: 12, lineHeight: 17 }, children: "Antes de reducir horas, mira en qu\xe9 franjas trabaja cada una: si varias coinciden solo en las horas m\xe1s pedidas y nadie cubre las flojas, el problema es de reparto de horarios, no de horas." }),
+                      (0, C.jsx)(o.default, {
+                        onPress: () => (SHE(!1), w(!0)),
+                        style: { marginTop: 16, backgroundColor: x.C.agendaInk, borderRadius: 999, paddingVertical: 12, alignItems: "center" },
+                        children: (0, C.jsx)(f.T, { w: "bold", size: 14, color: "#fff", children: "Entendido" }),
+                      }),
                     ],
                   }),
                 }),
